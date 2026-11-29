@@ -7,6 +7,7 @@
 @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(../fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:"Against";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/against-regular.woff2) format("woff2")}
 @font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:300;font-display:swap;src:url(../fonts/hanken-grotesk-latin-300-normal.woff2) format("woff2")}
 @font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/hanken-grotesk-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/hanken-grotesk-latin-500-normal.woff2) format("woff2")}
@@ -16,6 +17,7 @@
   --pierre:#EDE6DA; --ivoire:#F6F1E8; --bordeaux:#5A1626; --cypres:#3B4A32; --or:#C9A45C; --figue:#2A1A20;
   --beige:#DCCDB3;
   --ink:#2A1A20; --txt:#5E5054; --line:rgba(42,26,32,.14); --line-l:rgba(246,241,232,.28);
+  --display:"Against","Cormorant Garamond",Georgia,serif;
   --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
   --sans:"Hanken Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --gut:clamp(22px,7vw,128px); --max:1240px;
@@ -55,12 +57,12 @@ html.ld-skip .loader{display:none}
 
 /* ---------- Typographie ---------- */
 .label{font:500 10.5px/1.5 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--bordeaux)}
-.t-xl,.t-h2,.t-h3{font-family:var(--serif);font-weight:400;text-transform:uppercase;letter-spacing:.05em;line-height:1.06;color:var(--ink);text-wrap:balance}
+.t-xl,.t-h2,.t-h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.05em;line-height:1.06;color:var(--ink);text-wrap:balance}
 .t-xl{font-size:clamp(32px,5.6vw,86px);overflow-wrap:break-word;hyphens:manual}
 .ev-hero .t-xl{font-size:clamp(28px,5vw,80px)}
 .t-h2{font-size:clamp(30px,3.4vw,52px)}
 .t-h3{font-size:clamp(20px,1.6vw,24px);letter-spacing:.08em;line-height:1.15}
-.t-xl em,.t-h2 em,.t-h3 em{font-style:italic;text-transform:none;letter-spacing:0;color:var(--em)}
+.t-xl em,.t-h2 em,.t-h3 em{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;color:var(--em)}
 .lead{font:300 clamp(16px,1.15vw,18px)/1.75 var(--sans);max-width:50ch}
 .small{font-size:13px}
 .sig{font:italic 400 26px/1 var(--serif);color:var(--bordeaux)}
@@ -406,7 +408,7 @@ textarea.input{min-height:120px;resize:vertical}
 /* ---------- Article / prose ---------- */
 .prose{max-width:720px;margin:0 auto}
 .prose>*+*{margin-top:1.2em}
-.prose h2{font:400 clamp(24px,2.2vw,32px)/1.15 var(--serif);text-transform:uppercase;letter-spacing:.05em;color:var(--ink);margin-top:2em}
+.prose h2{font:400 clamp(24px,2.2vw,32px)/1.15 var(--display);text-transform:uppercase;letter-spacing:.05em;color:var(--ink);margin-top:2em}
 .prose h3{font:400 22px/1.2 var(--serif);color:var(--ink);margin-top:1.6em}
 .prose ul{list-style:none;padding:0}
 .prose ul li{position:relative;padding-left:22px;margin-top:.5em}
@@ -631,7 +633,7 @@ body.ev main .link:hover{color:var(--ev-fg)}
 body.home.hero-in .hdr .logo{opacity:1;pointer-events:auto}
 .hero-home .hero-body{display:grid;place-items:center;padding:clamp(130px,17vh,170px) var(--gut) calc(var(--tab) + clamp(90px,12vh,120px))}
 .hh{display:grid;justify-items:center;text-align:center;gap:clamp(18px,2.6vh,28px);max-width:1200px}
-.hh-t{margin:0;display:block;white-space:nowrap;font:400 clamp(20px,5.3vw,96px)/1 var(--serif);text-transform:uppercase;letter-spacing:.06em;color:var(--pierre);text-shadow:0 2px 30px rgba(20,12,15,.45)}
+.hh-t{margin:0;display:block;white-space:nowrap;font:400 clamp(20px,5.3vw,96px)/1 var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--pierre);text-shadow:0 2px 30px rgba(20,12,15,.45)}
 .hh-c{margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;max-width:920px;font:500 clamp(10.5px,.95vw,13px)/1.6 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--pierre);text-shadow:0 1px 12px rgba(20,12,15,.55)}
 .hh-c span{white-space:nowrap}
 .hh-c span+span::before{content:"";display:inline-block;width:5px;height:5px;margin:0 .9em 0 .6em;vertical-align:middle;background:var(--or);transform:rotate(45deg)}
