@@ -285,13 +285,25 @@
   if(suj&&/[?&]sujet=rdv/.test(location.search)&&!suj.value){ suj.value="Prise de rendez-vous (sur place ou en visio)"; var m=document.getElementById("c-msg"); if(m&&!m.value) m.placeholder="Vos disponibilités et quelques mots sur votre projet." }
 })();
 
-/* ESSAI matière derrière les duos : apparition */
+/* Duos : apparition + illustrations Sud (Lottie, chargées à la demande) */
 (function(){
   var d=[].slice.call(document.querySelectorAll(".duo")); if(!d.length) return;
-  if(!("IntersectionObserver" in window)){ d.forEach(function(x){ x.classList.add("mat-on") }); return }
-  var o=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("mat-on"); o.unobserve(e.target) } }) },{threshold:.2});
+  var src=(document.currentScript&&document.currentScript.src)||"", base=src.replace(/js\/mh\.js.*$/,""), still=window.matchMedia("(prefers-reduced-motion: reduce)").matches, lib=null, data={};
+  function loadLib(){ if(lib) return lib; lib=new Promise(function(ok,ko){ if(window.lottie) return ok(window.lottie); var s=document.createElement("script"); s.src=base+"js/vendor/lottie_light.min.js"; s.onload=function(){ ok(window.lottie) }; s.onerror=ko; document.head.appendChild(s) }); return lib }
+  function json(n){ return data[n]||(data[n]=fetch(base+"lottie/"+n+".json").then(function(r){ return r.json() })) }
+  function play(box){
+    [].slice.call(box.querySelectorAll("[data-lottie]")).forEach(function(el,i){
+      Promise.all([loadLib(),json(el.getAttribute("data-lottie"))]).then(function(r){
+        var a=r[0].loadAnimation({container:el,renderer:"svg",loop:false,autoplay:false,animationData:JSON.parse(JSON.stringify(r[1])),rendererSettings:{preserveAspectRatio:"xMidYMid meet"}});
+        var m=(r[1].markers||[])[0], lo=m?m.tm:0, hi=r[1].op;
+        if(still){ a.goToAndStop(lo,true); return }
+        a.addEventListener("complete",function(){ a.loop=true; a.playSegments([lo,hi],true) });
+        setTimeout(function(){ a.playSegments([0,hi],true) },300+i*450);
+        if("IntersectionObserver" in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting?a.play():a.pause() }) }).observe(el) }
+      }).catch(function(){});
+    });
+  }
+  if(!("IntersectionObserver" in window)){ d.forEach(function(x){ x.classList.add("mat-on"); play(x) }); return }
+  var o=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("mat-on"); play(e.target); o.unobserve(e.target) } }) },{threshold:.2});
   d.forEach(function(x){ o.observe(x) });
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var tk=false; function par(){ tk=false; var vh=window.innerHeight; d.forEach(function(x){ var r=x.getBoundingClientRect(); if(r.bottom<0||r.top>vh) return; var c=(r.top+r.height/2-vh/2)/vh; x.style.setProperty("--py",(c*-60).toFixed(1)+"px") }) }
-  window.addEventListener("scroll",function(){ if(!tk){ tk=true; requestAnimationFrame(par) } },{passive:true}); par();
 })();
