@@ -307,3 +307,38 @@
   var o=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("mat-on"); play(e.target); o.unobserve(e.target) } }) },{threshold:.2});
   d.forEach(function(x){ o.observe(x) });
 })();
+
+/* Titres : jamais de débordement horizontal, quel que soit l'écran */
+(function(){
+  var SEL="h1,h2,h3,.hh-t,.t-xl,.t-h2,.t-h3,.band-h,.pb-t,.fx-t,.fx-i,.acc-w span,.pf-t,.sa-t,.solv-t,.prose h2";
+  function fit(){
+    document.querySelectorAll(SEL).forEach(function(e){
+      if(!e.offsetParent&&getComputedStyle(e).position!=="fixed") return;
+      e.style.fontSize="";
+      var cs=getComputedStyle(e), fs=parseFloat(cs.fontSize);
+      var box=e.parentElement.getBoundingClientRect(), pcs=getComputedStyle(e.parentElement);
+      var avail=Math.min(e.clientWidth||Infinity, box.width-parseFloat(pcs.paddingLeft)-parseFloat(pcs.paddingRight));
+      if(cs.display==="inline") avail=box.width-parseFloat(pcs.paddingLeft)-parseFloat(pcs.paddingRight);
+      var need=e.scrollWidth;
+      e.querySelectorAll(".sw").forEach(function(w){ need=Math.max(need,w.getBoundingClientRect().width) });
+      if(cs.whiteSpace!=="nowrap"&&!e.querySelector(".sw")){
+        // mot le plus long (titres non découpés)
+        var words=(e.textContent||"").split(/[ \t\n\r]+/);
+        need=Math.max(need, longest(e,words,cs));
+      }
+      if(avail>0&&need>avail+1) e.style.fontSize=Math.max(12,fs*avail/need*.97)+"px";
+    });
+  }
+  var cv=document.createElement("canvas").getContext("2d");
+  function longest(e,words,cs){
+    cv.font=cs.fontStyle+" "+cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;
+    var ls=parseFloat(cs.letterSpacing)||0, m=0, up=cs.textTransform==="uppercase";
+    words.forEach(function(w){ if(!w) return; if(up) w=w.toUpperCase(); m=Math.max(m,cv.measureText(w).width+ls*w.length) });
+    return m;
+  }
+  var t; function later(){ clearTimeout(t); t=setTimeout(fit,120) }
+  window.addEventListener("resize",later);
+  window.addEventListener("load",fit);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+  setTimeout(fit,50);
+})();
