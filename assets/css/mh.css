@@ -1030,4 +1030,4 @@ main{overflow-x:clip}
 /* ===== fin duo Sud ===== */
 
 /* ---------- Une seule typo par titre : les mots mis en avant gardent la police du titre ---------- */
-h1 em,h2 em,.t-xl em,.t-h2 em,.band-h em,.pb-t em,.fx-t em,.hh-t em,.prose h2 em{font-family:inherit!important;font-style:normal!important;text-transform:inherit!important;letter-spacing:inherit!important;font-weight:inherit!important}
+h1 em,h2 em,h3 em,h4 em,h5 em,.t-xl em,.t-h2 em,.t-h3 em,.pf-t em,.sa-t em,.band-h em,.pb-t em,.fx-t em,.hh-t em,.prose h2 em{font-family:inherit!important;font-style:normal!important;text-transform:inherit!important;letter-spacing:inherit!important;font-weight:inherit!important}
