@@ -310,11 +310,12 @@
 
 /* Titres : jamais de débordement horizontal, quel que soit l'écran */
 (function(){
-  var SEL="h1,h2,h3,.hh-t,.t-xl,.t-h2,.t-h3,.band-h,.pb-t,.fx-t,.fx-i,.acc-w span,.pf-t,.sa-t,.solv-t,.prose h2";
+  var SEL="h1,h2,h3,.hh-t,.pbs-t,.t-xl,.t-h2,.t-h3,.band-h,.pb-t,.fx-t,.fx-i,.acc-w span,.pf-t,.sa-t,.solv-t,.prose h2";
   function fit(){
     document.querySelectorAll(SEL).forEach(function(e){
       if(!e.offsetParent&&getComputedStyle(e).position!=="fixed") return;
       e.style.fontSize="";
+      var ani=e.classList.contains("pbs-t")?[].slice.call(e.children):[], old=ani.map(function(c){ var v=c.style.letterSpacing; c.style.letterSpacing=".04em"; return v });
       var cs=getComputedStyle(e), fs=parseFloat(cs.fontSize);
       var box=e.parentElement.getBoundingClientRect(), pcs=getComputedStyle(e.parentElement);
       var avail=Math.min(e.clientWidth||Infinity, box.width-parseFloat(pcs.paddingLeft)-parseFloat(pcs.paddingRight));
@@ -327,6 +328,7 @@
         need=Math.max(need, longest(e,words,cs));
       }
       if(avail>0&&need>avail+1) e.style.fontSize=Math.max(12,fs*avail/need*.97)+"px";
+      ani.forEach(function(c,i){ c.style.letterSpacing=old[i] });
     });
   }
   var cv=document.createElement("canvas").getContext("2d");
