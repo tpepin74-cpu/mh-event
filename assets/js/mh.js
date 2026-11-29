@@ -118,7 +118,7 @@
     var n=0, walk=function(node){
       [].slice.call(node.childNodes).forEach(function(c){
         if(c.nodeType===3){
-          var parts=c.textContent.split(/(\s+)/), frag=document.createDocumentFragment();
+          var parts=c.textContent.split(/([ \t\n\r]+)/), frag=document.createDocumentFragment();
           parts.forEach(function(p){
             if(!p) return;
             if(/^\s+$/.test(p)){ frag.appendChild(document.createTextNode(" ")); return }
