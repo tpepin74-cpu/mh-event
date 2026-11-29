@@ -204,24 +204,30 @@ def tabbar(active):
     return f'<nav class="tabbar" aria-label="Accès rapide">{"".join(out)}</nav>'
 
 def footer():
-    cols = ""
-    for key, title, hub in (("entreprises", "Entreprises", "entreprises/"), ("hotels", "Hôtels", "hotels/"), ("particuliers", "Particuliers", "particuliers/")):
-        extra = "".join(f'<li><a href="{h}">{l}</a></li>' for h, l in (TB_CITIES if key == "entreprises" else []))
-        cols += f'<div><p class="ftr-h"><a href="{hub}">{title}</a></p><ul>' + "".join(f'<li><a href="{h}">{l}</a></li>' for h, l in SVC[key]) + extra + "</ul></div>"
+    def col(title, hub, items):
+        return (f'<div class="ftr-col"><p class="ftr-h"><a href="{hub}">{title}</a></p><ul>'
+                + "".join(f'<li><a href="{h}">{l}</a></li>' for h, l in items) + "</ul></div>")
+    cols = (col("Entreprises", "entreprises/", SVC["entreprises"])
+            + col("Hôtels", "hotels/", SVC["hotels"])
+            + col("Particuliers", "particuliers/", SVC["particuliers"])
+            + col("Team building", "entreprises/team-building/", [(h, l.replace("Team building ", "").replace("à ", "").replace("au ", "").replace("en ", "")) for h, l in TB_CITIES]))
     return f'''<footer class="ftr">
  <div class="wrap">
-  <div class="ftr-top">
-   <a class="ftr-logo" href="index.html" aria-label="MH Event, accueil"><img src="assets/img/logo-pierre.webp" width="1000" height="626" alt="MH Event" loading="lazy"></a>
-   <div class="ftr-soc">
-    <a href="https://www.instagram.com/mathilde_heyral_event/" target="_blank" rel="noopener" aria-label="Instagram MH Event">{SOC["instagram"]}</a>
-    <a href="https://www.linkedin.com/company/mh-event-mathildeheyral/" target="_blank" rel="noopener" aria-label="LinkedIn MH Event">{SOC["linkedin"]}</a>
+  <div class="ftr-grid">
+   <div class="ftr-brand">
+    <a class="ftr-logo" href="index.html" aria-label="MH Event, accueil"><img src="assets/img/logo-pierre.webp" width="1000" height="626" alt="MH Event" loading="lazy"></a>
+    <address class="ftr-co"><a href="{TEL}">{PHONE}</a><a href="mailto:{MAIL}">{MAIL}</a><span>7 rue Tédenat, 30900 Nîmes</span></address>
+    <div class="ftr-soc">
+     <a href="https://www.instagram.com/mathilde_heyral_event/" target="_blank" rel="noopener" aria-label="Instagram MH Event">{SOC["instagram"]}</a>
+     <a href="https://www.linkedin.com/company/mh-event-mathildeheyral/" target="_blank" rel="noopener" aria-label="LinkedIn MH Event">{SOC["linkedin"]}</a>
+    </div>
    </div>
+   <nav class="ftr-svc" aria-label="Nos services">{cols}</nav>
   </div>
-  <hr>
-  <nav class="ftr-svc" aria-label="Nos services">{cols}</nav>
-  <hr>
-  <nav class="ftr-links" aria-label="Liens utiles"><a href="faq/">FAQ</a><a href="realisations/">Réalisations</a><a href="blog/">Blog</a><a href="mentions-legales/">Mentions légales</a></nav>
-  <div class="ftr-bot"><span>© <span data-year>2026</span> MH Event · SAS HACHEVOT</span><a href="{TEL}">{PHONE}</a><a href="mailto:{MAIL}">{MAIL}</a><span>7 rue Tédenat, 30900 Nîmes</span></div>
+  <div class="ftr-bot">
+   <span>© <span data-year>2026</span> MH Event · SAS HACHEVOT</span>
+   <nav class="ftr-links" aria-label="Liens utiles"><a href="realisations/">Réalisations</a><a href="blog/">Blog</a><a href="faq/">FAQ</a><a href="mentions-legales/">Mentions légales</a></nav>
+  </div>
  </div>
 </footer>'''
 
@@ -358,7 +364,7 @@ def bleed(name, alt, label="", title="", link=None, pos=None):
         cap = f'<div class="cap on-dark"><p class="label">{label}</p><h2 class="t-h2">{title}</h2>{lk}</div>'
     return f'<section class="bleed{" shade" if title else ""}">{i}{cap}</section>'
 
-def cta(title="Et si on organisait <em>votre futur événement</em>&nbsp;?", lead="Une idée précise ou une envie encore floue&nbsp;: racontez-la. Mathilde vous rappelle sous 24 à 48&nbsp;h.", dark=False, devis="devis.html"):
+def cta(title="Et si on organisait <em>votre futur événement&nbsp;?</em>", lead="Une idée précise ou une envie encore floue&nbsp;: racontez-la. Mathilde vous rappelle sous 24 à 48&nbsp;h.", dark=False, devis="devis.html"):
     return f'''<section class="sec{" bg-cypres on-dark" if dark else ""}"><div class="wrap cta">
  <p class="label fade">Devis gratuit · réponse sous 48 h</p><h2 class="t-xl fade">{title}</h2><p class="lead fade">{lead}</p>
  <div class="actions fade"><a class="btn" href="{devis}">Demander un devis</a><a class="btn line" href="{TEL}">{PHONE}</a></div>

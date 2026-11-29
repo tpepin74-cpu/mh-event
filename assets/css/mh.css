@@ -317,19 +317,6 @@ body:has(.hero-v).hero-in .hdr .logo{opacity:0;pointer-events:none}
 .on-dark .cta .meta a{color:var(--or)}
 
 /* ---------- Pied de page vert cyprès ---------- */
-.ftr{background:var(--cypres);color:#fff;padding:clamp(72px,8vw,112px) 0 calc(var(--tab) + 56px + var(--safe-b));margin-bottom:calc(-1 * (var(--tab) + 24px + var(--safe-b)))}
-.ftr .wrap{max-width:calc(1000px + 2*var(--gut))}
-.ftr-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:30px}
-.ftr-logo img{height:82px;width:auto}
-.ftr-soc{display:flex;gap:30px;align-items:center}
-.ftr-soc a{display:grid;place-items:center;color:#fff;opacity:.95;transition:opacity .3s ease}
-.ftr-soc a:hover{opacity:.65}
-.ftr-soc svg{width:28px;height:28px}
-.ftr hr{border:0;height:1px;background:#fff;margin:clamp(34px,4vw,48px) 0}
-.ftr-links{display:flex;flex-wrap:wrap;gap:16px clamp(40px,8vw,120px);font:300 17px/1 var(--sans);letter-spacing:.02em}
-.ftr-links a:hover{opacity:.7}
-.ftr-bot{margin-top:40px;display:flex;flex-wrap:wrap;gap:8px 26px;font-size:12.5px;color:rgba(255,255,255,.68)}
-.ftr-bot a:hover{color:#fff}
 
 /* ---------- Concierge ---------- */
 .chat-fab{position:fixed;right:20px;bottom:calc(var(--tab) + 34px + var(--safe-b));z-index:72;display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px;border:1px solid var(--bordeaux);
@@ -556,11 +543,6 @@ body.ev .bc-dark{color:var(--ev-tx)}
 .related a{font:400 15px/1.3 var(--sans);color:var(--bordeaux);border-bottom:1px solid rgba(90,22,38,.35);padding-bottom:3px}
 
 /* Pied de page : tous les services */
-.ftr-svc{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.ftr-svc .ftr-h{font:400 20px/1.2 var(--display);text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px}
-.ftr-svc ul{display:grid;gap:8px}
-.ftr-svc li a{font-size:14px;color:rgba(255,255,255,.82)}
-.ftr-svc li a:hover{color:#fff}
 
 /* Ce qui est compris */
 .incl{display:grid;gap:0;border-top:1px solid var(--line);margin-top:8px}
@@ -1031,3 +1013,29 @@ main{overflow-x:clip}
 
 /* ---------- Une seule typo par titre : les mots mis en avant gardent la police du titre ---------- */
 h1 em,h2 em,h3 em,h4 em,h5 em,.t-xl em,.t-h2 em,.t-h3 em,.pf-t em,.sa-t em,.band-h em,.pb-t em,.fx-t em,.hh-t em,.prose h2 em{font-family:inherit!important;font-style:normal!important;text-transform:inherit!important;letter-spacing:inherit!important;font-weight:inherit!important}
+
+
+/* ---------- Pied de page compact ---------- */
+.ftr{background:var(--cypres);color:#fff;padding:clamp(44px,5vw,64px) 0 calc(var(--tab) + 22px + var(--safe-b));margin-bottom:calc(-1 * (var(--tab) + 24px + var(--safe-b)));font-size:13px;line-height:1.5}
+.ftr .wrap{max-width:calc(1120px + 2*var(--gut))}
+.ftr a{transition:color .3s ease,opacity .3s ease}
+.ftr-grid{display:grid;grid-template-columns:minmax(200px,1.1fr) 3.4fr;gap:clamp(32px,5vw,72px)}
+.ftr-brand{display:grid;gap:18px;align-content:start;justify-items:start}
+.ftr-logo img{height:48px;width:auto}
+.ftr-co{font-style:normal;display:grid;gap:4px;color:rgba(255,255,255,.72)}
+.ftr-co a:hover{color:#fff}
+.ftr-soc{display:flex;gap:16px;align-items:center}
+.ftr-soc a{display:grid;place-items:center;color:#fff;opacity:.85}
+.ftr-soc a:hover{opacity:.6}
+.ftr-soc svg{width:18px;height:18px}
+.ftr-svc{display:grid;gap:28px clamp(20px,3vw,40px);grid-template-columns:repeat(4,minmax(0,1fr))}
+.ftr-svc .ftr-h{margin:0 0 12px;font:500 10px/1.4 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--or)}
+.ftr-svc .ftr-h a:hover{color:#fff}
+.ftr-svc ul{display:grid;gap:5px}
+.ftr-svc li a{color:rgba(255,255,255,.78)}
+.ftr-svc li a:hover{color:#fff}
+.ftr-bot{margin-top:clamp(36px,4vw,52px);padding-top:18px;border-top:1px solid rgba(255,255,255,.18);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;font-size:11.5px;letter-spacing:.02em;color:rgba(255,255,255,.6)}
+.ftr-links{display:flex;flex-wrap:wrap;gap:6px 22px}
+.ftr-links a:hover{color:#fff}
+@media (max-width:900px){.ftr-grid{grid-template-columns:1fr}.ftr-svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.ftr-svc{grid-template-columns:1fr}}
