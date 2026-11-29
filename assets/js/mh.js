@@ -241,7 +241,7 @@
     var p=cl((-r.top+vh*.55)/(total+vh*.55));
     var a=k(p,0,.14); lab.style.opacity=a; lab.style.letterSpacing=(0.32+(1-a)*.5)+"em";
     t.forEach(function(el,i){ var q=k(p,.04+i*.06,.26+i*.06); el.style.opacity=q; el.style.transform="translateY("+((1-q)*70)+"px)"; el.style.letterSpacing=(0.04+(1-q)*.35)+"em" });
-    w.forEach(function(el,i){ var s=.36+i*.1, q=k(p,s,s+.14); el.style.opacity=q; el.style.transform="translateY("+((1-q)*40)+"px) scale("+(0.92+q*.08)+")"; el.style.filter="blur("+((1-q)*10).toFixed(1)+"px)" });
+    w.forEach(function(el,i){ var s=.3+i*.11, q=k(p,s,s+.12); el.style.opacity=q; el.style.transform="translateY("+((1-q)*40)+"px) scale("+(0.92+q*.08)+")"; el.style.filter="blur("+((1-q)*10).toFixed(1)+"px)" });
     var cq=k(p,.88,1); c.style.opacity=cq; c.style.transform="translateY("+((1-cq)*16)+"px)";
   }
   window.addEventListener("scroll",function(){ if(!tick){ tick=true; requestAnimationFrame(upd) } },{passive:true});
