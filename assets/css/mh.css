@@ -37,7 +37,7 @@ a{color:inherit;text-decoration:none}
 p{margin:0;max-width:60ch}
 b,strong{font-weight:500;color:var(--ink)}
 h1,h2{margin:0;font-weight:400;font-family:var(--display)}
-h1 em,h2 em{font-family:var(--serif)}
+
 h3,h4,h5{margin:0;font-weight:400;font-family:var(--serif)}
 ul{margin:0;padding:0;list-style:none}
 button{font:inherit;color:inherit}
@@ -1028,3 +1028,6 @@ main{overflow-x:clip}
 .js .duo.rev:not(.mat-on) .b{transform:translate(-3%,-3%)}
 .js .duo .b{transition-delay:.15s}
 /* ===== fin duo Sud ===== */
+
+/* ---------- Une seule typo par titre : les mots mis en avant gardent la police du titre ---------- */
+h1 em,h2 em,.t-xl em,.t-h2 em,.band-h em,.pb-t em,.fx-t em,.hh-t em,.prose h2 em{font-family:inherit!important;font-style:normal!important;text-transform:inherit!important;letter-spacing:inherit!important;font-weight:inherit!important}
