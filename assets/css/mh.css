@@ -1044,3 +1044,4 @@ h1 em,h2 em,h3 em,h4 em,h5 em,.t-xl em,.t-h2 em,.t-h3 em,.pf-t em,.sa-t em,.band
 h1,h2,h3,.t-xl,.t-h2,.band-h{max-width:100%}
 main .wrap{min-width:0}
 @media (max-width:600px){.hh-t{white-space:normal;font-size:calc((100vw - 2*var(--gut) - 12px) / 12.2);line-height:1.04}.hh-t>span{display:block}}
+.pbs-st>*,.pbs-in{min-width:0;max-width:100%}.pbs-t{max-width:100%}
