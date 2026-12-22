@@ -1204,3 +1204,24 @@ body:has(.hdr.light) .bc{top:calc(var(--safe-t) + 108px)}
 .hero.short::after,.ev-a .ev-hero::after{background:linear-gradient(180deg,rgba(20,12,15,.68) 0,rgba(20,12,15,.6) 165px,rgba(20,12,15,.3) 290px,rgba(20,12,15,.38) 60%,rgba(20,12,15,.62) 100%)}
 .hero.short:has(.post-meta) .hero-body{padding-bottom:calc(var(--tab) + 156px)}
 @media (min-width:1100px){.ftr .wrap{max-width:none;width:100%}}
+/* Sections blanches : boutons, traits et nom en bordeaux ; bouton rendez-vous : losange vert */
+.bg-blanc .btn{background:var(--bordeaux);border-color:var(--bordeaux);color:#fff}
+.bg-blanc .btn.line{background:transparent;color:var(--bordeaux)}
+.bg-blanc .btn:hover,.bg-blanc .btn.line:hover{background:var(--cypres);border-color:var(--cypres);color:#fff}
+.bg-blanc .quote .who{color:var(--bordeaux)}
+.bg-blanc .rule::before,.bg-blanc .rule::after{background:var(--bordeaux)}
+.rdv-fab span{background:var(--sauge)}
+/* La signature de fond s'arrête au-dessus des boutons */
+.wrap.cta::after,.stack:has(.btn)::after{top:0;height:min(388px,calc(100% - 190px));transform:translateX(-50%)}
+.stack:has(.btn)::after{height:min(388px,calc(100% - 90px))}
+@media (max-width:760px){.wrap.cta::after{height:auto;width:76vw;top:40px}}
+.wrap.cta .meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px}
+.wrap.cta .meta i{width:5px;height:5px;background:var(--cypres);transform:rotate(45deg)}
+.bg-blanc .cta .meta,.bg-blanc .cta .meta a{color:var(--bordeaux)}
+.bg-blanc .cta .t-xl{max-width:none;text-wrap:balance}
+@media (max-width:560px){.wrap.cta .meta{flex-direction:column}.wrap.cta .meta i{display:none}}
+/* Boutons flottants alignés sur les marges du texte */
+.rdv-fab{left:max(var(--gut),calc(50% - var(--max)/2))}
+.chat-fab{right:max(var(--gut),calc(50% - var(--max)/2))}
+@media (min-width:900px){.rdv-fab,.chat-fab{height:44px;padding-block:0;bottom:calc(16px + var(--safe-b))}}
+@media (max-width:899px){.rdv-fab,.chat-fab{height:42px;padding-block:0;bottom:calc(var(--tab) + 34px + var(--safe-b))}}
