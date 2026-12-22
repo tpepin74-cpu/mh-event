@@ -174,9 +174,7 @@ def head(title, desc, canon, extra=""):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon-48.png" type="image/png"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preload" href="assets/fonts/against-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/hanken-grotesk-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibarra-real-nova-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/logo-bordeaux.webp" as="image">
 <link rel="stylesheet" href="assets/css/mh.css?v={_v("assets/css/mh.css")}">
 <script>window.__mhT0=Date.now();(function(h){{h.classList.add("js");try{{if(!sessionStorage.getItem("mh-v")){{h.classList.add("ld-first");sessionStorage.setItem("mh-v","1")}}}}catch(e){{h.classList.add("ld-first")}}}})(document.documentElement)</script>
@@ -324,6 +322,7 @@ def page(path, title, desc, body, crumbs=None, tab=None, light=False, bodycls=""
            f'\n<script src="assets/js/mh.js?v={_v("assets/js/mh.js")}" defer></script>\n<script src="assets/js/chat.js?v={_v("assets/js/chat.js")}" defer></script>\n</body>\n</html>\n')
     out = out.replace('assets/video/hero.mp4"', f'assets/video/hero.mp4?v={_v("assets/video/hero.mp4")}"').replace('assets/img/hero-poster.jpg"', f'assets/img/hero-poster.jpg?v={_v("assets/img/hero-poster.jpg")}"')
     out = relink(out, prefix)
+    out = re.sub(r">[^<>]+<", lambda m: re.sub(r" (?=[:;?!»€])", "\u00a0", m.group(0)).replace("« ", "«\u00a0"), out)  # espaces insécables
     if os.path.dirname(fname):
         os.makedirs(os.path.dirname(fname), exist_ok=True)
     open(fname, "w", encoding="utf-8").write(out)

@@ -223,7 +223,7 @@ def build_events():
         else:
             title_html = f"<em>{title}</em>"
         hero_img = img(first[0], first[1], "100vw" if e["v"] != "b" else "(min-width:960px) 50vw, 100vw", eager=True)
-        when = f'<p class="when">{e["date"]} · {e["lieu"]}</p>'
+        when = f'<p class="when"><span>{e["date"]}</span><i aria-hidden="true"> · </i><span>{e["lieu"]}</span></p>'
         status = '<p class="label">À venir</p>' if e["time"] == "avenir" else ""
         hero = f'''<section class="ev-hero"><div class="ph">{hero_img}</div>
  <div class="body">{brand}{wm}{status}<h1 class="t-xl">{title_html}</h1>{when}</div></section>'''
@@ -231,7 +231,7 @@ def build_events():
         facts = ""
         if e["facts"]:
             facts = '<div class="facts fade" style="margin-top:48px">' + "".join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in e["facts"]) + "</div>"
-        note = f'<p class="small fade">{e["note"]}</p>' if e.get("note") else ""
+        note = f'<p class="note fade">{e["note"]}</p>' if e.get("note") else ""
         chap1 = f'''<section class="ev-chap" id="contexte"><div class="wrap ev-brief">
  <p class="num fade">01</p>
  <div class="txt"><p class="label fade">Le contexte</p><p class="fade">{e["ctx"]}</p>{note}{facts}</div>
@@ -270,7 +270,7 @@ def build_events():
  <a href="{prev["file"]}"><span class="label">Précédent</span><span class="t-h3">{prev["t"]}</span></a>
  <a href="{nxt["file"]}"><span class="label">Suivant</span><span class="t-h3">{nxt["t"]}</span></a>
 </nav>'''
-        end = f'''<section class="ev-chap"><div class="wrap cta"><p class="label fade">Réalisations</p><h2 class="t-h2 fade">Le prochain, <em>c'est</em> le vôtre</h2>
+        end = f'''<section class="ev-chap ev-end"><div class="wrap cta"><p class="label fade">Réalisations</p><h2 class="t-h2 fade">Le prochain, <em>c'est</em> le vôtre</h2>
  <div class="actions fade" style="justify-content:center"><a class="btn" href="devis.html">Demander un devis</a><a class="link" href="realisations.html">Tous les événements</a></div>
  <p class="fade" style="margin-top:8px">Le service : <a class="link" href="{e["svc"]}">{SVC_LABEL[e["svc"]]}</a></p></div></section>'''
         style = f'<style>body.ev{{--ev-bg:{bg};--ev-fg:{fg};--ev-ac:{ac};--ev-tx:{tx}}}</style>\n'
