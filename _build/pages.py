@@ -814,7 +814,7 @@ def agence():
    ("Aujourd'hui", "Partenaire de l'Office de Tourisme de Nîmes, intervenante à l'École Tunon, cofondatrice du cercle H9RITAGE."),
  ])}
 </div></section>
-<section class="sec bg-cypres on-dark"><div class="wrap">
+<section class="sec bg-blanc"><div class="wrap">
  <figure class="quote fade"><div class="rule" aria-hidden="true"><i></i></div><blockquote>« Une organisation rigoureuse, un personnel impliqué et une communication efficace : c'est de ce constat qu'est né MH Event. »</blockquote><figcaption class="who">Mathilde Heyral, présidente</figcaption></figure>
 </div></section>
 <section class="sec"><div class="wrap">

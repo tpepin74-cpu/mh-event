@@ -1140,11 +1140,38 @@ ol.rows{margin:0;padding:0;list-style:none}
  .cards{column-gap:36px}
  .ftr .wrap,.ftr-grid,.ftr-bot{max-width:none;width:100%}
 }
-/* Petits titres et signature de fond en vert cyprès, sur les fonds clairs */
-body:not(.ev) .sec:not(.on-dark):not(.bg-cypres) .label:not(:has(+ h1)),.pbs-l,.band-t .label{color:var(--cypres)}
+/* Signature de fond en vert cyprès, sur les fonds clairs */
 .stack::after,.pbs-in::after,.hxs-h::after,.band-t::after,.sol-h::after,.wrap.cta::after{background:var(--cypres);-webkit-mask:url(../img/logo-bordeaux.webp) center/contain no-repeat;mask:url(../img/logo-bordeaux.webp) center/contain no-repeat;opacity:.1;filter:blur(5px)}
 .on-dark .stack::after,.on-dark .wrap.cta::after,.on-dark.wrap.cta::after,.bg-cypres .wrap.cta::after,body.ev-dark .stack::after,body.ev-dark .wrap.cta::after{background:var(--pierre);opacity:.06;filter:blur(7px)}
 /* Filet : traits verts, losange doré (tout doré sur les fonds bordeaux ou verts) */
 .rule::before,.rule::after{background:var(--cypres)}
 .rule i,body.ev .rule i{background:var(--or)}
 .on-dark .rule::before,.on-dark .rule::after,.bg-cypres .rule::before,.bg-cypres .rule::after,.bg-bordeaux .rule::before,.bg-bordeaux .rule::after,body.ev-dark .rule::before,body.ev-dark .rule::after{background:var(--or)}
+/* ================= Vert sur blanc, pied de page bordeaux, concierge vert =================
+   --sauge : vert cyprès éclairci, pour rester lisible sur le bordeaux et sur le vert */
+:root{--sauge:#B4C2A4}
+.bg-blanc{background:#fff}
+.bg-blanc .t-xl,.bg-blanc .t-h2,.bg-blanc .t-xl em,.bg-blanc .t-h2 em{color:var(--cypres)}
+.bg-blanc .lead,.bg-blanc blockquote,.bg-blanc .quote .who,.bg-blanc .meta,.bg-blanc .meta a{color:var(--cypres)}
+.bg-blanc .btn{background:var(--cypres);border-color:var(--cypres);color:#fff}
+.bg-blanc .btn.line,.bg-blanc .btn:hover{background:transparent;color:var(--cypres)}
+.bg-blanc .btn.line:hover{background:var(--cypres);color:#fff}
+.ftr{background:var(--bordeaux);position:relative;overflow:hidden;isolation:isolate;border-top:6px solid var(--cypres)}
+.ftr-svc .ftr-h{color:var(--sauge);display:flex;align-items:center;gap:10px}
+.ftr-svc .ftr-h::before{content:"";flex:none;width:6px;height:6px;background:var(--sauge);transform:rotate(45deg)}
+.ftr-svc li a:hover,.ftr-co a:hover,.ftr-links a:hover,.ftr-svc .ftr-h a:hover{color:var(--sauge)}
+.ftr-svc li a,.ftr-co{color:rgba(255,255,255,.86)}
+.ftr-soc{gap:10px}
+.ftr-soc a{width:38px;height:38px;background:var(--cypres);opacity:1;transition:background .3s ease,color .3s ease}
+.ftr-soc a:hover{background:var(--sauge);color:var(--cypres);opacity:1}
+.ftr-bot{position:relative;border-top:0;padding-top:22px;padding-bottom:4px;font-size:13.5px;color:rgba(255,255,255,.86)}
+.ftr-bot::before{content:"";position:absolute;z-index:-1;top:0;bottom:-200px;left:50%;width:100vw;transform:translateX(-50%);background:var(--cypres)}
+.chat-fab{background:var(--cypres)!important;border-color:var(--cypres)!important;color:#fff!important}
+.chat-fab::before{background:var(--sauge)!important}
+.chat-fab:hover{background:#2F3B28!important;border-color:#2F3B28!important}
+.ftr .chat-fab,.ftr+.chat-fab{box-shadow:none}
+@media (min-width:900px){.chat-fab{box-shadow:0 0 0 1px rgba(255,255,255,.28)}.ftr-bot{padding-right:190px}}
+.ftr{z-index:71}
+.chat-fab{box-shadow:0 0 0 1px rgba(255,255,255,.28)!important}
+.cta .actions{justify-content:center}
+.quote blockquote{text-wrap:balance}
