@@ -1248,3 +1248,37 @@ body:has(.hdr.light) .bc{top:calc(var(--safe-t) + 108px)}
 /* Liste sans numéros (page L'agence) */
 .rows.nonum li{grid-template-columns:1fr}.rows.nonum p{grid-column:auto}
 @media (min-width:860px){.rows.nonum li{grid-template-columns:minmax(220px,.9fr) 1.1fr auto}}
+
+/* Accueil : boutons centrés, marges équilibrées */
+.hh .entries{margin-top:clamp(18px,3vh,30px);gap:24px}
+.hh .entries .btn{padding-inline:24px;text-indent:.16em}
+@media (max-width:760px){.hh .entries{margin-top:10px;gap:14px}}
+
+/* Accueil : villes et questions centrées, lignes animées à l'apparition */
+.cityg{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(44px,4.6vw,68px) clamp(28px,3.4vw,56px);border-top:0}
+.cityg li{flex:0 1 270px;padding:26px 0 0;border-bottom:0;justify-items:center;text-align:center;gap:14px;position:relative}
+.cityg li:nth-child(7){--k:6!important}
+.cityg h3,.cityg p{text-wrap:balance}
+.cityg li::before{content:"";position:absolute;top:0;left:50%;width:64px;height:1px;margin-left:-32px;background:var(--or)}
+.cityg li::after{content:"";position:absolute;top:-3px;left:50%;width:7px;height:7px;margin-left:-3.5px;background:var(--or);transform:rotate(45deg)}
+.anim .cityg li::before{transform:scaleX(0);transition:transform 1.2s var(--ease) calc(var(--k)*120ms + .35s)}
+.anim .cityg li::after{transform:rotate(45deg) scale(0);transition:transform .8s var(--ease) calc(var(--k)*120ms + .25s)}
+.anim .cityg.on li::before{transform:none}
+.anim .cityg.on li::after{transform:rotate(45deg)}
+@media (hover:hover){.anim .cityg.on li:hover::before{transform:scaleX(1.9);transition-delay:0s}.anim .cityg.on li:hover::after{transform:rotate(225deg);transition-delay:0s}}
+.seo-in{grid-template-columns:minmax(0,1fr);justify-items:center;gap:clamp(64px,7vw,110px)}
+.seo .prose{margin:0;max-width:860px;text-align:center}
+.seo .prose h2{text-wrap:balance}
+.seo .prose p{text-wrap:pretty}
+.seo-faq{width:100%;max-width:860px}
+.seo-faq h2.label{text-align:center}
+.seo-faq .faq{margin-top:26px}
+@media (max-width:760px){.cityg{gap:44px}.cityg li{flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){.cityg li::before,.cityg li::after{transition:none!important}}
+.seo .prose p{max-width:none;margin-inline:auto}
+.cityg li{flex-basis:284px}
+.cityg h3{font-size:22px}
+.seo-faq{text-align:center}.seo-faq .faq{text-align:left}
+@media (max-width:760px){.cityg li{flex-basis:100%}.hh-t{font-size:calc((100vw - 2*var(--gut) - 12px) / 10.6)}}
+.seo-faq .actions{justify-content:center}
+.seo-faq .link{display:table;margin-inline:auto}
