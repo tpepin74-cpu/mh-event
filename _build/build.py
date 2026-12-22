@@ -18,11 +18,22 @@ def dims(name):
         _dims[name] = Image.open(p).size
     return _dims[name]
 
+def sharp(sizes, w, h):
+    """Une photo paysage recadrée dans un cadre vertical est affichée plus large que son cadre :
+    on annonce sa vraie largeur au navigateur, sinon il charge la petite version (photo floue)."""
+    if w <= h:
+        return sizes
+    if sizes == "100vw":  # photo plein écran
+        return f"(max-aspect-ratio:3/2) {round(w / h * 100)}vh, 100vw"
+    k = min(w / h / 0.75, 2)
+    return re.sub(r"(\d+)vw", lambda m: f"{round(int(m.group(1)) * k)}vw", sizes)
+
 def img(name, alt, sizes="100vw", eager=False, cls=""):
     w, h = dims(name)
     mw, mh = Image.open(f"{IMG}/{name}-m.webp").size
     load = 'fetchpriority="high" loading="eager"' if eager else 'loading="lazy"'
     c = f' class="{cls}"' if cls else ""
+    sizes = sharp(sizes, w, h)
     return (f'<img{c} src="{IMG}/{name}-m.webp" srcset="{IMG}/{name}-m.webp {mw}w, {IMG}/{name}.webp {w}w" '
             f'sizes="{sizes}" width="{w}" height="{h}" alt="{H.escape(alt)}" {load} decoding="async">')
 
@@ -379,7 +390,7 @@ def logos(names):
            "nimes-tourisme": "Nîmes Tourisme", "golfe-saint-tropez": "Golfe de Saint-Tropez", "reseau-entreprendre": "Réseau Entreprendre Provence",
            "cci-pays-arles": "CCI Pays d'Arles", "hotels-de-nimes": "Les Hôtels de Nîmes", "entent": "ENTENT", "gepa": "GEPA", "sowell": "SoWell",
            "alcrys": "Alcrys", "michel-biet": "Michel Biet", "festival-gastronomie": "Festival de la gastronomie", "cds-groupe": "CDS Groupe",
-           "domaine-robert": "Domaine Robert", "stars-metiers": "Stars & Métiers"}
+           "domaine-robert": "Domaine Robert", "exyte": "Exyte", "wiko": "Wiko", "ligue-mediterranee-football": "Ligue Méditerranée de Football", "stars-metiers": "Stars & Métiers"}
     out = []
     for n in names:
         w, h = Image.open(f"{IMG}/clients/{n}.webp").size

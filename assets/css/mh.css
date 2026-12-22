@@ -1045,3 +1045,17 @@ h1,h2,h3,.t-xl,.t-h2,.band-h{max-width:100%}
 main .wrap{min-width:0}
 @media (max-width:600px){.hh-t{white-space:normal;font-size:calc((100vw - 2*var(--gut) - 12px) / 12.2);line-height:1.04}.hh-t>span{display:block}}
 .pbs-st>*,.pbs-in{min-width:0;max-width:100%}.pbs-t{max-width:100%}
+
+/* Nouveaux team buildings, double logo, dernier logo seul sur sa ligne */
+.tbn{scroll-margin-top:80px}
+.tbn .incl b{font-weight:500}
+.tbn-ph{display:grid;gap:clamp(8px,1vw,14px);width:100%;max-width:600px;justify-self:center}
+.tbn-ph .ph{aspect-ratio:auto}
+.tbn-ph.cuis{grid-template-columns:1fr 1fr}
+.tbn-ph.cuis .ph:first-child{grid-column:1/-1;aspect-ratio:598/338}
+.tbn-ph.cuis .ph{aspect-ratio:290/330}
+.tbn-ph.vin .ph{aspect-ratio:848/530}
+.tbn-ph.vin .ph+.ph{width:62%;justify-self:end;aspect-ratio:1/1}
+.rows h3 a{border-bottom:1px solid var(--or)}
+.two-l{display:grid;grid-template-columns:1fr 1fr;gap:12%;align-items:center;justify-items:center;width:100%}
+.logos li:last-child:nth-child(4n+1){grid-column:1/-1}

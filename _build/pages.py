@@ -101,7 +101,7 @@ def home():
  <div class="hero-body"><div class="hh">
   <h1 class="hh-h" id="h-title"><span class="hh-t"><span>Agence</span> <span>événementielle</span></span> <span class="hh-c">{"".join(f'<span>{c}<i class="sr">{", " if k < len(CITIES)-1 else ""}</i></span>' for k, c in enumerate(CITIES))}</span></h1>
   <p class="lead">Séminaires, team building, journées bien-être, soirées, hôtels et mariages.</p>
-  <div class="entries"><a class="btn green" href="entreprises/">Une entreprise</a><a class="btn green" href="hotels/">Un hôtel</a><a class="btn green" href="particuliers/">Un particulier</a></div>
+  <div class="entries"><a class="btn green" href="entreprises/">Entreprise</a><a class="btn green" href="hotels/">Hôtel</a><a class="btn green" href="particuliers/">Particulier</a></div>
  </div></div>
  <button class="v-pause" type="button" aria-pressed="false" aria-label="Mettre la vidéo en pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg></button>
  <a class="hero-down" href="#suite" aria-label="Découvrir la suite">{DOWN}</a>
@@ -157,7 +157,7 @@ def home():
  <div class="stack center" style="margin-bottom:clamp(48px,6vw,88px)"><p class="label fade">Nos prestations</p><h2 class="t-h2 fade">Les prestations de notre agence <em>événementielle</em></h2></div>
  {cards([
    ("entreprises/seminaire/", "seminaire-mh-event-organisation-seminaire-montpellier", "Séminaire sous chapiteau près de Montpellier", "Séminaires", "Lieu, hébergement, programme et temps forts, clés en main."),
-   ("entreprises/team-building/", "tb-team-building-marche-des-senteurs-mh-event-avril-2026", "La Marche des senteurs dans les calanques", "Team building", "Quinze activités, du littoral aux manades de Camargue."),
+   ("entreprises/team-building/", "tb-team-building-marche-des-senteurs-mh-event-avril-2026", "La Marche des senteurs dans les calanques", "Team building", "Dix-huit activités, du Cluedo géant aux manades de Camargue."),
    ("entreprises/soiree-entreprise/", "hotel-soiree-fin-annee-entreprise-alcrys-decembre-2025", "Soirée de fin d'année d'entreprise", "Soirées &amp; inaugurations", "Galas, Christmas party, lancements et inaugurations."),
    ("entreprises/journee-bien-etre/", "bienetre-cours-yoga-evenement-bien-etre", "Cours de yoga en terrasse", "Journées bien-être", "Yoga, relaxation sonore, Pilates : des équipes qui respirent."),
    ("hotels/animation-dynamisation/", "hotel-soiree-saxophone-lounge-hotel-marseille-dynamisation", "Soirée saxophone lounge en hôtel à Marseille", "Animation d'hôtels", "Soirées vitrines et Déjeuner Corpo pour faire venir du monde."),
@@ -171,7 +171,7 @@ def home():
  {head_block("Ils nous font confiance", "Les réalisations de l'agence, <em>de Marseille à Nîmes</em>", "Hôtels, grandes entreprises, réseaux d'entrepreneurs, collectivités et futurs mariés : quelques réalisations récentes.", center=True)}
  <ul class="figs fade"><li><b>5,0</b><span>sur 35 avis Google</span></li><li><b>{len(EVENTS)}</b><span>réalisations à découvrir</span></li><li><b>48 h</b><span>pour recevoir votre devis</span></li></ul>
  <div class="vign">{"".join(vignette(e) for e in picks)}</div>
- <div style="margin-top:clamp(64px,8vw,120px)">{logos(["golden-tulip","pasino-grand","odalys-euromed","entent","golfe-saint-tropez","reseau-entreprendre","gepa","cci-pays-arles"])}</div>
+ <div style="margin-top:clamp(64px,8vw,120px)">{logos(["golden-tulip","pasino-grand","odalys-euromed","entent","golfe-saint-tropez","reseau-entreprendre","gepa","cci-pays-arles","exyte"])}</div>
  <figure class="quote fade" style="margin-top:clamp(64px,8vw,120px)"><div class="rule" aria-hidden="true"><i></i></div><blockquote>« Mathilde transforme chaque moment en une expérience unique, fluide et parfaitement orchestrée. »</blockquote>
  <figcaption class="who">Lucie Lauzel · avis Google · <a href="https://share.google/i5QVzxkjr3eyGyZ6x" target="_blank" rel="noopener" style="color:var(--bordeaux)">5,0 sur 35 avis</a></figcaption></figure>
  <div class="actions center fade" style="margin-top:clamp(48px,6vw,80px);justify-content:center"><a class="btn line" href="realisations/">Toutes les réalisations</a></div>
@@ -217,12 +217,12 @@ def entreprises():
          ("entreprises/inauguration/", "lancement-inauguration-machine-industrielle-societe-entent-vitrolles-paca-2", "Invités découvrant une machine lors d'une inauguration", "Inaugurations <em>&amp; lancements</em>", "Locaux, machine, produit : le jour où l'on vous découvre."),
          ("entreprises/journee-bien-etre/", "bienetre-cours-yoga-evenement-bien-etre", "Cours de yoga face aux collines", "Journées <em>bien-être</em>", "Yoga, relaxation sonore, massages pour vos équipes."),
          ("entreprises/conference-salon-afterwork/", "afterwork-conference-wiko-afterwork-aix", "Conférence devant un public à Aix-en-Provence", "Conférences, salons <em>&amp; afterworks</em>", "Réseaux, conférences, salons professionnels."),
-         ("entreprises/team-building/", "tb-team-building-eveil-corporal-mh-event-cohesion", "Éveil corporel sur la plage", "Team <em>building</em>", "Quinze créations, dès 28 € HT par personne."),
+         ("entreprises/team-building/", "tb-team-building-eveil-corporal-mh-event-cohesion", "Éveil corporel sur la plage", "Team <em>building</em>", "Dix-huit créations, dès 28 € HT par personne."),
          ("entreprises/hotes-hotesses/", "hotesses-hotesses-mh-event-pasino-aix-tenues-noires", "Hôtesses en tenue noire au Pasino", "Hôtes <em>&amp; hôtesses</em>", "Les Angelines, formées par une ancienne cheffe hôtesse."),
         ],
         band="Un séminaire, une soirée, une inauguration ? Devis sous 48 heures.",
         real=["inauguration-pulse-entent", "soiree-o-delice-ligue-football", "rencontres-economiques-nautisme-saint-tropez"],
-        logos=["entent", "gepa", "pasino-grand", "reseau-entreprendre", "golfe-saint-tropez", "cci-pays-arles", "alcrys", "michel-biet"],
+        logos=["exyte", "entent", "gepa", "pasino-grand", "reseau-entreprendre", "golfe-saint-tropez", "cci-pays-arles", "alcrys", "michel-biet"],
         cta_t="Votre prochain <em>événement</em>", cta_p="Date, nombre de participants, ville : trois informations suffisent pour un premier devis."))
 
 def services_entreprises():
@@ -245,7 +245,7 @@ def services_entreprises():
         faq_h="Organiser <em>un séminaire</em>",
         faq=[("Combien de temps à l'avance faut-il organiser un séminaire ?", "Idéalement trois à six mois avant, pour réserver le lieu et l'hébergement. Un séminaire plus proche reste possible : MH Event vous dit franchement ce qui est faisable."),
              ("Pouvez-vous trouver le lieu du séminaire ?", "Oui. MH Event cherche et réserve domaines, mas, hôtels et lieux patrimoniaux à Nîmes, Aix-en-Provence, Marseille, au Pont du Gard et en Camargue."),
-             ("Le team building peut-il être intégré au séminaire ?", "Oui, en demi-journée ou en réveil du matin : quinze activités existent, de la Marche des senteurs à l'immersion en manade.")],
+             ("Le team building peut-il être intégré au séminaire ?", "Oui, en demi-journée ou en réveil du matin : dix-huit activités existent, de la Marche des senteurs à l'immersion en manade.")],
         related=[("entreprises/team-building/", "Team building"), ("entreprises/journee-bien-etre/", "Journées bien-être"), ("entreprises/soiree-entreprise/", "Soirées & galas"), ("entreprises/hotes-hotesses/", "Hôtes & hôtesses")],
         cta_t="Votre <em>séminaire</em>", cta_p="Racontez vos objectifs et vos contraintes : Mathilde revient vers vous avec une première proposition."))
 
@@ -282,9 +282,10 @@ def services_entreprises():
         duo=[("hotel-groupement-personnes-soiree-evenement-hotel-marseille", "Invités réunis pour une soirée en hôtel"), ("hotel-applaudissement-rires-groupe-soiree-evenement", "Collaborateurs qui rient et applaudissent")],
         rows_k="Formules", rows_h="Votre fin <em>d'année</em>",
         rows=[("Soirée de fin d'année", "Cocktail ou dîner, animation, DJ."), ("Soirée Hiver blanc", "Danseuses, chanteur et DJ, environ 100 personnes.", "4 300 € HT"),
-              ("Christmas party résidentielle", "Journée, soirée, nuit et réveil bien-être, pour un grand groupe.")],
+              ("Christmas party résidentielle", "Journée, soirée, nuit et réveil bien-être, pour un grand groupe."),
+              ('<a href="entreprises/team-building/#atelier-culinaire">L\'Atelier de Noël</a>', "Un menu cuisiné ensemble avec un chef, partagé à la même table.")],
         band="Réservez votre date de décembre dès maintenant.",
-        real=["soiree-fin-annee-alcrys", "odalys-euromed-marseille"], faq_h="Préparer <em>décembre</em>",
+        real=["seminaire-hiver-christmas-party-exyte", "soiree-fin-annee-alcrys", "decoration-hiver-golden-tulip-marseille"], faq_h="Préparer <em>décembre</em>",
         faq=[("Quand réserver sa Christmas party ?", "Dès septembre : les lieux et les artistes de décembre partent vite. Plus tôt vous posez la date, plus le choix est large."),
              ("Peut-on organiser la soirée dans nos locaux ?", "Oui. MH Event transforme vos locaux ou un hôtel avec un décor de fin d'année, un traiteur et des animations."),
              ("Proposez-vous une formule avec nuit ?", "Oui : journée, soirée, nuit sur place et réveil Pilates ou yoga, comme pour une Christmas party d'environ 140 personnes à Nîmes en 2026.")],
@@ -352,6 +353,9 @@ def services_entreprises():
 
 # ---------------------------------------------------------------- team building
 TB_ROWS = [
+ ('<a href="entreprises/team-building/#cluedo">Cluedo grandeur nature</a>', "Enquête immersive avec comédiens, de 1h30 à 2h30, sans limite de participants.", "sur devis"),
+ ('<a href="entreprises/team-building/#assemblage">L\'Atelier d\'assemblage</a>', "Créer sa cuvée avec un vigneron du Luberon, 1h30.", "sur devis"),
+ ('<a href="entreprises/team-building/#atelier-culinaire">L\'Atelier culinaire</a>', "Un menu préparé avec un chef, une version de Noël.", "sur devis"),
  ("Instant Zen Détente", "Yoga flow, relaxation sonore, moodboard. 5 à 80 personnes.", "dès 47 €"),
  ("Instant Zen Active", "Yoga dynamique, confiance, méditation. 5 à 80 personnes.", "dès 49 €"),
  ("La Fabrique des couleurs", "Colorimétrie des personnalités, création collective. 5 à 25 personnes.", "dès 45 €"),
@@ -369,27 +373,53 @@ TB_ROWS = [
  ("Parcours gourmand · Aix", "Sur les pas du Roi René.", "dès 70 €"),
 ]
 
+TB_NEW = f'''<section class="sec tbn" id="cluedo"><div class="wrap intro">
+ <div class="txt">{head_block("Nouveau · enquête immersive", "Cluedo <em>grandeur nature</em>", "Plongez vos collaborateurs au cœur d'une véritable enquête grandeur nature, où observation, réflexion, communication et esprit d'équipe seront les clés pour élucider le mystère&nbsp;!")}
+  <p class="fade">L'expérience débute par une scène théâtrale d'une dizaine de minutes, interprétée par une troupe de comédiens professionnels, qui plonge les participants dans l'intrigue.</p>
+  <p class="fade">Répartis en équipes, les collaborateurs endossent ensuite le rôle d'enquêteurs. Chaque personnage prend place à un poste dédié, auprès duquel les équipes se succèdent pour mener leurs interrogatoires, recueillir des indices, confronter les témoignages et tenter de résoudre l'enquête.</p>
+  <p class="fade">Entre rebondissements, secrets et fausses pistes, quelle équipe parviendra à démêler le vrai du faux&nbsp;?</p>
+  <ul class="incl fade"><li><span><b>Durée</b> : de 1h30 à 2h30</span></li><li><span><b>Participants</b> : sans limitation, le nombre de comédiens et de postes d'enquête s'adapte à la taille du groupe</span></li><li><span><b>Scénarios</b> : plusieurs intrigues au choix</span></li><li><span><b>Objectifs</b> : cohésion d'équipe, communication, écoute, logique et réflexion collective</span></li></ul>
+  <div class="actions fade"><a class="btn" href="{dv("Team building Cluedo")}">Demander un devis</a><a class="link" href="realisations/soiree-cluedo-golden-tulip-marseille/">Voir la soirée Cluedo</a></div></div>
+ {duo("cluedo-interrogatoire-inspectrice-golden-tulip-marseille", "L'inspectrice interroge un témoin", "cluedo-equipe-indices-golden-tulip-marseille", "Une comédienne auprès d'une équipe d'enquêteurs")}
+</div></section>
+<section class="sec tbn bg-pierre" id="assemblage"><div class="wrap intro rev">
+ <div class="txt">{head_block("Nouveau · team building œnologique", "L'Atelier <em>d'assemblage</em>", "Un vigneron, six cépages et votre équipe.")}
+  <p class="fade">Accompagnés du vigneron du Domaine Ruffinatto, domaine familial de Ménerbes en AOP Luberon, vos collaborateurs découvrent les arômes et les cépages avant de composer leur propre cuvée. Une expérience sensorielle et collaborative qui se termine par une dégustation à l'aveugle et l'élection du Grand Cru de la journée.</p>
+  <ul class="incl fade"><li><span><b>Le nez</b> : initiation ludique aux arômes (20 min)</span></li><li><span><b>Les cépages</b> : découverte de six cépages du domaine (15 min)</span></li><li><span><b>L'assemblage</b> : création et baptême de la cuvée par équipe, avec personnalisation possible de l'étiquette (30 min)</span></li><li><span><b>Le verdict</b> : dégustation à l'aveugle, vote et diplôme personnalisé pour l'équipe gagnante (25 min)</span></li></ul>
+  <p class="small fade">Durée de l'atelier : 1h30. En option : accord mets &amp; vins commenté par le vigneron pendant le repas.</p>
+  <div class="actions fade"><a class="btn" href="{dv("Team building Atelier d'assemblage")}">Demander un devis</a></div></div>
+ <div class="tbn-ph vin">{ph("tb-atelier-assemblage-vin-domaine-ruffinatto-luberon", "Bouteille du Domaine Ruffinatto, AOP Luberon, et verres de dégustation", "")}{ph("tb-atelier-assemblage-degustation-equipe", "Participants réunis autour des verres de dégustation", "")}</div>
+</div></section>
+<section class="sec tbn" id="atelier-culinaire"><div class="wrap intro">
+ <div class="txt">{head_block("Nouveau · atelier culinaire", "On cuisine ensemble, <em>on partage à la même table</em>", "Une expérience gourmande et conviviale pour renforcer les liens au sein de votre équipe.")}
+  <p class="fade">Dans un lieu privatisé, vos collaborateurs préparent ensemble un menu accompagné par un chef, découvrent les épices lors d'un atelier olfactif, puis partagent leurs créations autour d'une grande tablée.</p>
+  <ul class="incl fade"><li>Accueil convivial et animation pour briser la glace</li><li>Atelier de cuisine collaborative avec un chef</li><li>Découverte sensorielle des épices</li><li>Déjeuner partagé autour des plats réalisés ensemble</li></ul>
+  <p class="small fade"><b>Au fil des saisons</b> : l'atelier change de menu et d'ambiance, avec une version festive en fin d'année, L'Atelier de Noël. Visuels du lieu : Maison Chaliot, Marseille.</p>
+  <div class="actions fade"><a class="btn" href="{dv("Team building Atelier culinaire")}">Demander un devis</a></div></div>
+ <div class="tbn-ph cuis">{ph("tb-atelier-culinaire-cuisine-maison-chaliot-marseille", "Cuisine ouverte de la Maison Chaliot à Marseille", "")}{ph("tb-atelier-culinaire-salle-maison-chaliot-marseille", "Salle de la Maison Chaliot", "")}{ph("tb-atelier-culinaire-grande-tablee-maison-chaliot-marseille", "Grande tablée dressée vue d'en haut", "")}</div>
+</div></section>'''
+
 def team_building():
     service_page("entreprises/team-building/", dict(
         aud="entreprises", crumb="Team building", name="Team building en Provence et dans le Gard", stype="Team building",
-        title="Team building en Provence : 15 activités dès 28 € | MH Event",
-        desc="Quinze team buildings originaux à Nîmes, Aix-en-Provence, au Pont du Gard et en Camargue : bien-être, cohésion, patrimoine. Dès 28 € HT par personne.",
+        title="Team building en Provence : 18 activités dès 28 € | MH Event",
+        desc="Dix-huit team buildings originaux à Nîmes, Aix, Marseille et en Camargue : Cluedo géant, atelier vin, cuisine, bien-être, patrimoine. Dès 28 € HT par personne.",
         devis="Team building", hero=("tb-team-building-eveil-corporal-mh-event-cohesion", "Éveil corporel sur la plage"),
-        h1="Team <em>building</em>", lead="Quinze créations originales, clés en main, dès 28 € HT par personne.",
+        h1="Team <em>building</em>", lead="Dix-huit créations originales, clés en main, dès 28 € HT par personne.",
         k2="Catalogue 2026", h2="Des expériences <em>qui soudent</em>",
         intro="Toutes les activités sont conçues par MH Event et animées par des professionnels : coachs, sophrologues, professeure de yoga, guides. Elles s'adaptent au lieu, au nombre de participants et à vos objectifs.",
         incl=["Conception et mise en place", "Intervenants qualifiés", "Coordination sur site", "Adaptable en séminaire", "Intérieur ou extérieur", "De 3 à 240 participants"],
         duo=[("tb-team-building-yoga-relaxation-sonore", "Yoga et relaxation sonore dans l'herbe"), ("tb-team-building-sport-olympiades-marseille", "Olympiades d'entreprise à Marseille")],
-        rows_k="Prix HT par personne", rows_h="Les quinze <em>activités</em>",
+        rows_k="Prix HT par personne", rows_h="Les dix-huit <em>activités</em>",
         rows=TB_ROWS, note="Options : accueil café dès 10 €, déjeuner dès 30 €, coordination sur site dès 250 € la demi-journée, hôtesse d'accueil (voir Hôtes &amp; hôtesses).",
-        extra=f'''<section class="sec"><div class="wrap"><div class="stack" style="margin-bottom:clamp(40px,5vw,72px)"><p class="label fade">Par destination</p><h2 class="t-h2 fade">Où <em>partir</em></h2></div>
+        extra=TB_NEW + f'''<section class="sec"><div class="wrap"><div class="stack" style="margin-bottom:clamp(40px,5vw,72px)"><p class="label fade">Par destination</p><h2 class="t-h2 fade">Où <em>partir</em></h2></div>
  {cards([
    ("entreprises/team-building/nimes/", "tb-team-building-crocodiles-nimes-mh-event", "Sur la route des Crocodiles à Nîmes", "À <em>Nîmes</em>", "Trois parcours exclusifs au cœur du patrimoine."),
    ("entreprises/team-building/aix-en-provence/", "tb-team-building-speed-meeting-hotel-renaissance-aix", "Team building à Aix-en-Provence", "À <em>Aix-en-Provence</em>", "Fontaines, impro, calissons."),
    ("entreprises/team-building/pont-du-gard/", "tb-team-building-marche-des-senteurs-mh-event-avril-2026", "Marche des senteurs", "Au <em>Pont du Gard</em>", "Yoga et garrigue au pied du monument."),
    ("entreprises/team-building/camargue/", "tb-team-building-visite-manade-taureaux-camargue", "Visite de manade en Camargue", "En <em>Camargue</em>", "Une journée en manade, jusqu'à 240 personnes."),
  ])}</div></section>''',
-        band="Votre team building, conçu pour votre équipe.",
+        band="Votre team building, conçu pour votre équipe.", real=["soiree-cluedo-golden-tulip-marseille", "defis-sportifs-odalys-euromed"],
         faq_h="Bon <em>à savoir</em>",
         faq=[("Combien coûte un team building ?", "Les activités démarrent à 28 € HT par personne pour le Speed Meeting et vont jusqu'à 80 € HT pour l'immersion complète en manade, transport compris."),
              ("Pourquoi certaines activités sont-elles exclusives à Nîmes ?", "Elles ont été conçues à la demande de l'Office de Tourisme et des Congrès de Nîmes, dont MH Event est partenaire depuis 2026."),
@@ -554,7 +584,7 @@ def services_hotels():
         rows=[("Comedy Club", "Stand-up dans les salons ou sur le rooftop."), ("Quiz et blind test", "Des équipes, un animateur, des lots."), ("Casino", "Tables de jeu et ambiance."),
               ("Piano-bar et guinguette", "Musique live au bar ou en terrasse."), ("Ciné-club immersif, soirée ski, années 80-90", "Des thèmes qui changent chaque mois.")],
         band="Vous voulez remplir votre bar en semaine ?",
-        real=["golden-night-golden-tulip-marseille", "golden-plus-concept", "soiree-feria-sowell-nimes"], faq_h="Animer <em>son hôtel</em>",
+        real=["soiree-jazz-lounge-golden-tulip-marseille", "golden-night-golden-tulip-marseille", "golden-plus-concept", "soiree-feria-sowell-nimes"], faq_h="Animer <em>son hôtel</em>",
         faq=[("Combien coûte une soirée de dynamisation ?", "Chaque soirée fait l'objet d'un devis, dans le cadre d'un programme sur l'année : le prix dépend du thème, des artistes et de la fréquence."),
              ("La soirée doit-elle être gratuite pour le public ?", "Pas forcément. Les Golden Night du Golden Tulip Marseille Euromed sont gratuites et ouvertes à tous ; d'autres hôtels choisissent une entrée payante ou un menu."),
              ("Quel engagement est demandé ?", "Un engagement sur la durée, pour installer un rendez-vous que la clientèle locale attend chaque mois.")],
@@ -578,7 +608,7 @@ def services_hotels():
               ("Velvet Lounge · Piano Club", "Saxophone ou piano.", "1 850 · 2 400 €"), ("Hiver blanc", "Danseuses, chanteur, DJ, environ 100 personnes.", "4 300 €"),
               ("Quiz, blind test, casino", "Jeux et animations.", "dès 1 790 €"), ("Comedy Club, cabaret, mentalisme", "Dîners-spectacles.", "sur devis")],
         band="Recevez le catalogue pour votre équipe commerciale.",
-        real=["odalys-euromed-marseille"], faq_h="Le <em>catalogue</em>",
+        real=["soiree-blanche-opera-champagne-odalys-euromed", "live-painting-saxophone-odalys-euromed", "soiree-mentalisme-odalys-euromed", "soiree-cluedo-golden-tulip-marseille"], faq_h="Le <em>catalogue</em>",
         faq=[("Qui vend la soirée au client ?", "Votre équipe commerciale, dans sa proposition de séminaire. MH Event organise ensuite la soirée de A à Z."),
              ("Les prix sont-ils fixes ?", "Ce sont des prix indicatifs HT ; le devis final dépend de la date, du lieu et du nombre de participants."),
              ("Existe-t-il une version pour notre ville ?", "Le catalogue existe en version Marseille et Nîmes, avec des artistes locaux ; d'autres villes sont possibles.")],
@@ -640,7 +670,7 @@ def services_hotels():
         faq_h="Team building <em>en hôtel</em>",
         faq=[("Les activités se tiennent-elles dans l'hôtel ?", "La plupart, oui : en salle, en terrasse ou dans le jardin. D'autres se jouent à proximité, comme la Marche des senteurs."),
              ("Comment l'intégrer à nos devis ?", "MH Event vous transmet des prix par personne que vos commerciaux reprennent directement dans leurs propositions."),
-             ("Où voir toutes les activités ?", "Le catalogue complet des quinze team buildings est présenté sur la page Team building entreprises.")],
+             ("Où voir toutes les activités ?", "Le catalogue complet des dix-huit team buildings est présenté sur la page Team building entreprises.")],
         related=[("entreprises/team-building/", "Le catalogue complet"), ("hotels/soirees-seminaires/", "Soirées séminaires"), ("hotels/hotes-hotesses/", "Hôtes & hôtesses")],
         cta_t="Enrichissez <em>vos offres</em>", cta_p="Recevez les fiches des activités et les prix pour vos commerciaux.", price=28))
 

@@ -21,6 +21,22 @@ EVENTS = [
       dis=["Programmation mensuelle", "Comedy Club, murder party, soirée jazz, blind test", "Dîner bien-être « Green &amp; Care »", "Artistes, régie et accueil"],
       facts=[("4 juin 2026", "Première soirée"), ("1 / mois", "Ouverte au public"), ("4", "Humoristes sur scène")],
       quote=("Hier c'était top.", "La cliente, le lendemain de la première"), th="figue", v="a"),
+ dict(slug="soiree-jazz-lounge-golden-tulip-marseille", t="Soirée Jazz Lounge", wm=None, logo="golden-tulip", cat="hotels", time="passes", date="Golden Night · 2026", lieu="Golden Tulip Marseille Euromed",
+      ph=[("jazz-saxophoniste-chanteuse-golden-tulip-marseille", "Saxophoniste et chanteuse au milieu des invités du Golden Tulip Marseille"), ("jazz-chanteuse-invites-golden-tulip-marseille", "La chanteuse parmi les invités"),
+          ("jazz-instruments-saxophones-guirlandes", "Saxophones et guirlandes lumineuses"), ("jazz-saxophoniste-lobby-golden-tulip-marseille", "Le saxophoniste dans le lobby de l'hôtel"),
+          ("jazz-chanteuse-canape-invitee-golden-tulip-marseille", "La chanteuse assise auprès d'une invitée"), ("jazz-chanteuse-noir-et-blanc", "La chanteuse en noir et blanc"), ("jazz-dessert-champagne-soiree", "Tartelettes meringuées et champagne")],
+      ctx="Une voix, un saxophone et des lumières tamisées&nbsp;: le lobby du Golden Tulip devient un club de jazz, et les musiciens jouent au milieu des invités.",
+      dis=["Chanteuse et saxophoniste", "Musique live au plus près des tables", "Bougies, fleurs et guirlandes lumineuses", "Planches et desserts à partager"], facts=[], quote=None, th="bordeaux", v="b"),
+ dict(slug="soiree-cluedo-golden-tulip-marseille", t="Soirée Cluedo", wm=None, logo="golden-tulip", cat="hotels", time="passes", date="Novembre 2026", lieu="Golden Tulip Marseille Euromed",
+      ph=[("cluedo-scene-theatrale-public-golden-tulip-marseille", "L'inspectrice et une suspecte devant le public"), ("cluedo-interrogatoire-inspectrice-golden-tulip-marseille", "Interrogatoire mené par l'inspectrice"),
+          ("cluedo-equipe-indices-golden-tulip-marseille", "Une comédienne auprès d'une équipe d'enquêteurs"), ("cluedo-temoin-inspectrice-golden-tulip-marseille", "Un témoin livre sa version à l'inspectrice")],
+      ctx="Une affaire à élucider au cœur de l'hôtel&nbsp;: des comédiens jouent la scène, les invités mènent l'enquête. Un énorme succès, désormais proposé aussi en team building.",
+      dis=["Scène d'ouverture jouée par des comédiens", "Interrogatoires et indices", "Enquête en équipes", "Format décliné en team building"], facts=[], quote=None, th="figue", v="b"),
+ dict(slug="decoration-hiver-golden-tulip-marseille", t="Décor d'hiver", wm=None, logo="golden-tulip", cat="hotels", time="passes", date="Décembre 2026", lieu="Golden Tulip Marseille Euromed",
+      ph=[("noel-decor-sapins-golden-tulip-marseille", "Sapins illuminés, cadeaux et boîte aux lettres du Père Noël dans le lobby"), ("noel-renne-sapins-golden-tulip-marseille", "Renne en osier et sapins illuminés"),
+          ("noel-boite-lettres-pere-noel-golden-tulip", "Bonhomme en pain d'épices et boîte aux lettres du Père Noël"), ("noel-lettres-sapin-golden-tulip", "Lettres au Père Noël accrochées au sapin")],
+      ctx="Pour le mois de décembre, le lobby de l'hôtel se transforme en forêt de sapins illuminés, avec sa boîte aux lettres du Père Noël.",
+      dis=["Forêt de sapins illuminés", "Boîte aux lettres du Père Noël", "Personnages, cadeaux et lanternes", "Mise en lumière du lobby"], facts=[], quote=None, th="cypres", v="a"),
  dict(slug="golden-plus-concept", t="Golden + concept", wm=None, logo="golden-tulip", cat="hotels", time="avenir", date="Décembre 2026 – juin 2027", lieu="Golden Tulip Marseille Euromed",
       ph=[("hotel-soiree-guinguette-terrasse-hotel-marseille-dynamisation", "Guinguette en terrasse d'hôtel à Marseille"), ("hotel-soiree-saxophone-lounge-hotel-marseille-dynamisation-1", "Soirée saxophone Lounge")],
       ctx="Après les Golden Night, la programmation de l'hiver passe sous une marque propre à l'hôtel.",
@@ -35,9 +51,34 @@ EVENTS = [
       ph=[("hotel-soiree-inauguration-hotel-odalys-euromed-janvier-2025", "Inauguration de l'hôtel Odalys Euromed"), ("hotel-soiree-live-painting-hotel-odalys-euromed-marseille", "Soirée live painting"),
           ("hotel-discussion-invites-evenements-hotel-odalys-euromed", "Invités en conversation"), ("dejeuner-dejeuner-corporate-kermesse-odalys-avril-2025", "Kermesse avec CDS Groupe"),
           ("hotel-live-painting-raphael-federici-saxophoniste", "Live painting et saxophoniste")],
-      ctx="De l'inauguration de l'hôtel en janvier 2025 aux soirées qui le font vivre&nbsp;: live painting, lobby transformé en station de ski, Kermesse avec CDS Groupe.",
-      dis=["Soirée d'inauguration", "Live painting et saxophone", "Lobby en station de ski, soirée raclette", "Kermesse avec CDS Groupe"],
+      ctx="De l'inauguration de l'hôtel en janvier 2025 aux soirées qui le font vivre&nbsp;: hypnose, opéra, street art, mentalisme ou live painting, un nouveau rendez-vous à chaque fois.",
+      dis=["Soirée d'inauguration", "Spectacle d'hypnose", "Soirée blanche Opéra &amp; Champagne", "Battle de dessin", "Soirée Street Art", "Live painting et saxophone", "Soirée mentalisme", "Défis sportifs", "Lobby en station de ski, soirée raclette", "Kermesse avec CDS Groupe"],
       facts=[], quote=None, th="bordeaux", v="b"),
+ dict(slug="soiree-blanche-opera-champagne-odalys-euromed", t="Soirée blanche Opéra & Champagne", wm=None, logo="odalys-euromed", cat="hotels", time="passes", date="Soirée en hôtel", lieu="Odalys Euromed · Marseille",
+      ph=[("hotel-chanteur-opera-soiree-hotel-mh-event", "Chanteur lyrique au milieu des invités en blanc"), ("hotel-pianiste-soiree-opera-hotel-blanc", "Pianiste au piano à queue, invités en blanc")],
+      ctx="Des invités tout de blanc vêtus, un piano à queue et des voix lyriques&nbsp;: l'opéra descend dans le lobby, une coupe de champagne à la main.",
+      dis=["Dress code blanc", "Chant lyrique et piano à queue", "Champagne"], facts=[], quote=None, th="ivoire", v="b"),
+ dict(slug="live-painting-saxophone-odalys-euromed", t="Live painting & saxophone", wm=None, logo="odalys-euromed", cat="hotels", time="passes", date="Soirée en hôtel", lieu="Odalys Euromed · Marseille",
+      ph=[("hotel-live-painting-raphael-federici-saxophoniste", "Artiste peintre à l'œuvre, accompagné d'un saxophoniste"), ("hotel-soiree-live-painting-hotel-odalys-euromed-marseille", "Le public autour de l'artiste et du saxophoniste"),
+          ("hotel-evenement-spectacle-peinture-live-hotel-euromed-odalys", "L'artiste face au public")],
+      ctx="Une toile blanche, un artiste peintre et un saxophoniste&nbsp;: l'œuvre naît en direct, au rythme de la musique et sous les yeux des invités.",
+      dis=["Artiste peintre en direct", "Saxophoniste live", "Œuvre créée pendant la soirée"], facts=[], quote=None, th="figue", v="a"),
+ dict(slug="soiree-mentalisme-odalys-euromed", t="Soirée mentalisme", wm=None, logo="odalys-euromed", cat="hotels", time="passes", date="Soirée en hôtel", lieu="Odalys Euromed · Marseille",
+      ph=[("hotel-mentalisme-odalys-euromed-marseille", "Le mentaliste face aux invités"), ("hotel-discussion-invites-evenements-hotel-odalys-euromed", "Invités en conversation à l'Odalys Euromed")],
+      ctx="Un mentaliste au milieu des invités, un carnet, un feutre et une salle qui cherche encore l'explication.",
+      dis=["Spectacle de mentalisme", "Au milieu des invités"], facts=[], quote=None, th="cypres", v="c"),
+ dict(slug="battle-dessin-odalys-euromed", t="Battle de dessin", wm=None, logo="odalys-euromed", cat="hotels", time="passes", date="Soirée en hôtel", lieu="Odalys Euromed · Marseille",
+      ph=[("hotel-battle-dessin-odalys-euromed-marseille", "Un artiste dessine sur chevalet devant le public")],
+      ctx="Des chevalets, des artistes et un public qui prend parti&nbsp;: le dessin devient un spectacle.",
+      dis=["Dessin en direct sur chevalet", "Artistes face au public"], facts=[], quote=None, th="pierre", v="c"),
+ dict(slug="defis-sportifs-odalys-euromed", t="Défis sportifs", wm=None, logo="odalys-euromed", cat="hotels", time="passes", date="Animation en extérieur", lieu="Odalys Euromed · Marseille",
+      ph=[("tb-defis-sportifs-odalys-euromed-marseille", "Participants et coach devant l'Odalys City Euromed"), ("tb-team-building-sport-olympiades-marseille", "Séance de gainage en extérieur")],
+      ctx="Le parvis de l'hôtel devient un terrain de jeu&nbsp;: des défis sportifs menés par une coach, désormais proposés aussi en team building.",
+      dis=["Défis en équipe", "Coach sportive au micro", "Parvis de l'hôtel", "Format décliné en team building"], facts=[], quote=None, th="or", v="a"),
+ dict(slug="kermesse-corporate-odalys-euromed-cds", t="Déjeuner corporate Kermesse", wm=None, logo="odalys-euromed", logo2="cds-groupe", cat="hotels", time="passes", date="Avril 2025", lieu="Odalys Euromed · Marseille",
+      ph=[("dejeuner-dejeuner-corporate-kermesse-odalys-avril-2025", "Puissance 4 géant et chamboule-tout dans les salons de l'Odalys Euromed")],
+      ctx="Avec CDS Groupe, l'Odalys Euromed reçoit ses invités professionnels à déjeuner sur le thème de la kermesse.",
+      dis=["Déjeuner corporate", "Puissance 4 géant et chamboule-tout", "Animation par l'équipe MH Event"], facts=[], quote=None, th="bordeaux", v="c"),
  dict(slug="soiree-feria-sowell-nimes", t="Soirée Feria au SoWell", wm=None, logo="sowell", cat="hotels", time="passes", date="Soirée en hôtel", lieu="Hôtel SoWell · Nîmes",
       ph=[("hotel-soiree-feria-groupe-live-hotel-sowell-nimes", "Groupe live devant l'hôtel SoWell à Nîmes")],
       ctx="Une soirée aux couleurs de la feria, avec un groupe live, pour ouvrir l'hôtel aux Nîmois.",
@@ -51,7 +92,11 @@ EVENTS = [
       ph=[("dejeuner-img-9081", "Terrasse du Golden Tulip Marseille Euromed")],
       ctx="Un Déjeuner Corpo printanier&nbsp;: une cueillette de tulipes au cœur de l'hôtel.",
       dis=["Cueillette de tulipes dans l'hôtel", "Format Déjeuner Corpo"], facts=[], quote=None, th="pierre", v="c"),
- dict(slug="soiree-o-delice-ligue-football", t="Soirée Ô Délice", wm="Ligue de la Méditerranée|de Football", logo=None, cat="entreprises", time="passes", date="Septembre 2026", lieu="Odalys City Centre Euromed · Marseille",
+ dict(slug="seminaire-hiver-christmas-party-exyte", t="Séminaire d'hiver Exyte", wm=None, logo="exyte", cat="entreprises", time="passes", date="10 décembre 2026", lieu="Christmas party",
+      ph=[("noel-sapins-illumines", "Sapins illuminés")], note="Photo d'ambiance, en attendant les images de l'événement.",
+      ctx="Le séminaire d'hiver des équipes Exyte, prolongé par une Christmas party.",
+      dis=["Séminaire d'hiver", "Christmas party"], facts=[], quote=None, th="figue", v="c"),
+ dict(slug="soiree-o-delice-ligue-football", t="Soirée Ô Délice", wm=None, logo="ligue-mediterranee-football", cat="entreprises", time="passes", date="Septembre 2026", lieu="Odalys City Centre Euromed · Marseille",
       ph=[("hotel-pianiste-soiree-opera-hotel-blanc", "Soprano et pianiste en soirée"), ("hotel-chanteur-opera-soiree-hotel-mh-event", "Chanteur lyrique en soirée")],
       ctx="La première soirée de la saison du Club des partenaires de la Ligue&nbsp;: une quarantaine de convives et un mini-concert lyrique.",
       dis=["Mini-concert de la soprano Barbara Bourdarel", "Au piano, Alain Pietka", "Cocktail signé Maison Nans Traiteur"],
@@ -77,7 +122,7 @@ EVENTS = [
       ph=[("afterwork-soiree-entrepeneurs-encheres-pasino-aix", "Dîner de gala et vente aux enchères au Pasino"), ("hotesses-hotesses-mh-event-pasino-aix-tenues-noires", "Hôtesses en tenue noire au Pasino")],
       ctx="Un dîner de gala d'entrepreneurs suivi d'une vente aux enchères, dans la grande salle du Pasino d'Aix-en-Provence.",
       dis=["Hôtesses en tenue noire", "Accueil et placement", "Coordination de la soirée"], facts=[], quote=None, th="figue", v="c"),
- dict(slug="conference-afterwork-wiko-aix", t="Conférence et afterwork Wiko", wm="Wiko|conférence", logo=None, cat="entreprises", time="passes", date="Conférence et afterwork", lieu="Aix-en-Provence",
+ dict(slug="conference-afterwork-wiko-aix", t="Conférence et afterwork Wiko", wm=None, logo="wiko", cat="entreprises", time="passes", date="Conférence et afterwork", lieu="Aix-en-Provence",
       ph=[("afterwork-conference-wiko-afterwork-aix", "Conférence devant le public à Aix-en-Provence"), ("afterwork-intervention-fondateur-wiko-conference-image-de-marque", "Intervention sur l'image de marque")],
       ctx="Une conférence sur l'image de marque, prolongée par un afterwork entre les invités.",
       dis=["Conférence", "Afterwork", "Accueil des invités"], facts=[], quote=None, th="ivoire", v="a"),
@@ -127,7 +172,12 @@ EVENTS = [
       dis=["Privatisation du bateau", "Organisation de la journée"], facts=[], quote=None, th="cypres", v="c"),
 ]
 SVC_LABEL = {h: l for k in SVC for h, l in SVC[k]}
-SVC_OF = {'golden-night-golden-tulip-marseille': 'hotels/animation-dynamisation/', 'golden-plus-concept': 'hotels/animation-dynamisation/', 'escale-mediterraneenne-golden-tulip': 'hotels/dejeuner-corpo/', 'odalys-euromed-marseille': 'hotels/animation-dynamisation/', 'soiree-feria-sowell-nimes': 'hotels/animation-dynamisation/', 'dejeuner-corporate-odalys-aix': 'hotels/dejeuner-corpo/', 'golden-tulip-festival': 'hotels/dejeuner-corpo/', 'soiree-o-delice-ligue-football': 'entreprises/soiree-entreprise/', 'inauguration-pulse-entent': 'entreprises/inauguration/', 'inauguration-maison-elise-p-cabries': 'entreprises/inauguration/', 'evenement-gepa-aix-en-provence': 'entreprises/hotes-hotesses/', 'diner-gala-pasino-aix-en-provence': 'entreprises/soiree-entreprise/', 'conference-afterwork-wiko-aix': 'entreprises/conference-salon-afterwork/', 'conference-michel-biet-avignon': 'entreprises/conference-salon-afterwork/', 'soiree-reseau-entreprendre-marseille': 'entreprises/hotes-hotesses/', 'soiree-fin-annee-alcrys': 'entreprises/christmas-party/', 'rencontres-economiques-nautisme-saint-tropez': 'entreprises/conference-salon-afterwork/', 'salon-li-rescountre-d-aqui-arles': 'entreprises/conference-salon-afterwork/', 'salon-gastronomie-chateauneuf': 'entreprises/conference-salon-afterwork/', 'mariage-domaine-aix-en-provence': 'particuliers/mariage/', 'mariage-gruissan': 'particuliers/coordination-jour-j/', 'bal-masque-h9ritage-valmousse': 'particuliers/anniversaire-fete-privee/', 'anniversaire-30-ans-bateau-marseille': 'particuliers/anniversaire-fete-privee/'}
+SVC_OF = {'golden-night-golden-tulip-marseille': 'hotels/animation-dynamisation/', 'golden-plus-concept': 'hotels/animation-dynamisation/',
+ 'soiree-jazz-lounge-golden-tulip-marseille': 'hotels/animation-dynamisation/', 'soiree-cluedo-golden-tulip-marseille': 'entreprises/team-building/',
+ 'decoration-hiver-golden-tulip-marseille': 'hotels/animation-dynamisation/', 'soiree-blanche-opera-champagne-odalys-euromed': 'hotels/soirees-seminaires/',
+ 'live-painting-saxophone-odalys-euromed': 'hotels/soirees-seminaires/', 'soiree-mentalisme-odalys-euromed': 'hotels/soirees-seminaires/',
+ 'battle-dessin-odalys-euromed': 'hotels/animation-dynamisation/', 'defis-sportifs-odalys-euromed': 'entreprises/team-building/',
+ 'kermesse-corporate-odalys-euromed-cds': 'hotels/dejeuner-corpo/', 'seminaire-hiver-christmas-party-exyte': 'entreprises/christmas-party/', 'escale-mediterraneenne-golden-tulip': 'hotels/dejeuner-corpo/', 'odalys-euromed-marseille': 'hotels/animation-dynamisation/', 'soiree-feria-sowell-nimes': 'hotels/animation-dynamisation/', 'dejeuner-corporate-odalys-aix': 'hotels/dejeuner-corpo/', 'golden-tulip-festival': 'hotels/dejeuner-corpo/', 'soiree-o-delice-ligue-football': 'entreprises/soiree-entreprise/', 'inauguration-pulse-entent': 'entreprises/inauguration/', 'inauguration-maison-elise-p-cabries': 'entreprises/inauguration/', 'evenement-gepa-aix-en-provence': 'entreprises/hotes-hotesses/', 'diner-gala-pasino-aix-en-provence': 'entreprises/soiree-entreprise/', 'conference-afterwork-wiko-aix': 'entreprises/conference-salon-afterwork/', 'conference-michel-biet-avignon': 'entreprises/conference-salon-afterwork/', 'soiree-reseau-entreprendre-marseille': 'entreprises/hotes-hotesses/', 'soiree-fin-annee-alcrys': 'entreprises/christmas-party/', 'rencontres-economiques-nautisme-saint-tropez': 'entreprises/conference-salon-afterwork/', 'salon-li-rescountre-d-aqui-arles': 'entreprises/conference-salon-afterwork/', 'salon-gastronomie-chateauneuf': 'entreprises/conference-salon-afterwork/', 'mariage-domaine-aix-en-provence': 'particuliers/mariage/', 'mariage-gruissan': 'particuliers/coordination-jour-j/', 'bal-masque-h9ritage-valmousse': 'particuliers/anniversaire-fete-privee/', 'anniversaire-30-ans-bateau-marseille': 'particuliers/anniversaire-fete-privee/'}
 for e in EVENTS:
     e["file"] = f'realisations/{e["slug"]}/'
     e["svc"] = SVC_OF[e["slug"]]
@@ -135,7 +185,11 @@ for e in EVENTS:
 def plate(e):
     if e["logo"]:
         w, hh = Image.open(f"{IMG}/clients/{e['logo']}.webp").size
-        return f'<img src="{IMG}/clients/{e["logo"]}.webp" width="{w}" height="{hh}" alt="{esc(e["t"])}" loading="lazy">'
+        one = f'<img src="{IMG}/clients/{e["logo"]}.webp" width="{w}" height="{hh}" alt="{esc(e["t"])}" loading="lazy">'
+        if not e.get("logo2"):
+            return one
+        w2, h2 = Image.open(f"{IMG}/clients/{e['logo2']}.webp").size
+        return f'<span class="two-l">{one}<img src="{IMG}/clients/{e["logo2"]}.webp" width="{w2}" height="{h2}" alt="" loading="lazy"></span>'
     a, b = e["wm"].split("|")
     return f'<span class="wm">{a}<em>{b}</em></span>'
 
@@ -177,9 +231,10 @@ def build_events():
         facts = ""
         if e["facts"]:
             facts = '<div class="facts fade" style="margin-top:48px">' + "".join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in e["facts"]) + "</div>"
+        note = f'<p class="small fade">{e["note"]}</p>' if e.get("note") else ""
         chap1 = f'''<section class="ev-chap" id="contexte"><div class="wrap ev-brief">
  <p class="num fade">01</p>
- <div class="txt"><p class="label fade">Le contexte</p><p class="fade">{e["ctx"]}</p>{facts}</div>
+ <div class="txt"><p class="label fade">Le contexte</p><p class="fade">{e["ctx"]}</p>{note}{facts}</div>
 </div></section>'''
         rest = photos[1:]
         if len(rest) >= 2:
