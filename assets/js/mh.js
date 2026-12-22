@@ -226,26 +226,31 @@
   if("IntersectionObserver" in window){ new IntersectionObserver(function(es){ inView=es[0].isIntersecting; if(inView){ acc.classList.add("in"); start() } else stop() },{threshold:.3}).observe(acc) } else { acc.classList.add("in") }
 })();
 
-/* ---------- Accueil : « Plusieurs problématiques » révélé au défilement ---------- */
+/* ---------- Accueil : « Plusieurs problématiques », slider en zoom (auto, points, glissé, clavier) ---------- */
 (function(){
   var sec=document.querySelector(".pbs"); if(!sec) return;
-  var RM=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var lab=sec.querySelector(".pbs-l"), t=[].slice.call(sec.querySelectorAll(".pbs-t span")), w=[].slice.call(sec.querySelectorAll(".pw")), c=sec.querySelector(".pbs-c");
-  if(RM){ sec.style.height="auto"; return }
-  function cl(x){ return x<0?0:x>1?1:x }
-  function ease(x){ return 1-Math.pow(1-x,3) }
-  function k(p,a,b){ return ease(cl((p-a)/(b-a))) }
-  var tick=false;
-  function upd(){ tick=false;
-    var r=sec.getBoundingClientRect(), vh=window.innerHeight, total=sec.offsetHeight-vh;
-    var p=cl((-r.top+vh*.55)/(total+vh*.55));
-    var a=k(p,0,.14); lab.style.opacity=a; lab.style.letterSpacing=(0.32+(1-a)*.5)+"em";
-    t.forEach(function(el,i){ var q=k(p,.04+i*.06,.26+i*.06); el.style.opacity=q; el.style.transform="translateY("+((1-q)*70)+"px)"; el.style.letterSpacing=(0.04+(1-q)*.35)+"em" });
-    w.forEach(function(el,i){ var s=.3+i*.11, q=k(p,s,s+.12); el.style.opacity=q; el.style.transform="translateY("+((1-q)*40)+"px) scale("+(0.92+q*.08)+")"; el.style.filter="blur("+((1-q)*10).toFixed(1)+"px)" });
-    var cq=k(p,.88,1); c.style.opacity=cq; c.style.transform="translateY("+((1-cq)*16)+"px)";
-  }
-  window.addEventListener("scroll",function(){ if(!tick){ tick=true; requestAnimationFrame(upd) } },{passive:true});
-  window.addEventListener("resize",upd); upd();
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window)) return;
+  var box=sec.querySelector(".pbs-w"), w=[].slice.call(sec.querySelectorAll(".pw")), n=w.length, cur=0, T=3200, timer=null, inView=false, hold=false;
+  sec.classList.add("zs"); sec.style.setProperty("--zs-t",T+"ms");
+  var nav=document.createElement("div"); nav.className="zs-d"; nav.setAttribute("role","group"); nav.setAttribute("aria-label","Problématiques");
+  var dots=w.map(function(el,i){ var b=document.createElement("button"); b.type="button"; b.setAttribute("aria-label",el.textContent); b.innerHTML="<i></i>"; b.addEventListener("click",function(){ set(i); start() }); nav.appendChild(b); return b });
+  box.parentNode.insertBefore(nav,box.nextSibling);
+  function paint(){ w.forEach(function(el,i){ el.classList.toggle("on",i===cur); el.setAttribute("aria-hidden",i===cur?"false":"true"); dots[i].classList.toggle("on",i===cur); dots[i].setAttribute("aria-current",i===cur?"true":"false") }) }
+  function set(i){ i=(i+n)%n; if(i===cur) return; var old=w[cur]; w.forEach(function(el){ el.classList.remove("out") }); old.classList.add("out"); cur=i; paint(); setTimeout(function(){ old.classList.remove("out") },1000) }
+  function stop(){ clearInterval(timer); timer=null; sec.classList.remove("run") }
+  function start(){ stop(); if(!inView||hold) return; void sec.offsetWidth; sec.classList.add("run"); timer=setInterval(function(){ set(cur+1) },T) }
+  function pause(v){ hold=v; if(v) stop(); else start() }
+  [box,nav].forEach(function(z){
+    z.addEventListener("pointerenter",function(e){ if(e.pointerType==="mouse") pause(true) });
+    z.addEventListener("pointerleave",function(e){ if(e.pointerType==="mouse") pause(false) });
+  });
+  nav.addEventListener("focusin",function(){ if(nav.querySelector(":focus-visible")) pause(true) });
+  nav.addEventListener("focusout",function(){ pause(false) });
+  var x0=null,y0=0;
+  box.addEventListener("touchstart",function(e){ x0=e.touches[0].clientX; y0=e.touches[0].clientY },{passive:true});
+  box.addEventListener("touchend",function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null; if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){ set(cur+(dx<0?1:-1)); start() } },{passive:true});
+  paint();
+  new IntersectionObserver(function(es){ inView=es[es.length-1].isIntersecting; if(inView){ sec.classList.add("in"); start() } else stop() },{threshold:.3}).observe(sec);
 })();
 
 /* ---------- Accueil : solutions 01-04 interactives (auto, survol, clic, clavier) ---------- */

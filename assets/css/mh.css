@@ -1282,3 +1282,25 @@ body:has(.hdr.light) .bc{top:calc(var(--safe-t) + 108px)}
 @media (max-width:760px){.cityg li{flex-basis:100%}.hh-t{font-size:calc((100vw - 2*var(--gut) - 12px) / 10.6)}}
 .seo-faq .actions{justify-content:center}
 .seo-faq .link{display:table;margin-inline:auto}
+
+/* Accueil : « Plusieurs problématiques », slider en zoom, sans blocage du défilement */
+.pbs{height:auto}
+.pbs-st{position:relative;height:auto;min-height:min(100svh,920px);padding:clamp(80px,10vh,130px) 0}
+.pbs-in{width:100%}
+.pbs-t{display:flex;flex-wrap:wrap;justify-content:center;gap:.05em .3em;font-size:clamp(30px,4.6vw,76px);line-height:1}
+.zs .pbs-w{display:grid;width:100%;max-width:none;min-height:clamp(170px,23vw,330px);place-items:center;margin:0;touch-action:pan-y}
+.zs .pw{grid-area:1/1;display:grid;justify-items:center;gap:.06em;opacity:0;visibility:hidden;transform:scale(.55);filter:blur(8px);transition:none}
+.zs .pw b{font-size:clamp(38px,9.4vw,158px);line-height:1;color:var(--bordeaux)}
+.zs .pw i{font-size:clamp(30px,4.8vw,80px);line-height:1.1;margin:0}
+.zs.in .pw.on{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity .8s ease .15s,transform 1.3s var(--ease) .1s,filter .8s ease .15s}
+.zs .pw.out{visibility:visible;opacity:0;transform:scale(1.55);filter:blur(8px);transition:opacity .6s ease,transform .95s var(--ease-io),filter .6s ease}
+.zs .pbs-t{opacity:0;transform:scale(.8);transition:opacity 1s ease,transform 1.5s var(--ease)}
+.zs.in .pbs-t{opacity:1;transform:none}
+.zs-d{display:flex;justify-content:center;gap:10px}
+.zs-d button{width:44px;height:32px;padding:0;border:0;background:none;cursor:pointer;display:grid;align-items:center}
+.zs-d i{display:block;height:2px;background:var(--line);position:relative;overflow:hidden}
+.zs-d i::after{content:"";position:absolute;inset:0;background:var(--or);transform:scaleX(0);transform-origin:left}
+.zs-d .on i::after{transform:none}
+.zs.run .zs-d .on i::after{animation:zsP var(--zs-t) linear both}
+@keyframes zsP{from{transform:scaleX(0)}to{transform:none}}
+@media (max-width:760px){.pbs-st{min-height:0;padding:80px 0}.zs .pw b{font-size:10.6vw}.zs .pw i{font-size:9vw}.zs .pbs-w{min-height:150px}}
