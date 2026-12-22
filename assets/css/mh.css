@@ -947,14 +947,9 @@ body.snav-on .snav{opacity:1;pointer-events:auto}
 .js .hx.in .hx-r{opacity:1;transform:none;transition-delay:.6s}
 @media (max-width:860px){.hx{grid-template-columns:40px 1fr;row-gap:16px}.hx-ar{display:none}.hx-r{grid-column:2}}
 @media (prefers-reduced-motion:reduce){.js .hx .hx-n,.js .hx .hx-a,.js .hx .hx-ar,.js .hx .hx-r{opacity:1;transform:none}}
-/* Fil d'Ariane en bordeaux + sous-titre de hero */
-.bc{display:inline-flex;align-items:center;gap:10px;background:var(--bordeaux);color:var(--pierre)!important;padding:9px 14px}
-.bc a,.bc span{color:var(--pierre)!important}
-.bc .sep{color:var(--or)!important}
+/* Sous-titre de hero */
 .hsub{display:block;margin:0 0 14px;font:italic 400 clamp(24px,2.6vw,40px)/1.15 var(--serif);color:var(--pierre)}
 .hsub em{font-style:italic}
-.bc{text-shadow:none!important}.bc a,.bc .sep{opacity:1}
-.bc{right:auto!important;width:max-content;max-width:calc(100% - 2*var(--gut))}
 /* ---------- Prise de rendez-vous : bandeau et bouton flottant ---------- */
 .rdv-band{background:var(--bordeaux);color:var(--pierre);padding:clamp(34px,4vw,56px) 0}
 .rdv-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 40px}
@@ -1156,16 +1151,16 @@ ol.rows{margin:0;padding:0;list-style:none}
 .bg-blanc .btn{background:var(--cypres);border-color:var(--cypres);color:#fff}
 .bg-blanc .btn.line,.bg-blanc .btn:hover{background:transparent;color:var(--cypres)}
 .bg-blanc .btn.line:hover{background:var(--cypres);color:#fff}
-.ftr{background:var(--bordeaux);position:relative;overflow:hidden;isolation:isolate;border-top:6px solid var(--cypres)}
-.ftr-svc .ftr-h{color:var(--sauge);display:flex;align-items:center;gap:10px}
-.ftr-svc .ftr-h::before{content:"";flex:none;width:6px;height:6px;background:var(--sauge);transform:rotate(45deg)}
-.ftr-svc li a:hover,.ftr-co a:hover,.ftr-links a:hover,.ftr-svc .ftr-h a:hover{color:var(--sauge)}
-.ftr-svc li a,.ftr-co{color:rgba(255,255,255,.86)}
+/* Pied de page : blanc, écriture bordeaux, petits détails verts */
+.ftr{background:#fff;color:var(--bordeaux);position:relative;overflow:hidden;border-top:1px solid var(--cypres)}
+.ftr-svc .ftr-h{color:var(--bordeaux);font-weight:600;display:flex;align-items:center;gap:10px}
+.ftr-svc .ftr-h::before{content:"";flex:none;width:6px;height:6px;background:var(--cypres);transform:rotate(45deg)}
+.ftr-svc li a,.ftr-co,.ftr-co a,.ftr-links a{color:var(--bordeaux)}
+.ftr-svc li a:hover,.ftr-co a:hover,.ftr-links a:hover,.ftr-svc .ftr-h a:hover{color:var(--cypres)}
 .ftr-soc{gap:10px}
-.ftr-soc a{width:38px;height:38px;background:var(--cypres);opacity:1;transition:background .3s ease,color .3s ease}
-.ftr-soc a:hover{background:var(--sauge);color:var(--cypres);opacity:1}
-.ftr-bot{position:relative;border-top:0;padding-top:22px;padding-bottom:4px;font-size:13.5px;color:rgba(255,255,255,.86)}
-.ftr-bot::before{content:"";position:absolute;z-index:-1;top:0;bottom:-200px;left:50%;width:100vw;transform:translateX(-50%);background:var(--cypres)}
+.ftr-soc a{width:38px;height:38px;background:var(--bordeaux);color:#fff;opacity:1;transition:background .3s ease}
+.ftr-soc a:hover{background:var(--cypres);opacity:1}
+.ftr-bot{border-top:1px solid rgba(59,74,50,.45);padding-top:22px;padding-bottom:4px;font-size:13.5px;color:var(--bordeaux)}
 .chat-fab{background:var(--cypres)!important;border-color:var(--cypres)!important;color:#fff!important}
 .chat-fab::before{background:var(--sauge)!important}
 .chat-fab:hover{background:#2F3B28!important;border-color:#2F3B28!important}
@@ -1175,3 +1170,37 @@ ol.rows{margin:0;padding:0;list-style:none}
 .chat-fab{box-shadow:0 0 0 1px rgba(255,255,255,.28)!important}
 .cta .actions{justify-content:center}
 .quote blockquote{text-wrap:balance}
+/* Fil d'Ariane : centré sous le logo, sans cadre, losange à la place du slash */
+.bc{top:calc(var(--safe-t) + 22px + clamp(72px,7.2vw,104px) + 14px);justify-content:center;gap:6px 14px;line-height:1.4;text-align:center}
+.bc .sep{flex:none;width:5px;height:5px;background:var(--or);transform:rotate(45deg);opacity:1}
+.bc a,.bc-light a{opacity:.85}
+.bc-light,body.ev-a .bc{color:var(--pierre);text-shadow:0 1px 10px rgba(20,12,15,.75)}
+.bc-dark a:hover{color:inherit;opacity:1;text-decoration:underline;text-underline-offset:5px}
+body:has(.hdr.light) .bc{top:calc(var(--safe-t) + 108px)}
+.hero.short .hero-body{padding-top:clamp(176px,14vw,200px)}
+.ev-c .ev-hero{padding-top:calc(var(--safe-t) + 152px)}
+.ev-b .ev-hero{padding-top:calc(var(--safe-t) + 152px)}
+.ev-b .ev-hero .body{padding-top:40px}
+@media (min-width:960px){.ev-b .ev-hero .ph{min-height:calc(100svh - 152px)}}
+@media (max-width:760px){
+ .bc,body:has(.hdr.light) .bc{top:calc(var(--safe-t) + 100px);font-size:11.5px;letter-spacing:.12em;gap:6px 11px}
+ body:has(.hdr:not(.light)) .bc{top:calc(var(--safe-t) + 88px)}
+ .bc:has(.sep~.sep) [aria-current],.bc:has(.sep~.sep) .sep:nth-last-child(2){display:none}
+ .hero.short .hero-body{padding-top:150px}
+ .ev-c .ev-hero,.ev-b .ev-hero{padding-top:calc(var(--safe-t) + 136px)}
+}
+/* Bouton Menu : vert de la charte, même hauteur que Devis */
+.menu-btn{height:44px;padding:0 20px;gap:14px;background:var(--cypres);color:#fff;transition:background .3s ease}
+.menu-btn:hover{background:#2F3B28}
+.menu-btn i{width:24px}
+.menu-btn i::before{top:-6px;width:24px}.menu-btn i::after{top:6px;width:14px}
+.menu-btn:hover i::before,.menu-btn:hover i::after{width:24px}
+.menu-btn b{margin-right:-.16em}
+.menu-btn:focus-visible{outline-color:var(--cypres);outline-offset:3px}
+.hdr .btn{min-height:44px}
+@media (max-width:760px){.menu-btn{width:44px;padding:0;justify-content:center}.menu-btn i{width:20px}.menu-btn i::before,.menu-btn:hover i::before,.menu-btn:hover i::after{width:20px}.menu-btn i::after{width:12px}}
+.bc-light a,body.ev-a .bc a{opacity:1}
+.bc-light,body.ev-a .bc{text-shadow:0 0 3px rgba(20,12,15,.55),0 1px 14px rgba(20,12,15,.9)}
+.hero.short::after,.ev-a .ev-hero::after{background:linear-gradient(180deg,rgba(20,12,15,.68) 0,rgba(20,12,15,.6) 165px,rgba(20,12,15,.3) 290px,rgba(20,12,15,.38) 60%,rgba(20,12,15,.62) 100%)}
+.hero.short:has(.post-meta) .hero-body{padding-bottom:calc(var(--tab) + 156px)}
+@media (min-width:1100px){.ftr .wrap{max-width:none;width:100%}}

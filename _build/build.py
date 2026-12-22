@@ -224,7 +224,7 @@ def footer():
  <div class="wrap">
   <div class="ftr-grid">
    <div class="ftr-brand">
-    <a class="ftr-logo" href="index.html" aria-label="MH Event, accueil"><img src="assets/img/logo-pierre.webp" width="1000" height="626" alt="MH Event" loading="lazy"></a>
+    <a class="ftr-logo" href="index.html" aria-label="MH Event, accueil"><img src="assets/img/logo-bordeaux.webp" width="1000" height="626" alt="MH Event" loading="lazy"></a>
     <address class="ftr-co"><a href="{TEL}">{PHONE}</a><a href="mailto:{MAIL}">{MAIL}</a><span>7 rue Tédenat, 30900 Nîmes</span></address>
     <div class="ftr-soc">
      <a href="https://www.instagram.com/mathilde_heyral_event/" target="_blank" rel="noopener" aria-label="Instagram MH Event">{SOC["instagram"]}</a>
@@ -278,7 +278,7 @@ def crumbs_html(crumbs, tone):
             parts.append(f'<span aria-current="page">{l}</span>')
         else:
             parts.append(f'<a href="{h}">{l}</a>')
-    return f'<nav class="bc bc-{tone}" aria-label="Fil d’Ariane">' + '<span class="sep" aria-hidden="true">/</span>'.join(parts) + "</nav>"
+    return f'<nav class="bc bc-{tone}" aria-label="Fil d’Ariane">' + '<span class="sep" aria-hidden="true"></span>'.join(parts) + "</nav>"
 
 def crumbs_ld(crumbs):
     items = [(DOMAIN, "Accueil")] + [(DOMAIN + (h if h != "index.html" else ""), l) for h, l in crumbs]
