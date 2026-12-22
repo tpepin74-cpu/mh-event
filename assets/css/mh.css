@@ -1225,3 +1225,4 @@ body:has(.hdr.light) .bc{top:calc(var(--safe-t) + 108px)}
 .chat-fab{right:max(var(--gut),calc(50% - var(--max)/2))}
 @media (min-width:900px){.rdv-fab,.chat-fab{height:44px;padding-block:0;bottom:calc(16px + var(--safe-b))}}
 @media (max-width:899px){.rdv-fab,.chat-fab{height:42px;padding-block:0;bottom:calc(var(--tab) + 34px + var(--safe-b))}}
+.hdr.solid,.hdr.light{background:#fff}
