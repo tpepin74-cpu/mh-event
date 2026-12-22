@@ -347,13 +347,14 @@ def head_block(label, title, lead="", center=False, h="t-h2", tag="h2"):
     ld = f'<p class="lead fade">{lead}</p>' if lead else ""
     return f'<div class="stack{" center" if center else ""}"><p class="label fade">{label}</p><{tag} class="{h} fade">{title}</{tag}><div class="rule fade" aria-hidden="true"><i></i></div>{ld}</div>'
 
-def rows(items):
+def rows(items, nums=True):
     out = []
     for i, it in enumerate(items, 1):
         t, p = it[0], it[1]
         pr = f'<span class="pr">{it[2]}</span>' if len(it) > 2 and it[2] else '<span></span>'
-        out.append(f'<li class="fade"><span class="n">{i:02d}</span><h3>{t}</h3><p>{p}</p>{pr}</li>')
-    return '<ol class="rows">' + "".join(out) + "</ol>"
+        n = f'<span class="n">{i:02d}</span>' if nums else ""
+        out.append(f'<li class="fade">{n}<h3>{t}</h3><p>{p}</p>{pr}</li>')
+    return f'<ol class="rows{"" if nums else " nonum"}">' + "".join(out) + "</ol>"
 
 def doors(items, stag=True):
     out = []

@@ -798,7 +798,7 @@ def services_particuliers():
 
 # ================================================================ AGENCE
 def agence():
-    body = hero_photo("mathilde-mathilde-heyral-wedding-planner", "Mathilde Heyral dressant une table", "L'agence · depuis 2023",
+    body = hero_photo("mathilde-mathilde-heyral-wedding-planner", "Mathilde Heyral dressant une table", "",
                       "Mathilde <em>Heyral</em>", "Fondatrice et présidente de MH Event.", pos="50% 25%", actions=hero_actions("devis/")) + f'''
 <section class="sec" id="suite"><div class="wrap intro">
  <div class="txt">{head_block("Une agence à taille humaine", "Rien n'est <em>standard</em>", "Née fin 2023 en Provence, installée à Nîmes, MH Event suit chaque projet avec la même personne, la même exigence et le même cœur.")}</div>
@@ -812,7 +812,7 @@ def agence():
    ("Le droit", "Master en droit des affaires, puis trois ans à former des juristes aux marchés publics."),
    ("MH Event", "Fin 2023, une agence « 360° » qui réunit organisation, accueil et communication."),
    ("Aujourd'hui", "Partenaire de l'Office de Tourisme de Nîmes, intervenante à l'École Tunon, cofondatrice du cercle H9RITAGE."),
- ])}
+ ], nums=False)}
 </div></section>
 <section class="sec bg-blanc"><div class="wrap">
  <figure class="quote fade"><div class="rule" aria-hidden="true"><i></i></div><blockquote>« Une organisation rigoureuse, un personnel impliqué et une communication efficace : c'est de ce constat qu'est né MH Event. »</blockquote><figcaption class="who">Mathilde Heyral, présidente</figcaption></figure>
