@@ -14,7 +14,7 @@
   --display:"Ibarra Real Nova",Baskerville,Georgia,serif;
   --serif:"Ibarra Real Nova",Baskerville,Georgia,serif;
   --sans:"Ibarra Real Nova",Baskerville,Georgia,serif;
-  --gut:clamp(22px,6vw,96px); --max:1280px;
+  --gut:clamp(22px,6vw,96px); --max:1760px;
   --ease:cubic-bezier(.23,1,.32,1); --ease-io:cubic-bezier(.77,0,.175,1);
   --tab:0px; --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
   --em:var(--bordeaux);
@@ -1125,3 +1125,26 @@ ol.rows{margin:0;padding:0;list-style:none}
 .post-meta{max-width:none}
 .sol-b .sa.on .sa-d{margin-top:12px}
 @media (max-width:760px){.ev-hero .t-xl{font-size:clamp(27px,8vw,48px)}.pbs-t{font-size:clamp(26px,8.6vw,64px)}.ev-c .ev-hero{padding-top:calc(var(--safe-t) + 186px)}}
+/* Grands écrans : contenu aligné sur les marges du menu */
+@media (min-width:1500px){
+ .tbn-ph{max-width:720px;justify-self:end}
+ .duo{max-width:760px;justify-self:end}
+ .intro.rev .tbn-ph{justify-self:start}
+}
+.cta{max-width:920px}
+.band-h{max-width:none!important;text-wrap:balance}
+@media (min-width:1100px){
+ .cards,.vign:not(.four){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1500px){
+ .cards{column-gap:36px}
+ .ftr .wrap,.ftr-grid,.ftr-bot{max-width:none;width:100%}
+}
+/* Petits titres et signature de fond en vert cyprès, sur les fonds clairs */
+body:not(.ev) .sec:not(.on-dark):not(.bg-cypres) .label:not(:has(+ h1)),.pbs-l,.band-t .label{color:var(--cypres)}
+.stack::after,.pbs-in::after,.hxs-h::after,.band-t::after,.sol-h::after,.wrap.cta::after{background:var(--cypres);-webkit-mask:url(../img/logo-bordeaux.webp) center/contain no-repeat;mask:url(../img/logo-bordeaux.webp) center/contain no-repeat;opacity:.1;filter:blur(5px)}
+.on-dark .stack::after,.on-dark .wrap.cta::after,.on-dark.wrap.cta::after,.bg-cypres .wrap.cta::after,body.ev-dark .stack::after,body.ev-dark .wrap.cta::after{background:var(--pierre);opacity:.06;filter:blur(7px)}
+/* Filet : traits verts, losange doré (tout doré sur les fonds bordeaux ou verts) */
+.rule::before,.rule::after{background:var(--cypres)}
+.rule i,body.ev .rule i{background:var(--or)}
+.on-dark .rule::before,.on-dark .rule::after,.bg-cypres .rule::before,.bg-cypres .rule::after,.bg-bordeaux .rule::before,.bg-bordeaux .rule::after,body.ev-dark .rule::before,body.ev-dark .rule::after{background:var(--or)}
