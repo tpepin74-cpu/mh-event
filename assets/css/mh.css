@@ -1235,3 +1235,5 @@ body:has(.hdr.light) .bc{top:calc(var(--safe-t) + 108px)}
 @media (max-width:760px){.menu-btn{justify-content:flex-start}.menu-btn i,.menu-btn i::before,.menu-btn:hover i::before,.menu-btn:hover i::after{width:26px}.menu-btn i::after{width:15px}}
 .menu-btn b{font-weight:600}
 .menu-btn b{color:var(--pierre)}.hdr.solid .menu-btn b,.hdr.light .menu-btn b{color:var(--bordeaux)}
+/* Menu ouvert : sans chiffres */
+.m-nav>li{grid-template-columns:1fr}.m-nav>li::before{content:none}.m-sub{grid-column:1}
