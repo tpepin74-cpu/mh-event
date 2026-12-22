@@ -4,7 +4,8 @@
 
 
 @font-face{font-family:"Ibarra Real Nova";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/ibarra-real-nova-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Ibarra Real Nova";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/ibarra-real-nova-latin-400-italic.woff2) format("woff2")}
+/* Italiques : Italianno (licence OFL) */
+@font-face{font-family:"Ibarra Real Nova";font-style:italic;font-weight:400;font-display:swap;size-adjust:158%;src:url(../fonts/italianno-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Ibarra Real Nova";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/ibarra-real-nova-latin-600-normal.woff2) format("woff2")}
 
 :root{
@@ -1237,3 +1238,9 @@ body:has(.hdr.light) .bc{top:calc(var(--safe-t) + 108px)}
 .menu-btn b{color:var(--pierre)}.hdr.solid .menu-btn b,.hdr.light .menu-btn b{color:var(--bordeaux)}
 /* Menu ouvert : sans chiffres */
 .m-nav>li{grid-template-columns:1fr}.m-nav>li::before{content:none}.m-sub{grid-column:1}
+/* Réglages de l'écriture manuscrite */
+.quote blockquote,.prose blockquote,.hsub,.hsub em,.rdv-t em,.pbs-c em,.pw i,.hx-t em,.sig{letter-spacing:.012em}
+.quote blockquote{line-height:1.5}.prose blockquote{line-height:1.5}
+.rdv-t em{display:block;margin-top:.22em;line-height:1.15}
+.pr{font-style:normal!important}
+.pw i{margin-left:.12em}
