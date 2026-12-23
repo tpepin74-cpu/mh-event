@@ -1515,3 +1515,4 @@ main .stack h1.label{margin-bottom:clamp(14px,1.4vw,20px);line-height:1.5}
 @keyframes soul{from{transform:scaleX(0)}to{transform:none}}
 @media (max-width:760px){.hh .entries a{border-top:0}.hh .entries a::after{display:block;left:0}}
 @media (prefers-reduced-motion:reduce){.hh .entries a:hover::after{animation:none}}
+@media (max-width:760px){.hh .lead{border-top:0;padding-top:20px}}

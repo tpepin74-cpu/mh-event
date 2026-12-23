@@ -330,7 +330,10 @@ def page(path, title, desc, body, crumbs=None, tab=None, light=False, bodycls=""
         i = body.index('id="suite"'); j = body.find("</section>", i)
         if j > 0:
             j += len("</section>")
-            body = body[:j] + RDV_BAND + body[j:]
+            band = RDV_BAND
+            if path == "entreprises/":  # page Entreprise : pas de bouton « Demander un devis » dans ce bandeau
+                band = re.sub(r'<a class="btn line"[^>]*>Demander un devis</a>', "", band)
+            body = body[:j] + band + body[j:]
     fab = "" if skip_rdv else RDV_FAB
     out = (head(title, desc, path, head_extra, og) + f"\n<body{cls}>\n" + header(light) + "\n" + after +
            f'<main id="main">\n{bc}{body}\n</main>\n' + footer() + "\n" + fab + menu(cur) + "\n" + CHAT +
