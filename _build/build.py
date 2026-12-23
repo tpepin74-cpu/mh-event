@@ -384,7 +384,7 @@ def bleed(name, alt, label="", title="", link=None, pos=None):
 
 PHONE_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6.3 6.3l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></svg>'
 
-def cta(title="Et si on organisait <em>votre futur événement&nbsp;?</em>", lead="Confiez-nous vos envies&nbsp;: Mathilde leur donne vie, dans un événement qui vous ressemble.", dark=False, devis="devis.html", film=False):
+def cta(title="Et si on organisait <em>votre futur événement&nbsp;?</em>", lead="Une envie, une idée&nbsp;: nous en faisons un moment unique qui n'appartient qu'à vous.", dark=False, devis="devis.html", film=False):
     """Invitation finale : Mathilde en image (film=True : courte vidéo), titre, bouton et téléphone."""
     if film:
         media = f'<video class="lazy-v" muted loop playsinline preload="none" poster="{IMG}/mathilde-terrain-poster.webp" aria-label="Mathilde Heyral auprès d\'une mariée et de sa témoin">{video_src("mathilde-terrain")}</video>'
