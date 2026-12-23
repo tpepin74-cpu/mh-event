@@ -511,7 +511,7 @@ def team_building():
         k2="Avec la Manade Aubanel", h2="Les traditions, <em>vécues</em>",
         intro="À Saint-Gilles, la Manade Aubanel ouvre ses prés à vos équipes : calèche, chevaux camarguais, tri des taureaux par les gardians, repas de spécialités. Transport en car aller-retour inclus depuis Nîmes.",
         incl=["Transport en car depuis votre hôtel", "Accueil à la manade", "Visite en calèche", "Démonstrations des gardians", "Repas camarguais en option", "Jusqu'à 240 participants"],
-        duo=[("tb-team-building-balade-chevaux-equipe", "Balade à cheval en équipe"), ("dejeuner-img-9076", "Repas servi en extérieur")],
+        duo=[("tb-team-building-balade-chevaux-equipe", "Balade à cheval en équipe"), ("tb-team-building-manade-taureaux-camargue", "Taureaux dans une manade en Camargue")],
         rows_k="Prix HT par personne, transport compris", rows_h="Trois <em>formules</em>",
         rows=[("Découverte", "Accueil, histoire de la manade, calèche, balade à pied et à cheval, 2 heures.", "dès 57 €"),
               ("Tri des taureaux", "La Découverte, plus le tri des taureaux en plein champ par les gardians.", "dès 70 €"),
@@ -812,6 +812,10 @@ def agence():
 <section class="sec" id="suite"><div class="wrap intro">
  <div class="txt">{head_block("Une agence à taille humaine", "Rien n'est <em>standard</em>", "Née fin 2023 en Provence, installée à Nîmes, MH Event suit chaque projet avec la même personne, la même exigence et le même cœur.")}</div>
  {duo("mathilde-mathilde-heyral-protrait-pro-evenement", "Portrait de Mathilde Heyral", "mathilde-img-9513", "Mathilde Heyral prépare une table")}
+</div></section>
+<section class="sec bg-pierre"><div class="wrap intro rev">
+ <div class="txt"><div class="stack"><p class="label fade">Mathilde à l'œuvre</p><h2 class="t-h2 fade">Le jour J, <em>à vos côtés</em></h2><div class="rule fade" aria-hidden="true"><i></i></div><p class="lead fade">La personne qui prépare votre événement est aussi celle qui l'accompagne sur place, jusque dans les petits gestes et les éclats de rire.</p></div><div class="actions fade"><a class="link" href="particuliers/coordination-jour-j/">La coordination du jour J</a></div></div>
+ <div class="ph s fade"><video class="lazy-v" muted loop playsinline preload="none" poster="assets/img/mathilde-terrain-poster.webp" aria-label="Mathilde Heyral auprès d'une mariée et de sa témoin"><source data-src="assets/video/mathilde-terrain.mp4" type="video/mp4"></video></div>
 </div></section>
 <section class="sec flush"><div class="wrap">
  <div class="stack" style="margin-bottom:clamp(40px,5vw,72px)"><p class="label fade">Le fil d'une histoire</p><h2 class="t-h2 fade">Un parcours <em>singulier</em></h2></div>
