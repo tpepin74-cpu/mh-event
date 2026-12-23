@@ -263,7 +263,7 @@ def villes():
         desc="Événement professionnel ou réception privée dans le golfe de Saint-Tropez : scénographie, accueil et coordination par MH Event. Devis gratuit sous 48 h.",
         hero=("institution-discours-scene-scenographie-golfe-saint-tropez", "Scène éclairée et fauteuils design lors des Rencontres du nautisme", "50% 60%"),
         lead="Une scène, un ponton ou une villa : l'élégance du golfe, l'organisation en plus.",
-        k="Le golfe, autrement", h2="L'exigence <em>sans l'esbroufe</em>",
+        k="Le golfe, autrement", h2="L'exigence <em>dans chaque détail</em>",
         intro="Faire appel à une agence événementielle à Saint-Tropez, c'est d'abord acheter de la tranquillité : ici, tout le monde a déjà tout vu, et le moindre retard se remarque. MH Event prend en charge la mise en scène, les équipes d'accueil et le tempo, pour les entreprises, les institutions et les hôtes privés.",
         incl=["Décor de scène et mobilier", "Accueil des intervenants et des VIP", "Tenues créées pour l'événement", "Planning des arrivées et des livraisons"],
         duo=("hotesses-hotesses-marinieres-nautique-saint-tropez-rencontres-economiques", "Hôtesse en marinière et casquette remettant un document", "hotesses-hotesses-mh-event-tenue-marin", "L'équipe d'accueil en marinières devant le mur des partenaires"),
