@@ -53,7 +53,7 @@ def service_page(path, S):
     incl = '<ul class="incl fade">' + "".join(f"<li>{x}</li>" for x in S["incl"]) + "</ul>"
     intro = f'''<section class="sec" id="suite"><div class="wrap intro">
  <div class="txt">{head_block(S["k2"], S["h2"], S["intro"])}{incl}</div>
- {duo(S["duo"][0][0], S["duo"][0][1], S["duo"][1][0], S["duo"][1][1])}
+ {trio(S["duo"]) if len(S["duo"]) == 3 else duo(S["duo"][0][0], S["duo"][0][1], S["duo"][1][0], S["duo"][1][1])}
 </div></section>'''
     form = ""
     if S.get("rows"):
@@ -235,7 +235,7 @@ def services_entreprises():
         k2="Séminaire clé en main", h2="Le lieu, le rythme, <em>l'énergie</em>",
         intro="MH Event construit votre séminaire autour de vos objectifs : un lieu qui vous ressemble, une plénière bien tenue, des temps forts qui restent. Domaines, mas, hôtels ou sites patrimoniaux comme le Musée de la Romanité, les Jardins de la Fontaine ou le Pont du Gard.",
         incl=["Recherche et réservation du lieu", "Hébergement et privatisation de chambres", "Plénière, déjeuners, walking lunch", "Team building et éveil corporel du matin", "Soirée, cocktail dînatoire, transport en car", "Hôtesses d'accueil et coordination sur site"],
-        duo=[("seminaire-pique-nique-entreprise-plage-avril-2026", "Pique-nique d'entreprise sur la plage"), ("seminaire-seminaire-groupe-entreprise-sourire-discussion", "Collaborateurs en discussion pendant un séminaire")],
+        duo=[("seminaire-conference-intervenant-public", "Intervenant face au public pendant une conférence"), ("seminaire-salle-pleniere-participants", "Salle de plénière remplie de participants"), ("seminaire-participant-sourire-cocktail", "Participant souriant pendant un temps d'échange")],
         rows_k="Trois formats", rows_h="Votre <em>séminaire</em>",
         rows=[("Séminaire d'une journée", "Accueil café, plénière, déjeuner, atelier ou team building l'après-midi."),
               ("Séminaire résidentiel", "Deux jours et une nuit : soirée privatisée, réveil yoga ou Pilates, retour en car."),

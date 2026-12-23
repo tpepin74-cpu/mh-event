@@ -1312,3 +1312,8 @@ body:has(.hdr.light) .bc{top:calc(var(--safe-t) + 108px)}
 /* Vignettes : cadre du logo toujours centré, logos hauts (Odalys Euromed) jamais coupés */
 .vg .plate{position:absolute;top:50%;left:50%;translate:-50% -50%}
 .vg .plate img{max-height:80cqi}
+
+/* Trois photos (page Séminaires) : une paysage, deux portraits dessous */
+.duo.trio{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1vw,16px)}
+.trio .t{position:relative;z-index:1;overflow:hidden;background:var(--pierre);aspect-ratio:4/5}
+.trio .t:nth-of-type(3){grid-column:1/-1;aspect-ratio:16/9}

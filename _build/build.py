@@ -51,6 +51,13 @@ def duo(front, alt_f, back, alt_b, rev=False):
     return (f'<div class="duo{" rev" if rev else ""}">{deco}<div class="b">{img(back, alt_b, "(min-width:960px) 40vw, 85vw")}</div>'
             f'<div class="f">{img(front, alt_f, "(min-width:960px) 40vw, 85vw")}</div></div>')
 
+def trio(items):
+    """Trois photos : une paysage en haut, deux portraits dessous, avec les illustrations du Sud."""
+    deco = ('<div class="sud sud-ol" data-lottie="olivier" aria-hidden="true"></div>'
+            '<div class="sud sud-lav" data-lottie="lavande" aria-hidden="true"></div>')
+    szs = ["(min-width:960px) 45vw, 100vw"] + ["(min-width:960px) 23vw, 50vw"] * 2
+    return '<div class="duo trio">' + deco + "".join(f'<div class="t">{img(n, a, s)}</div>' for (n, a), s in zip(items, szs)) + "</div>"
+
 def esc(s):
     return H.escape(s, quote=True)
 
