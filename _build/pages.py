@@ -416,7 +416,7 @@ def team_building():
         extra=TB_NEW + f'''<section class="sec"><div class="wrap"><div class="stack" style="margin-bottom:clamp(40px,5vw,72px)"><p class="label fade">Par destination</p><h2 class="t-h2 fade">Où <em>partir</em></h2></div>
  {cards([
    ("entreprises/team-building/nimes/", "tb-team-building-arenes-nimes-mh-event", "Équipe devant les Arènes de Nîmes", "À <em>Nîmes</em>", "Trois parcours exclusifs au cœur du patrimoine."),
-   ("entreprises/team-building/aix-en-provence/", "tb-team-building-speed-meeting-hotel-renaissance-aix", "Team building à Aix-en-Provence", "À <em>Aix-en-Provence</em>", "Fontaines, impro, calissons."),
+   ("entreprises/team-building/aix-en-provence/", "mariage-organisation-mariage-domaine-aix-juillet-2025", "Tables dressées dans un domaine à Aix-en-Provence", "À <em>Aix-en-Provence</em>", "Fontaines, impro, calissons."),
    ("entreprises/team-building/pont-du-gard/", "tb-team-building-marche-des-senteurs-mh-event-avril-2026", "Marche des senteurs", "Au <em>Pont du Gard</em>", "Yoga et garrigue au pied du monument."),
    ("entreprises/team-building/camargue/", "tb-team-building-visite-manade-taureaux-camargue", "Visite de manade en Camargue", "En <em>Camargue</em>", "Une journée en manade, jusqu'à 240 personnes."),
  ])}</div></section>''',
@@ -464,7 +464,7 @@ def team_building():
         aud="entreprises", mid=mid, crumb="Aix-en-Provence", name="Team building à Aix-en-Provence", stype="Team building", area=["Aix-en-Provence", "Bouches-du-Rhône"],
         title="Team building à Aix-en-Provence | MH Event",
         desc="Team building à Aix-en-Provence : Aix-périence entre fontaines, impro filmée et flash mob, ou Parcours gourmand sur les pas du Roi René. Dès 50 € HT.",
-        devis="Team building Aix-en-Provence", hero=("tb-team-building-speed-meeting-hotel-renaissance-aix", "Équipe réunie à Aix-en-Provence"),
+        devis="Team building Aix-en-Provence", hero=("mariage-organisation-mariage-domaine-aix-juillet-2025", "Tables dressées dans un domaine à Aix-en-Provence"),
         h1="Team building <em>à Aix-en-Provence</em>", lead="La ville des fontaines, terrain de jeu de vos équipes.",
         k2="Deux créations aixoises", h2="Aix, <em>autrement</em>",
         intro="Deux parcours exclusifs dans le centre historique d'Aix-en-Provence : l'un mise sur la créativité et le rire, l'autre sur la gourmandise et l'histoire. À combiner avec un séminaire en hôtel ou en domaine.",
@@ -536,7 +536,7 @@ def hotesses():
         k2="Les Angelines", h2="Formées par une <em>cheffe hôtesse</em>",
         intro="Mathilde a commencé comme hôtesse au Grand Prix de France de F1. Elle sélectionne, forme et coache ses équipes avec la même exigence, et les habille selon le thème de votre événement, jamais en uniforme classique.",
         incl=["Accueil, émargement, badges", "Accueil VIP et placement en salle", "Hôtesses de conférence, passage micro", "Vestiaire, documents et cadeaux", "Animations commerciales sur stand", "Cheffe hôtesse et régie sur site"],
-        duo=[("hotesses-hotesses-mh-event-marche", "Hôtesses MH Event en tailleur noir"), ("hotesses-89fd2f99-4d59-40f7-8307-bdfc0a64e9ea", "Hôtesses préparant l'accueil")],
+        duo=[("hotesses-hotesse-mh-event-sourire-soiree", "Hôtesse MH Event souriante lors d'une soirée"), ("hotesses-89fd2f99-4d59-40f7-8307-bdfc0a64e9ea", "Hôtesses préparant l'accueil")],
         rows_k="Conditions", rows_h="Tarifs <em>et modalités</em>",
         rows=[("Mission de jour", "Par hôte ou hôtesse.", "26 € HT / h"), ("Mission de nuit", "De 22 h à 7 h, majoration selon la convention collective.", "32,50 € HT / h"),
               ("Durée minimale", "4 heures par hôte ou hôtesse. Forfait de déplacement en sus."),
