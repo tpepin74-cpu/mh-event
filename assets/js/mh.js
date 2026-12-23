@@ -33,7 +33,7 @@
   var menu=$("#menu"), mv=menu?$("video",menu):null, lastFocus=null;
   function openMenu(){ if(!menu) return; lastFocus=d.activeElement; menu.classList.add("on"); menu.setAttribute("aria-hidden","false"); body.classList.add("menu-open");
     $$(".m-nav>li",menu).forEach(function(li,i){ li.style.transitionDelay=(RM?0:.35+i*.05)+"s" });
-    if(mv&&!RM){ if(!mv.dataset.ok){ mv.dataset.ok=1; $$("source[data-src]",mv).forEach(function(s){ s.src=s.getAttribute("data-src") }); mv.load() } var p=mv.play(); if(p&&p.catch) p.catch(function(){}) }
+    if(mv&&!RM){ if(!mv.dataset.ok){ mv.dataset.ok=1; if(mv.dataset.poster) mv.poster=mv.dataset.poster; $$("source[data-src]",mv).forEach(function(s){ s.src=s.getAttribute("data-src") }); mv.load() } var p=mv.play(); if(p&&p.catch) p.catch(function(){}) }
     setTimeout(function(){ var c=$(".m-close",menu); if(c) c.focus({preventScroll:true}) },80) }
   function closeMenu(){ if(!menu||!menu.classList.contains("on")) return; menu.classList.remove("on"); menu.setAttribute("aria-hidden","true"); body.classList.remove("menu-open");
     $$(".m-nav>li",menu).forEach(function(li){ li.style.transitionDelay="0s" }); if(mv) setTimeout(function(){ mv.pause() },900); if(lastFocus) lastFocus.focus({preventScroll:true}) }
@@ -372,4 +372,22 @@
     requestAnimationFrame(step);
   }
   new IntersectionObserver(function(es){ var v=es[es.length-1].isIntersecting; if(v&&!seen){ seen=true; last=performance.now(); requestAnimationFrame(step) } else if(!v) seen=false }).observe(box);
+})();
+
+/* ---------- Pages villes : estimation de budget à partir des prix publiés ---------- */
+(function(){
+  var f=document.getElementById("estim"); if(!f) return;
+  var out=f.querySelector("[data-total]"), det=f.querySelector("[data-detail]"), n=f.querySelector("[name=e-nb]"), nl=f.querySelector("[data-jauge]"), last="";
+  var eur=function(v){ return v.toLocaleString("fr-FR")+" € HT" };
+  function calc(){
+    var a=f.querySelector("[name=e-act]:checked"), q=Math.max(1,parseInt(n.value,10)||1), min=+a.dataset.min, max=+a.dataset.max, pers=a.dataset.u==="p";
+    var hors=min&&(q<min||q>max), t=pers?q*a.dataset.p:+a.dataset.p, l=[a.value+" : "+eur(t)];
+    f.querySelectorAll("[name=e-opt]:checked").forEach(function(o){ var v=(o.dataset.u==="p"?q:1)*o.dataset.p; t+=v; l.push(o.value+" : "+eur(v)) });
+    nl.textContent=hors?"Cette formule est prévue pour "+min+" à "+max+" personnes : Mathilde vous proposera une adaptation.":"";
+    out.textContent="à partir de "+eur(t); det.textContent=l.join(" · ");
+    last="Estimation du site pour "+q+" personnes : "+l.join(" ; ")+". Total à partir de "+eur(t)+".";
+  }
+  f.addEventListener("input",calc); f.addEventListener("submit",function(e){ e.preventDefault() });
+  f.querySelector("[data-add]").addEventListener("click",function(){ var m=document.getElementById("v-msg"); m.value=(m.value.replace(/Estimation du site pour[^]*?Total à partir de [^.]*\./,"").trim()+"\n"+last).trim(); document.getElementById("demande").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); document.getElementById("v-nom").focus({preventScroll:true}) });
+  calc(); f.closest("section").hidden=false;
 })();

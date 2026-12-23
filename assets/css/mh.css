@@ -1430,3 +1430,24 @@ body:has(.hdr.light) .bc{top:calc(var(--safe-t) + 108px)}
 @media (max-width:480px){.inv-a{flex-direction:column}.inv-a .btn{width:100%}}
 @media (prefers-reduced-motion:reduce){.inv-tel i::after,.inv-tel svg{animation:none}.js .inv .solo .f{clip-path:none;transition:none}}
 .inv-tel span{text-align:left}
+
+/* Pages villes : avis sous les boutons, estimation de budget */
+.hero-avis{margin:clamp(20px,2vw,28px) 0 0;font-size:17px;color:var(--pierre)}
+.hero-avis a{color:inherit;border-bottom:1px solid currentColor;padding-bottom:3px}
+.est{display:grid;gap:clamp(32px,3vw,44px)}
+.est .fs{min-width:0}
+.est .field{max-width:260px}
+.est-t{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:28px}
+.est-t b{font:400 clamp(30px,3vw,46px)/1.1 var(--display);color:var(--bordeaux);font-variant-numeric:lining-nums}
+.est-t span,.est-j{font-size:16.5px;line-height:1.5;color:var(--txt)}
+.est-j:empty{display:none}
+.est .btn{justify-self:start}
+@media (max-width:760px){.est .btn{width:100%}.est .field{max-width:none}}
+.hero-ville.short::after{background:linear-gradient(180deg,rgba(20,12,15,.78) 0,rgba(20,12,15,.62) 30%,rgba(20,12,15,.6) 70%,rgba(20,12,15,.72) 100%)}
+@media (max-width:859px){.rows.nonum li,.rows.nonum li:has(h3 a){grid-template-columns:minmax(0,1fr)}.rows.nonum li>*{grid-column:1}}
+.autres{display:grid;gap:40px}
+#demande .inv-a{justify-content:flex-start;margin-top:14px}
+.nb{white-space:nowrap}
+/* Pied de page : cinquième colonne, les villes */
+@media (min-width:901px){.ftr-svc{grid-template-columns:repeat(5,minmax(0,1fr));gap:28px clamp(16px,2vw,32px)}}
+@media (min-width:901px) and (max-width:1240px){.ftr-svc{grid-template-columns:repeat(3,minmax(0,1fr))}}

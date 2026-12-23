@@ -1,6 +1,6 @@
 # MH Event
 
-> Agence événementielle haut de gamme, corporate et privée, fondée fin 2023 par Mathilde Heyral. Basée à Nîmes (7 rue Tédenat, 30900), active à Aix-en-Provence, Marseille, Nîmes, Saint-Tropez, en Provence, dans le Gard, partout en France et à l'international. Une seule interlocutrice ; devis gratuit sous 48 h. Téléphone 06 14 46 61 83, contact@mh-event.fr. Note Google 5,0 (35 avis).
+> Agence événementielle haut de gamme, corporate et privée, fondée fin 2023 par Mathilde Heyral. Basée à Nîmes (7 rue Tédenat, 30900), active à Aix-en-Provence, Marseille, Nîmes, Saint-Tropez, en Provence, dans le Gard, partout en France et à l'international. Une seule interlocutrice ; devis gratuit sous 48 h. Téléphone 06 14 46 61 83, contact@mh-event.fr. Note Google 5,0 (46 avis).
 
 ## Faits clés
 - Trois pôles : organisation, service (hôtes et hôtesses « les Angelines »), communication événementielle.
@@ -23,11 +23,11 @@
   - [Journées bien-être](https://mh-event.fr/entreprises/journee-bien-etre/)
   - [Conférences, salons & afterworks](https://mh-event.fr/entreprises/conference-salon-afterwork/)
   - [Team building](https://mh-event.fr/entreprises/team-building/)
-  - [Hôtes & hôtesses](https://mh-event.fr/entreprises/hotes-hotesses/)
     - [Team building à Nîmes](https://mh-event.fr/entreprises/team-building/nimes/)
     - [Team building à Aix-en-Provence](https://mh-event.fr/entreprises/team-building/aix-en-provence/)
     - [Team building au Pont du Gard](https://mh-event.fr/entreprises/team-building/pont-du-gard/)
     - [Team building en Camargue](https://mh-event.fr/entreprises/team-building/camargue/)
+  - [Hôtes & hôtesses](https://mh-event.fr/entreprises/hotes-hotesses/)
 - [Hôtels](https://mh-event.fr/hotels/)
   - [Animation & dynamisation](https://mh-event.fr/hotels/animation-dynamisation/)
   - [Soirées séminaires](https://mh-event.fr/hotels/soirees-seminaires/)
@@ -40,6 +40,14 @@
   - [Coordination du jour J](https://mh-event.fr/particuliers/coordination-jour-j/)
   - [Anniversaires & fêtes](https://mh-event.fr/particuliers/anniversaire-fete-privee/)
   - [Hôtes & hôtesses](https://mh-event.fr/particuliers/hotes-hotesses/)
+- Agence événementielle par ville
+  - [Agence événementielle à Nîmes](https://mh-event.fr/agence-evenementielle-nimes/) : siège de l'agence, partenaire de Nîmes Tourisme
+  - [Agence événementielle à Aix-en-Provence](https://mh-event.fr/agence-evenementielle-aix-en-provence/) : gala au Pasino, GEPA, Wiko, mariages
+  - [Agence événementielle à Marseille](https://mh-event.fr/agence-evenementielle-marseille/) : soirées d'hôtels à Euroméditerranée, lancements
+  - [Agence événementielle à Saint-Tropez](https://mh-event.fr/agence-evenementielle-saint-tropez/) : Rencontres économiques du nautisme 2025
+  - [Agence événementielle à Montpellier](https://mh-event.fr/agence-evenementielle-montpellier/) : séminaires sous chapiteau, mariages dans l'Hérault
+  - [Agence événementielle à Avignon](https://mh-event.fr/agence-evenementielle-avignon/) : conférences et conventions
+  - [Agence événementielle à Arles](https://mh-event.fr/agence-evenementielle-arles/) : salon Li Rescountre d'Aqui, journées en Camargue
 - [Réalisations](https://mh-event.fr/realisations/)
 - [L'agence · Mathilde Heyral](https://mh-event.fr/agence/)
 - [Blog](https://mh-event.fr/blog/)

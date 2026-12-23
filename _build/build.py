@@ -62,6 +62,7 @@ def esc(s):
     return H.escape(s, quote=True)
 
 SITE = "https://tpepin74-cpu.github.io/mh-event/"
+AVIS = 46  # nombre d'avis Google (5,0), relevé le 23 décembre 2026
 PHONE = "06 14 46 61 83"
 TEL = "tel:+33614466183"
 MAIL = "contact@mh-event.fr"
@@ -135,6 +136,9 @@ SVC = {  # services par type de client : (adresse, libellé court)
 TB_CITIES = [("entreprises/team-building/nimes/", "Team building à Nîmes"), ("entreprises/team-building/aix-en-provence/", "Team building à Aix-en-Provence"),
              ("entreprises/team-building/pont-du-gard/", "Team building au Pont du Gard"), ("entreprises/team-building/camargue/", "Team building en Camargue")]
 
+VILLES = [("agence-evenementielle-nimes/", "Nîmes"), ("agence-evenementielle-aix-en-provence/", "Aix-en-Provence"), ("agence-evenementielle-marseille/", "Marseille"),
+          ("agence-evenementielle-saint-tropez/", "Saint-Tropez"), ("agence-evenementielle-montpellier/", "Montpellier"), ("agence-evenementielle-avignon/", "Avignon"), ("agence-evenementielle-arles/", "Arles")]
+
 NAV = [
  ("", "Accueil", []),
  ("entreprises/", "Entreprises", SVC["entreprises"]),
@@ -159,13 +163,14 @@ AGENCY = {
  "@context": "https://schema.org", "@type": "ProfessionalService", "@id": DOMAIN + "#agence", "name": "MH Event",
  "description": "Agence événementielle haut de gamme : séminaires, team building, soirées d'entreprise, animation d'hôtels, hôtes et hôtesses, mariages.",
  "url": DOMAIN, "telephone": "+33614466183", "email": "contact@mh-event.fr", "image": DOMAIN + "assets/img/og.jpg", "logo": DOMAIN + "assets/img/logo-bordeaux.webp",
- "founder": {"@type": "Person", "name": "Mathilde Heyral"},
+ "founder": {"@type": "Person", "name": "Mathilde Heyral"}, "foundingDate": "2023-11-28",
+ "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "18:00"},
  "address": {"@type": "PostalAddress", "streetAddress": "7 rue Tédenat", "postalCode": "30900", "addressLocality": "Nîmes", "addressRegion": "Occitanie", "addressCountry": "FR"},
  "areaServed": ["Nîmes", "Aix-en-Provence", "Marseille", "Saint-Tropez", "Montpellier", "Avignon", "Arles", "Gard", "Provence-Alpes-Côte d'Azur"],
- "sameAs": ["https://www.instagram.com/mathilde_heyral_event/", "https://www.linkedin.com/company/mh-event-mathildeheyral/", "https://www.facebook.com/mh.event.contact"],
+ "sameAs": ["https://www.instagram.com/mathilde_heyral_event/", "https://www.linkedin.com/company/mh-event-mathildeheyral/", "https://www.facebook.com/mh.event.contact", "https://nimes-tourisme.com/sejourner/commerces/commerce/mh-event/", "https://share.google/i5QVzxkjr3eyGyZ6x"],
 }
 
-def head(title, desc, canon, extra=""):
+def head(title, desc, canon, extra="", og="assets/img/og.jpg"):
     return f'''<!DOCTYPE html>
 <html lang="fr" data-root="@">
 <head>
@@ -177,7 +182,7 @@ def head(title, desc, canon, extra=""):
 <link rel="canonical" href="{DOMAIN}{canon}">
 <meta name="theme-color" content="#F6F1E8">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="MH Event"><meta property="og:url" content="{DOMAIN}{canon}">
-<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:image" content="{DOMAIN}assets/img/og.jpg">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:image" content="{DOMAIN}{og}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon-48.png" type="image/png"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -204,7 +209,7 @@ def menu(cur):
         ac = ' aria-current="page"' if href == cur or (href and cur.startswith(href)) else ""
         items.append(f'<li><a href="{href or "index.html"}"{ac}>{label}</a></li>')  # sans sous-menus
     return f'''<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
- <div class="m-media"><video muted loop playsinline preload="none" poster="assets/img/hero-poster.jpg" aria-hidden="true">{video_src("hero", mobile=False)}</video><img class="m-logo" src="assets/img/logo-pierre.webp" width="1000" height="626" alt=""></div>
+ <div class="m-media"><video muted loop playsinline preload="none" data-poster="assets/img/hero-poster.jpg" aria-hidden="true">{video_src("hero", mobile=False)}</video><img class="m-logo" src="assets/img/logo-pierre.webp" width="1000" height="626" alt=""></div>
  <div class="m-panel">
   <div class="m-top"><span class="label">MH Event · Nîmes, Aix, Marseille</span><button class="m-close" type="button" data-menu-close aria-label="Fermer le menu">{CLOSE}</button></div>
   <ul class="m-nav">{"".join(items)}</ul>
@@ -226,7 +231,8 @@ def footer():
     cols = (col("Entreprises", "entreprises/", SVC["entreprises"])
             + col("Hôtels", "hotels/", SVC["hotels"])
             + col("Particuliers", "particuliers/", SVC["particuliers"])
-            + col("Team building", "entreprises/team-building/", [(h, l.replace("Team building ", "").replace("à ", "").replace("au ", "").replace("en ", "")) for h, l in TB_CITIES]))
+            + col("Team building", "entreprises/team-building/", [(h, l.replace("Team building ", "").replace("à ", "").replace("au ", "").replace("en ", "")) for h, l in TB_CITIES])
+            + col("Nos villes", "index.html#intervention", [(h, "Agence à " + l) for h, l in VILLES]))
     return f'''<footer class="ftr">
  <div class="wrap">
   <div class="ftr-grid">
@@ -256,7 +262,7 @@ CHAT = f'''<button class="chat-fab" type="button" data-chat aria-controls="chat"
  <form class="chat-form"><label class="sr" for="chat-in">Votre question</label><input class="input" id="chat-in" type="text" autocomplete="off" placeholder="Posez votre question…"><button class="btn" type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
 </section>'''
 
-_ATTR = re.compile(r'(\s(?:href|src|poster|data-src)=")([^"]*)(")')
+_ATTR = re.compile(r'(\s(?:href|src|poster|data-src|data-poster)=")([^"]*)(")')
 _SRCSET = re.compile(r'(\ssrcset=")([^"]*)(")')
 
 def _fix(url, prefix):
@@ -301,7 +307,7 @@ RDV_BAND = ('<section class="rdv-band"><div class="wrap rdv-in"><p class="rdv-t"
             f'<a class="rdv-tel" href="{TEL}">ou appelez le <b>{PHONE}</b></a></div></div></section>')
 RDV_FAB = '<a class="rdv-fab" href="contact/?sujet=rdv"><span aria-hidden="true"></span>Prendre rendez-vous</a>'
 
-def page(path, title, desc, body, crumbs=None, tab=None, light=False, bodycls="", extra_head="", after="", jsonld=None, tone="dark"):
+def page(path, title, desc, body, crumbs=None, tab=None, light=False, bodycls="", extra_head="", after="", jsonld=None, tone="dark", og="assets/img/og.jpg"):
     """path : adresse en dossier ('' = accueil, 'entreprises/seminaire/')."""
     fname = path if path.endswith(".html") else (path + "index.html" if path else "index.html")
     depth = path.count("/")
@@ -324,7 +330,7 @@ def page(path, title, desc, body, crumbs=None, tab=None, light=False, bodycls=""
             j += len("</section>")
             body = body[:j] + RDV_BAND + body[j:]
     fab = "" if skip_rdv else RDV_FAB
-    out = (head(title, desc, path, head_extra) + f"\n<body{cls}>\n" + header(light) + "\n" + after +
+    out = (head(title, desc, path, head_extra, og) + f"\n<body{cls}>\n" + header(light) + "\n" + after +
            f'<main id="main">\n{bc}{body}\n</main>\n' + footer() + "\n" + fab + menu(cur) + "\n" + CHAT +
            f'\n<script src="assets/js/mh.js?v={_v("assets/js/mh.js")}" defer></script>\n<script src="assets/js/chat.js?v={_v("assets/js/chat.js")}" defer></script>\n</body>\n</html>\n')
     out = out.replace('assets/img/hero-poster.jpg"', f'assets/img/hero-poster.jpg?v={_v("assets/img/hero-poster.jpg")}"')

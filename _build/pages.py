@@ -169,17 +169,17 @@ def home():
 
 <section class="sec bg-pierre proof" id="confiance"><div class="wrap">
  {head_block("Ils nous font confiance", "Les réalisations de l'agence, <em>de Marseille à Nîmes</em>", "Hôtels, grandes entreprises, réseaux d'entrepreneurs, collectivités et futurs mariés : quelques réalisations récentes.", center=True)}
- <ul class="figs fade"><li><b>5,0</b><span>sur 35 avis Google</span></li><li><b>{len(EVENTS)}</b><span>réalisations à découvrir</span></li><li><b>48 h</b><span>pour recevoir votre devis</span></li></ul>
+ <ul class="figs fade"><li><b>5,0</b><span>sur {AVIS} avis Google</span></li><li><b>{len(EVENTS)}</b><span>réalisations à découvrir</span></li><li><b>48 h</b><span>pour recevoir votre devis</span></li></ul>
  <div class="vign">{"".join(vignette(e) for e in picks)}</div>
  <div style="margin-top:clamp(64px,8vw,120px)">{logos(["golden-tulip","pasino-grand","odalys-euromed","entent","golfe-saint-tropez","reseau-entreprendre","gepa","cci-pays-arles","exyte"])}</div>
  <figure class="quote fade" style="margin-top:clamp(64px,8vw,120px)"><div class="rule" aria-hidden="true"><i></i></div><blockquote>« Mathilde transforme chaque moment en une expérience unique, fluide et parfaitement orchestrée. »</blockquote>
- <figcaption class="who">Lucie Lauzel · avis Google · <a href="https://share.google/i5QVzxkjr3eyGyZ6x" target="_blank" rel="noopener" style="color:var(--bordeaux)">5,0 sur 35 avis</a></figcaption></figure>
+ <figcaption class="who">Lucie Lauzel · avis Google · <a href="https://share.google/i5QVzxkjr3eyGyZ6x" target="_blank" rel="noopener" style="color:var(--bordeaux)">5,0 sur {AVIS} avis</a></figcaption></figure>
  <div class="actions center fade" style="margin-top:clamp(48px,6vw,80px);justify-content:center"><a class="btn line" href="realisations/">Toutes les réalisations</a></div>
 </div></section>
 
 <section class="sec seo" id="intervention"><div class="wrap">
  {head_block("Partout dans le Sud", "Agence événementielle à Nîmes, <span class=nb>Aix-en-Provence,</span> <em>Marseille et <span class=nb>Saint-Tropez</span></em>", "MH Event est une agence événementielle basée à Nîmes. Elle organise les événements d'entreprise, les animations d'hôtels et les mariages dans les grandes villes du Sud de la France.", center=True)}
- <ul class="cityg"><li class="fade"><h3><a href="entreprises/team-building/nimes/">Agence événementielle à Nîmes</a></h3><p>Le siège de l'agence, rue Tédenat. Partenaire de l'Office de Tourisme et des Congrès de Nîmes, MH Event y a créé des <a href="entreprises/team-building/nimes/">team building exclusifs</a>.</p></li><li class="fade"><h3><a href="entreprises/team-building/aix-en-provence/">Agence événementielle à Aix-en-Provence</a></h3><p>Dîner de gala au Pasino, événement GEPA, déjeuners corporate et <a href="entreprises/team-building/aix-en-provence/">parcours dans le centre historique</a>.</p></li><li class="fade"><h3><a href="hotels/animation-dynamisation/">Agence événementielle à Marseille</a></h3><p>Golden Night au Golden Tulip Marseille Euromed, soirées Odalys Euromed, Réseau Entreprendre : l'agence anime les <a href="hotels/animation-dynamisation/">hôtels</a> et les réseaux d'affaires.</p></li><li class="fade"><h3><a href="realisations/rencontres-economiques-nautisme-saint-tropez/">Agence événementielle à Saint-Tropez</a></h3><p>Les Rencontres économiques du nautisme du Golfe de Saint-Tropez : scénographie, accueil et <a href="entreprises/hotes-hotesses/">hôtesses</a>.</p></li><li class="fade"><h3><a href="entreprises/seminaire/">Agence événementielle à Montpellier</a></h3><p><a href="entreprises/seminaire/">Séminaires</a> sous chapiteau et mariages en domaine dans l'Hérault.</p></li><li class="fade"><h3><a href="realisations/conference-michel-biet-avignon/">Agence événementielle à Avignon</a></h3><p>Conférences et afterworks d'entreprise, comme la conférence Michel Biet.</p></li><li class="fade"><h3><a href="realisations/salon-li-rescountre-d-aqui-arles/">Agence événementielle à Arles</a></h3><p>Le salon Li Rescountre d'Aqui avec la CCI Pays d'Arles, et des <a href="entreprises/team-building/camargue/">immersions en manade en Camargue</a>.</p></li></ul>
+ <ul class="cityg"><li class="fade"><h3><a href="agence-evenementielle-nimes/">Agence événementielle à Nîmes</a></h3><p>Le siège de l'agence, rue Tédenat. Partenaire de l'Office de Tourisme et des Congrès de Nîmes, MH Event y a créé des <a href="entreprises/team-building/nimes/">team building exclusifs</a>.</p></li><li class="fade"><h3><a href="agence-evenementielle-aix-en-provence/">Agence événementielle à Aix-en-Provence</a></h3><p>Dîner de gala au Pasino, événement GEPA, déjeuners corporate et <a href="entreprises/team-building/aix-en-provence/">parcours dans le centre historique</a>.</p></li><li class="fade"><h3><a href="agence-evenementielle-marseille/">Agence événementielle à Marseille</a></h3><p>Golden Night au Golden Tulip Marseille Euromed, soirées Odalys Euromed, Réseau Entreprendre : l'agence anime les <a href="hotels/animation-dynamisation/">hôtels</a> et les réseaux d'affaires.</p></li><li class="fade"><h3><a href="agence-evenementielle-saint-tropez/">Agence événementielle à Saint-Tropez</a></h3><p>Les Rencontres économiques du nautisme du Golfe de Saint-Tropez : scénographie, accueil et <a href="entreprises/hotes-hotesses/">hôtesses</a>.</p></li><li class="fade"><h3><a href="agence-evenementielle-montpellier/">Agence événementielle à Montpellier</a></h3><p><a href="entreprises/seminaire/">Séminaires</a> sous chapiteau et mariages en domaine dans l'Hérault.</p></li><li class="fade"><h3><a href="agence-evenementielle-avignon/">Agence événementielle à Avignon</a></h3><p>Conférences et afterworks d'entreprise, comme la conférence Michel Biet.</p></li><li class="fade"><h3><a href="agence-evenementielle-arles/">Agence événementielle à Arles</a></h3><p>Le salon Li Rescountre d'Aqui avec la CCI Pays d'Arles, et des <a href="entreprises/team-building/camargue/">immersions en manade en Camargue</a>.</p></li></ul>
  <div class="seo-in">
  <div class="xp">
   <div class="stack center"><p class="label fade">Une agence événementielle pour les entreprises, les hôtels et les particuliers</p><h2 class="t-h2 fade">{len(EVENTS)} réalisations. <em>Votre événement est entre de bonnes mains.</em></h2></div>
@@ -193,8 +193,8 @@ def home():
  {head_block("L'agence", "Une agence événementielle à taille humaine, <em>tout sur mesure</em>", "Créée par Mathilde Heyral, danseuse classique, cheffe hôtesse au Grand Prix de France de F1 et juriste, pour répondre précisément à vos craintes.", center=True)}
  <div class="actions center fade" style="margin-top:28px;justify-content:center"><a class="btn line" href="agence/">Découvrir l'agence et l'équipe</a></div>
 </div></section>'''
-    page("", "Agence événementielle à Nîmes, Aix, Marseille | MH Event",
-         "Agence événementielle à Nîmes, Aix-en-Provence, Marseille, Saint-Tropez, Montpellier, Avignon et Arles : séminaires, team building, soirées, mariages.",
+    page("", "Agence événementielle dans le Sud de la France | MH Event",
+         "MH Event, agence événementielle en Provence, dans le Gard et sur la Côte d'Azur : séminaires, team building, soirées, animation d'hôtels et mariages.",
          body, bodycls="home", jsonld=[AGENCY, {"@context": "https://schema.org", "@type": "WebSite", "name": "MH Event", "url": DOMAIN}, faq_ld(qs)])
 
 # ================================================================ ENTREPRISES
@@ -245,7 +245,7 @@ def services_entreprises():
         faq=[("Combien de temps à l'avance faut-il organiser un séminaire ?", "Idéalement trois à six mois avant, pour réserver le lieu et l'hébergement. Un séminaire plus proche reste possible : MH Event vous dit franchement ce qui est faisable."),
              ("Pouvez-vous trouver le lieu du séminaire ?", "Oui. MH Event cherche et réserve domaines, mas, hôtels et lieux patrimoniaux à Nîmes, Aix-en-Provence, Marseille, au Pont du Gard et en Camargue."),
              ("Le team building peut-il être intégré au séminaire ?", "Oui, en demi-journée ou en réveil du matin : dix-huit activités existent, de la Marche des senteurs à l'immersion en manade.")],
-        related=[("entreprises/team-building/", "Team building"), ("entreprises/journee-bien-etre/", "Journées bien-être"), ("entreprises/soiree-entreprise/", "Soirées & galas"), ("entreprises/hotes-hotesses/", "Hôtes & hôtesses")],
+        related=[("agence-evenementielle-montpellier/", "Agence événementielle à Montpellier"), ("entreprises/team-building/", "Team building"), ("entreprises/journee-bien-etre/", "Journées bien-être"), ("entreprises/soiree-entreprise/", "Soirées & galas"), ("entreprises/hotes-hotesses/", "Hôtes & hôtesses")],
         cta_t="Parlons de votre <em>séminaire</em>", cta_p="Racontez vos objectifs et vos contraintes : Mathilde revient vers vous avec une première proposition."))
 
     service_page("entreprises/soiree-entreprise/", dict(
@@ -266,7 +266,7 @@ def services_entreprises():
         faq=[("Quel budget prévoir pour une soirée d'entreprise ?", "Il dépend du lieu, du nombre d'invités et des artistes. MH Event vous remet un devis détaillé, poste par poste, avant tout engagement."),
              ("Pouvez-vous organiser une soirée pour quarante personnes ?", "Oui. La Soirée Ô Délice de la Ligue de la Méditerranée de Football réunissait une quarantaine de convives autour d'un mini-concert lyrique."),
              ("Les tenues des équipes sont-elles adaptées au thème ?", "Toujours : tablier japonais, marinière, cravate en soie brodée du logo MH, selon l'univers de la soirée.")],
-        related=[("entreprises/christmas-party/", "Christmas party"), ("entreprises/hotes-hotesses/", "Hôtes & hôtesses"), ("entreprises/seminaire/", "Séminaires & conventions")],
+        related=[("agence-evenementielle-marseille/", "Agence événementielle à Marseille"), ("agence-evenementielle-aix-en-provence/", "Agence événementielle à Aix-en-Provence"), ("entreprises/christmas-party/", "Christmas party"), ("entreprises/hotes-hotesses/", "Hôtes & hôtesses"), ("entreprises/seminaire/", "Séminaires & conventions")],
         cta_t="Parlons de votre <em>soirée</em>", cta_p="Un thème en tête, ou tout à imaginer : Mathilde vous propose un univers et un devis."))
 
     service_page("entreprises/christmas-party/", dict(
@@ -347,7 +347,7 @@ def services_entreprises():
         faq=[("Quels événements professionnels organisez-vous ?", "Conférences, rencontres économiques, salons, forums, afterworks de réseaux d'entrepreneurs et soirées de clubs d'affaires."),
              ("Pouvez-vous gérer une journée de débats ?", "Oui. Les Rencontres économiques du nautisme à Saint-Tropez ont réuni seize intervenants pour cinq heures de débats, avec scénographie et hôtesses MH Event."),
              ("Travaillez-vous avec les collectivités ?", "Oui : chambres de commerce, offices de tourisme et collectivités font partie des clients, comme la CCI Pays d'Arles.")],
-        related=[("entreprises/hotes-hotesses/", "Hôtes & hôtesses"), ("entreprises/inauguration/", "Inaugurations & lancements"), ("entreprises/soiree-entreprise/", "Soirées & galas")],
+        related=[("agence-evenementielle-saint-tropez/", "Agence événementielle à Saint-Tropez"), ("agence-evenementielle-avignon/", "Agence événementielle à Avignon"), ("entreprises/hotes-hotesses/", "Hôtes & hôtesses"), ("entreprises/inauguration/", "Inaugurations & lancements"), ("entreprises/soiree-entreprise/", "Soirées & galas")],
         cta_t="Parlons de votre <em>événement pro</em>", cta_p="Format, public, date : Mathilde vous propose une organisation et un devis."))
 
 # ---------------------------------------------------------------- team building
@@ -456,7 +456,7 @@ def team_building():
         faq=[("Faut-il bien connaître Nîmes pour participer ?", "Non : les parcours sont pensés pour les équipes venues d'ailleurs comme pour les Nîmois, qui redécouvrent leur ville."),
              ("Que se passe-t-il en cas de pluie ?", "MH Event adapte le parcours ou propose une solution de repli, à valider ensemble avant l'événement."),
              ("Peut-on enchaîner avec un déjeuner ?", "Oui, dès 30 € HT par personne, dans un lieu proche du parcours.")],
-        related=[("entreprises/team-building/pont-du-gard/", "Team building au Pont du Gard"), ("entreprises/team-building/camargue/", "Team building en Camargue"), ("entreprises/seminaire/", "Séminaires & conventions")],
+        related=[("agence-evenementielle-nimes/", "Agence événementielle à Nîmes"), ("entreprises/team-building/pont-du-gard/", "Team building au Pont du Gard"), ("entreprises/team-building/camargue/", "Team building en Camargue"), ("entreprises/seminaire/", "Séminaires & conventions")],
         cta_t="Parlons de votre team building <em>à Nîmes</em>", cta_p="Date, nombre de participants et parcours souhaité : devis sous 48 heures.", price=39))
 
     service_page("entreprises/team-building/aix-en-provence/", dict(
@@ -477,7 +477,7 @@ def team_building():
         faq=[("Où se déroulent les parcours ?", "Dans le centre historique d'Aix-en-Provence, à pied, entre fontaines, places et artisans."),
              ("Le Parcours gourmand convient-il à tous ?", "Oui ; signalez à l'avance les allergies et régimes particuliers pour adapter les dégustations."),
              ("Peut-on partir de notre hôtel ?", "Oui, MH Event organise le départ depuis votre lieu de séminaire.")],
-        related=[("entreprises/team-building/nimes/", "Team building à Nîmes"), ("entreprises/seminaire/", "Séminaires & conventions"), ("entreprises/journee-bien-etre/", "Journées bien-être")],
+        related=[("agence-evenementielle-aix-en-provence/", "Agence événementielle à Aix-en-Provence"), ("entreprises/team-building/nimes/", "Team building à Nîmes"), ("entreprises/seminaire/", "Séminaires & conventions"), ("entreprises/journee-bien-etre/", "Journées bien-être")],
         cta_t="Parlons de votre team building <em>à Aix</em>", cta_p="Dites-nous la date et l'effectif : Mathilde vous propose le parcours adapté.", price=50))
 
     service_page("entreprises/team-building/pont-du-gard/", dict(
@@ -498,7 +498,7 @@ def team_building():
         faq=[("Faut-il être bon marcheur ?", "Non, la marche est douce et accessible ; la version bord de mer est un peu plus sportive."),
              ("Peut-on organiser le séminaire sur place ?", "Oui : MH Event a écrit un guide pour organiser un séminaire au Pont du Gard, à lire sur le blog."),
              ("Quelle saison choisir ?", "Le printemps et l'automne sont idéaux ; l'été, la marche se fait tôt le matin.")],
-        related=[("blog/seminaire-pont-du-gard/", "Organiser un séminaire au Pont du Gard"), ("entreprises/team-building/nimes/", "Team building à Nîmes"), ("entreprises/team-building/camargue/", "Team building en Camargue")],
+        related=[("agence-evenementielle-avignon/", "Agence événementielle à Avignon"), ("blog/seminaire-pont-du-gard/", "Organiser un séminaire au Pont du Gard"), ("entreprises/team-building/nimes/", "Team building à Nîmes"), ("entreprises/team-building/camargue/", "Team building en Camargue")],
         cta_t="Parlons de votre marche <em>au Pont du Gard</em>", cta_p="Date et nombre de participants : Mathilde revient vers vous sous 48 heures.", price=45))
 
     service_page("entreprises/team-building/camargue/", dict(
@@ -521,7 +521,7 @@ def team_building():
         faq=[("Le transport est-il compris ?", "Oui : le car aller-retour depuis votre hôtel est inclus dans le prix, sur une base de départ de Nîmes."),
              ("Combien de personnes peut accueillir la manade ?", "Jusqu'à environ 240 personnes, très grands groupes compris."),
              ("Peut-on y déjeuner ?", "Oui, avec un repas de spécialités camarguaises : gardiane de taureau, riz de Camargue, vins et café.")],
-        related=[("entreprises/team-building/nimes/", "Team building à Nîmes"), ("entreprises/team-building/pont-du-gard/", "Team building au Pont du Gard"), ("entreprises/seminaire/", "Séminaires & conventions")],
+        related=[("agence-evenementielle-arles/", "Agence événementielle à Arles"), ("entreprises/team-building/nimes/", "Team building à Nîmes"), ("entreprises/team-building/pont-du-gard/", "Team building au Pont du Gard"), ("entreprises/seminaire/", "Séminaires & conventions")],
         cta_t="Parlons de votre journée <em>en manade</em>", cta_p="Effectif, date et formule : devis sous 48 heures.", price=57))
 
 # ---------------------------------------------------------------- hôtes & hôtesses
@@ -597,7 +597,7 @@ def services_hotels():
         faq=[("Combien coûte une soirée de dynamisation ?", "Chaque soirée fait l'objet d'un devis, dans le cadre d'un programme sur l'année : le prix dépend du thème, des artistes et de la fréquence."),
              ("La soirée doit-elle être gratuite pour le public ?", "Pas forcément. Les Golden Night du Golden Tulip Marseille Euromed sont gratuites et ouvertes à tous ; d'autres hôtels choisissent une entrée payante ou un menu."),
              ("Quel engagement est demandé ?", "Un engagement sur la durée, pour installer un rendez-vous que la clientèle locale attend chaque mois.")],
-        related=[("hotels/soirees-seminaires/", "Soirées séminaires"), ("hotels/dejeuner-corpo/", "Déjeuner Corpo"), ("blog/soirees-dynamisation-hotel/", "Remplir son bar en hiver")],
+        related=[("agence-evenementielle-marseille/", "Agence événementielle à Marseille"), ("hotels/soirees-seminaires/", "Soirées séminaires"), ("hotels/dejeuner-corpo/", "Déjeuner Corpo"), ("blog/soirees-dynamisation-hotel/", "Remplir son bar en hiver")],
         cta_t="Parlons de votre <em>programme</em>", cta_p="Votre hôtel, votre clientèle, votre saison : Mathilde vous propose un calendrier de soirées."))
 
     service_page("hotels/soirees-seminaires/", dict(
@@ -742,7 +742,7 @@ def services_particuliers():
         faq=[("Combien coûte un wedding planner ?", "L'organisation complète démarre à 3 500 €. Le devis précise les prestations comprises selon votre projet."),
              ("Organisez-vous des mariages pour des couples vivant à l'étranger ?", "Oui, avec un devis et un planning en anglais : de nombreux couples étrangers choisissent la Provence."),
              ("Peut-on organiser le mariage sur plusieurs jours ?", "Oui : welcome party la veille, mariage, brunch ou pool party le lendemain.")],
-        related=[("particuliers/coordination-jour-j/", "Coordination du jour J"), ("particuliers/hotes-hotesses/", "Hôtesses pour mariage"), ("particuliers/anniversaire-fete-privee/", "Anniversaires & fêtes")],
+        related=[("agence-evenementielle-montpellier/", "Agence événementielle à Montpellier"), ("particuliers/coordination-jour-j/", "Coordination du jour J"), ("particuliers/hotes-hotesses/", "Hôtesses pour mariage"), ("particuliers/anniversaire-fete-privee/", "Anniversaires & fêtes")],
         cta_t="Racontez-nous <em>votre mariage</em>", cta_p="Date, lieu, nombre d'invités : Mathilde vous rappelle pour en parler.", price=3500,
         area=["Provence", "Gard", "Aix-en-Provence", "Nîmes", "Montpellier", "Marseille"]))
 
@@ -871,7 +871,7 @@ def realisations():
 {cta_band("Et si le prochain était le vôtre ?<span>Une idée, une question ? Mathilde vous répond.</span>", "devis/")}
 <section class="sec bg-pierre"><div class="wrap">
  <figure class="quote fade"><div class="rule" aria-hidden="true"><i></i></div><blockquote>« Nous avons eu le plaisir de collaborer à plusieurs reprises avec MH Event et chaque expérience a été tout simplement exceptionnelle. »</blockquote>
- <figcaption class="who">Lucie Lauzel · avis Google · 5,0 sur 35 avis</figcaption></figure>
+ <figcaption class="who">Lucie Lauzel · avis Google · 5,0 sur {AVIS} avis</figcaption></figure>
 </div></section>'''
     page("realisations/", "Réalisations événementielles en Provence | MH Event",
          "Inaugurations, soirées en hôtel, séminaires, conférences et mariages organisés par MH Event pour Golden Tulip, ENTENT, Pasino, GEPA et d'autres.",

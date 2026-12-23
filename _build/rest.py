@@ -84,7 +84,7 @@ def contact():
   </div>
  </div>
 </div></section>'''
-    page("contact/", "Contact : agence événementielle à Nîmes | MH Event", "Contactez Mathilde Heyral : 06 14 46 61 83, contact@mh-event.fr, 7 rue Tédenat à Nîmes. Réponse sous 24 à 48 h ouvrées.", body,
+    page("contact/", "Contact et prise de rendez-vous | MH Event", "Contactez Mathilde Heyral : 06 14 46 61 83, contact@mh-event.fr, 7 rue Tédenat à Nîmes. Réponse sous 24 à 48 h ouvrées.", body,
          crumbs=[("contact/", "Contact")], light=True,
          jsonld=[{"@context": "https://schema.org", "@type": "ContactPage", "url": DOMAIN + "contact/", "about": {"@id": DOMAIN + "#agence"}}])
 
@@ -118,7 +118,7 @@ def devis():
          crumbs=[("devis/", "Devis")], light=True)
 
 def faqpage():
-    qs = [("Dans quelles villes MH Event intervient-elle ?", "Basée à Nîmes, l'agence travaille surtout à Aix-en-Provence, Marseille, Nîmes, Saint-Tropez, Montpellier, Avignon et Arles, et se déplace partout en France et à l'international."),
+    qs = [("Dans quelles villes MH Event intervient-elle ?", "Basée à Nîmes, l'agence travaille surtout à " + ", ".join(f'<a href="{h}">{l}</a>' for h, l in VILLES[:-1]) + f' et <a href="{VILLES[-1][0]}">{VILLES[-1][1]}</a>' + ", et se déplace partout en France et à l'international."),
           ("Comment se déroule une première prise de contact ?", "Après votre demande, Mathilde vous rappelle sous 24 à 48 h ouvrées, puis vous rencontre sur place ou en visio pour détailler le projet."),
           ("Le devis est-il payant ?", "Non. Le devis est gratuit, détaillé poste par poste, et sans engagement."),
           ("Proposez-vous des forfaits ou des prestations à la carte ?", "Les deux : une organisation complète clé en main, ou seulement les prestations dont vous avez besoin (hôtesses, animation, coordination)."),

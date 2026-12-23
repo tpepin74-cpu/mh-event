@@ -203,6 +203,14 @@ def vignette(e):
             f'<div class="tile">{img(p, "", "(min-width:960px) 30vw, 100vw")}<div class="plate">{plate(e)}</div>{st}</div>'
             f'<div class="meta"><span>{cat} · {e["lieu"]}</span><h3>{e["t"]}</h3><span>{e["date"]}</span></div></a>')
 
+def ville_de(e):
+    """Page ville correspondant au lieu de l'événement."""
+    lieu = e["lieu"] + " " + e["slug"]
+    for cles, i in ((("Marseille", "Vitrolles", "marseille"), 2), (("Aix", "Cabriès", "Lambesc", "wiko-aix"), 1), (("Nîmes",), 0), (("Saint-Tropez",), 3), (("Avignon",), 5), (("Arles",), 6), (("Gruissan",), 4)):
+        if any(c in lieu for c in cles):
+            return VILLES[i]
+    return None
+
 def build_events():
     n = len(EVENTS)
     for i, e in enumerate(EVENTS):
@@ -270,9 +278,11 @@ def build_events():
  <a href="{prev["file"]}"><span class="label">Précédent</span><span class="t-h3">{prev["t"]}</span></a>
  <a href="{nxt["file"]}"><span class="label">Suivant</span><span class="t-h3">{nxt["t"]}</span></a>
 </nav>'''
+        v = ville_de(e)
+        lien_ville = f'<p class="fade"><a class="link" href="{v[0]}">Agence événementielle à {v[1]}</a></p>' if v else ""
         end = f'''<section class="ev-chap ev-end"><div class="wrap cta"><p class="label fade">Réalisations</p><h2 class="t-h2 fade">Le prochain, <em>c'est</em> le vôtre</h2>
  <div class="actions fade" style="justify-content:center"><a class="btn" href="contact/">Nous contacter</a><a class="link" href="realisations.html">Tous les événements</a></div>
- <p class="fade" style="margin-top:8px">Le service : <a class="link" href="{e["svc"]}">{SVC_LABEL[e["svc"]]}</a></p></div></section>'''
+ <p class="fade" style="margin-top:8px">Le service : <a class="link" href="{e["svc"]}">{SVC_LABEL[e["svc"]]}</a></p>{lien_ville}</div></section>'''
         style = f'<style>body.ev{{--ev-bg:{bg};--ev-fg:{fg};--ev-ac:{ac};--ev-tx:{tx}}}</style>\n'
         body = hero + chap1 + chap2 + chap3 + q + end + nav
         after = '<div class="ev-progress" aria-hidden="true"></div>\n' + index + "\n"
