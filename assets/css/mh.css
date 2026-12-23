@@ -1308,3 +1308,7 @@ body:has(.hdr.light) .bc{top:calc(var(--safe-t) + 108px)}
 /* Accueil : titre « Plusieurs problématiques » en vert cyprès ; « Le dépassement » (mot long) tient dans l'écran */
 .pbs-t{color:var(--cypres)}
 .zs .pw:nth-child(4) b{font-size:min(8.9vw,158px)}
+
+/* Vignettes : cadre du logo toujours centré, logos hauts (Odalys Euromed) jamais coupés */
+.vg .plate{position:absolute;top:50%;left:50%;translate:-50% -50%}
+.vg .plate img{max-height:80cqi}

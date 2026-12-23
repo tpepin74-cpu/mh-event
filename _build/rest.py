@@ -12,7 +12,7 @@ ARTICLES = [
       t="Team building à Nîmes, au cœur <em>du patrimoine</em>", plain="Team building à Nîmes, au cœur du patrimoine",
       lead="Circuit des poètes, route des Crocodiles, Marche des senteurs : des activités conçues avec l'Office de Tourisme de Nîmes.",
       crumb="Team building à Nîmes", cta=("Un team building à Nîmes pour votre équipe ?", "entreprises/team-building/nimes/", "Voir les parcours"),
-      img="tb-team-building-crocodiles-nimes-mh-event", alt="Sur la route des Crocodiles à Nîmes"),
+      img="tb-team-building-arenes-nimes-mh-event", alt="Équipe devant les Arènes de Nîmes"),
  dict(f="blog/seminaire-pont-du-gard/", old="journal-seminaire-pont-du-gard.html", cat="Séminaires",
       t="Organiser un séminaire au <em>Pont du Gard</em>", plain="Organiser un séminaire au Pont du Gard",
       lead="Un site antique, une marche sensorielle exclusive et la Camargue à proximité.",

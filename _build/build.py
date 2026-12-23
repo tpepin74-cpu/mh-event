@@ -363,7 +363,7 @@ def doors(items, stag=True):
     return f'<div class="doors{" stag" if stag else ""}" style="--n:{len(items)}">' + "".join(out) + "</div>"
 
 def gallery(items):
-    return '<div class="gal">' + "".join(ph(n, a, "", "(min-width:760px) 50vw, 100vw") for n, a in items) + "</div>"
+    return '<div class="gal">' + "".join(ph(x[0], x[1], "", "(min-width:760px) 50vw, 100vw", pos=x[2] if len(x) > 2 else None) for x in items) + "</div>"
 
 def bleed(name, alt, label="", title="", link=None, pos=None):
     i = img(name, alt, "100vw")
