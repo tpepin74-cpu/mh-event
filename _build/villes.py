@@ -66,7 +66,7 @@ def titre(k, t, mb="clamp(36px,4vw,64px)"):
 def ville_page(slug, V):
     path, nom = url(slug), dict(VILLES)[slug]
     X = PLUS[slug]; V["faq"] = V["faq"] + X["faq"]
-    act = f'<div class="actions hero-act"><a class="btn" href="#demande">Demander un devis</a><a class="btn line" href="{TEL}">Appeler Mathilde</a></div>'
+    act = f'<div class="actions hero-act"><a class="btn line" href="{TEL}">Appeler Mathilde</a></div>'
     hero = hero_photo(V["hero"][0], V["hero"][1], V["kicker"], f'Agence événementielle <em class="nb">{V["a"]}</em>', V["lead"], actions=act + f'<p class="hero-avis"><a href="{GAVIS}" target="_blank" rel="noopener">5,0 sur {AVIS} avis Google</a></p>')
     hero = hero.replace('class="hero short"', 'class="hero short hero-ville"', 1)
     pic, preload = hero_ville(slug, *V["hero"])

@@ -213,7 +213,7 @@ def menu(cur):
  <div class="m-panel">
   <div class="m-top"><span class="label">MH Event · Nîmes, Aix, Marseille</span><button class="m-close" type="button" data-menu-close aria-label="Fermer le menu">{CLOSE}</button></div>
   <ul class="m-nav">{"".join(items)}</ul>
-  <div class="m-foot"><a class="btn" href="devis/">Demander un devis</a><a href="{TEL}">{PHONE}</a><a href="mailto:{MAIL}">{MAIL}</a></div>
+  <div class="m-foot"><a href="{TEL}">{PHONE}</a><a href="mailto:{MAIL}">{MAIL}</a></div>
  </div>
 </div>'''
 
@@ -305,7 +305,7 @@ def faq_ld(qs):
 PHONE_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6.3 6.3l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></svg>'
 
 RDV_BAND = ('<section class="rdv-band"><div class="wrap rdv-in"><p class="rdv-t">Un événement à organiser ? <em>Parlons-en</em></p>'
-            '<div class="rdv-a"><a class="btn" href="contact/?sujet=rdv">Prendre rendez-vous</a><a class="btn line" href="devis/">Demander un devis</a>'
+            '<div class="rdv-a"><a class="btn" href="contact/?sujet=rdv">Prendre rendez-vous</a>'
             f'<a class="inv-tel rdv-call" href="{TEL}"><i>{PHONE_IC}</i><span>Appelez-nous<b>{PHONE}</b></span></a></div></div></section>')
 RDV_FAB = '<a class="rdv-fab" href="contact/?sujet=rdv"><span aria-hidden="true"></span>Prendre rendez-vous</a>'
 
@@ -331,8 +331,6 @@ def page(path, title, desc, body, crumbs=None, tab=None, light=False, bodycls=""
         if j > 0:
             j += len("</section>")
             band = RDV_BAND
-            if path == "entreprises/":  # page Entreprise : pas de bouton « Demander un devis » dans ce bandeau
-                band = re.sub(r'<a class="btn line"[^>]*>Demander un devis</a>', "", band)
             body = body[:j] + band + body[j:]
     fab = "" if skip_rdv else RDV_FAB
     out = (head(title, desc, path, head_extra, og) + f"\n<body{cls}>\n" + header(light) + "\n" + after +
@@ -430,7 +428,7 @@ def logos(names):
     return '<ul class="logos fade">' + "".join(out) + "</ul>"
 
 def hero_actions(devis):
-    return f'<div class="actions hero-act"><a class="btn" href="{devis}">Demander un devis</a><a class="btn line" href="{TEL}">Appeler Mathilde</a></div>'
+    return f'<div class="actions hero-act"><a class="btn line" href="{TEL}">Appeler Mathilde</a></div>'
 
 def cards(items, label=None):
     """items : (adresse, image, alt, titre, phrase)"""

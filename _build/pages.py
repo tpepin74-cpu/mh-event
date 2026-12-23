@@ -385,23 +385,21 @@ TB_NEW = f'''<section class="sec tbn" id="cluedo"><div class="wrap intro">
   <p class="fade">Entre rebondissements, secrets et fausses pistes, quelle équipe parviendra à démêler le vrai du faux&nbsp;?</p>
   <p class="fade">Une expérience immersive, ludique et fédératrice, idéale pour renforcer la cohésion d'équipe et stimuler l'intelligence collective.</p>
   <ul class="incl fade"><li><span><b>Durée</b> : de 1h30 à 2h30</span></li><li><span><b>Nombre de participants</b> : sans limitation, le nombre de comédiens et de postes d'enquête s'adapte à la taille du groupe</span></li><li><span><b>Scénarios</b> : plusieurs intrigues au choix</span></li><li><span><b>Objectifs</b> : cohésion d'équipe, communication, écoute, logique et réflexion collective</span></li></ul>
-  <div class="actions fade"><a class="btn" href="{dv("Team building Cluedo")}">Demander un devis</a><a class="link" href="realisations/soiree-cluedo-golden-tulip-marseille/">Voir la soirée Cluedo</a></div></div>
+  <div class="actions fade"><a class="link" href="realisations/soiree-cluedo-golden-tulip-marseille/">Voir la soirée Cluedo</a></div></div>
  {duo("cluedo-interrogatoire-inspectrice-golden-tulip-marseille", "L'inspectrice interroge un témoin", "cluedo-equipe-indices-golden-tulip-marseille", "Une comédienne auprès d'une équipe d'enquêteurs")}
 </div></section>
 <section class="sec tbn bg-pierre" id="assemblage"><div class="wrap intro rev">
  <div class="txt">{head_block("Nouveau · team building œnologique", "L'Atelier <em>d'assemblage</em>", "Un vigneron, six cépages et votre équipe.")}
   <p class="fade">Accompagnés du vigneron du Domaine Ruffinatto, domaine familial de Ménerbes en AOP Luberon, vos collaborateurs découvrent les arômes et les cépages avant de composer leur propre cuvée. Une expérience sensorielle et collaborative qui se termine par une dégustation à l'aveugle et l'élection du Grand Cru de la journée.</p>
   <ul class="incl fade"><li><span><b>Le nez</b> : initiation ludique aux arômes (20 min)</span></li><li><span><b>Les cépages</b> : découverte de six cépages du domaine (15 min)</span></li><li><span><b>L'assemblage</b> : création et baptême de la cuvée par équipe, avec personnalisation possible de l'étiquette (30 min)</span></li><li><span><b>Le verdict</b> : dégustation à l'aveugle, vote et diplôme personnalisé pour l'équipe gagnante (25 min)</span></li></ul>
-  <p class="small fade">Durée de l'atelier : 1h30. En option : accord mets &amp; vins commenté par le vigneron pendant le repas.</p>
-  <div class="actions fade"><a class="btn" href="{dv("Team building Atelier d'assemblage")}">Demander un devis</a></div></div>
+  <p class="small fade">Durée de l'atelier : 1h30. En option : accord mets &amp; vins commenté par le vigneron pendant le repas.</p></div>
  <div class="tbn-ph vin">{ph("tb-atelier-assemblage-vin-domaine-ruffinatto-luberon", "Bouteille du Domaine Ruffinatto, AOP Luberon, et verres de dégustation", "")}{ph("tb-atelier-assemblage-degustation-equipe", "Participants réunis autour des verres de dégustation", "")}</div>
 </div></section>
 <section class="sec tbn" id="atelier-culinaire"><div class="wrap intro">
  <div class="txt">{head_block("Nouveau · atelier culinaire", "On cuisine ensemble, <em>on partage à la même table</em>", "Une expérience gourmande et conviviale pour renforcer les liens au sein de votre équipe.")}
   <p class="fade">Dans un lieu privatisé, vos collaborateurs préparent ensemble un menu accompagné par un chef, découvrent les épices lors d'un atelier olfactif, puis partagent leurs créations autour d'une grande tablée.</p>
   <ul class="incl fade"><li>Accueil convivial et animation pour briser la glace</li><li>Atelier de cuisine collaborative avec un chef</li><li>Découverte sensorielle des épices</li><li>Déjeuner partagé autour des plats réalisés ensemble</li></ul>
-  <p class="small fade"><b>Au fil des saisons</b> : l'atelier change de menu et d'ambiance, avec une version festive en fin d'année, L'Atelier de Noël. Visuels du lieu : Maison Chaliot, Marseille.</p>
-  <div class="actions fade"><a class="btn" href="{dv("Team building Atelier culinaire")}">Demander un devis</a></div></div>
+  <p class="small fade"><b>Au fil des saisons</b> : l'atelier change de menu et d'ambiance, avec une version festive en fin d'année, L'Atelier de Noël. Visuels du lieu : Maison Chaliot, Marseille.</p></div>
  <div class="tbn-ph cuis">{ph("tb-atelier-culinaire-cuisine-maison-chaliot-marseille", "Cuisine ouverte de la Maison Chaliot à Marseille", "")}{ph("tb-atelier-culinaire-salle-maison-chaliot-marseille", "Salle de la Maison Chaliot", "")}{ph("tb-atelier-culinaire-grande-tablee-maison-chaliot-marseille", "Grande tablée dressée vue d'en haut", "")}</div>
 </div></section>'''
 
