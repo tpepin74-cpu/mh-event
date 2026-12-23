@@ -1511,3 +1511,6 @@ main .stack h1.label{margin-bottom:clamp(14px,1.4vw,20px);line-height:1.5}
 .cta-band .rdv-call b{color:var(--pierre)}
 @media (min-width:1000px){.cta-band .actions{flex-wrap:nowrap;align-items:center}.cta-band .rdv-call{margin-left:10px}}
 @media (max-width:560px){.cta-band .actions .btn{width:100%}.cta-band .rdv-call{margin-top:6px}}
+
+/* Changement de fond : la section suivante garde sa marge haute (logo jamais collé au bord) */
+.sec:is(.bg-pierre,.bg-blanc) + .sec.flush:not(.bg-pierre,.bg-blanc){padding-top:clamp(80px,9vw,144px)}
