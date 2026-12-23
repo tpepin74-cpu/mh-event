@@ -222,7 +222,7 @@ def entreprises():
         band="Quel format pour votre événement ?<span>Besoin d'une recommandation ? Mathilde vous guide.</span>",
         real=["inauguration-pulse-entent", "soiree-o-delice-ligue-football", "rencontres-economiques-nautisme-saint-tropez"],
         logos=["exyte", "entent", "gepa", "pasino-grand", "reseau-entreprendre", "golfe-saint-tropez", "cci-pays-arles", "alcrys", "michel-biet"],
-        cta_t="Parlons de votre prochain <em>événement</em>", cta_p="Date, nombre de participants, ville : trois informations suffisent pour un premier devis."))
+        cta_t="Parlons de votre prochain <em>événement</em>", cta_p="Confiez-nous vos envies&nbsp;: Mathilde leur donne vie, dans un projet qui vous ressemble."))
 
 def services_entreprises():
     service_page("entreprises/seminaire/", dict(
