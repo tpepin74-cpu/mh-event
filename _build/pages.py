@@ -68,7 +68,7 @@ def service_page(path, S):
 </div></section>'''
     rel = f'<section class="sec tight" style="padding-top:0"><div class="wrap">{links_row(S["related"])}</div></section>'
     body = (hero + intro + form + cta_band(S["band"], devis) + S.get("extra", "") + vign_block(S.get("real", []), S["aud"], path)
-            + faqs + rel + cta(S["cta_t"], S["cta_p"], devis=devis))
+            + faqs + rel + cta(S["cta_t"], S["cta_p"], devis=devis, film=S["aud"] == "particuliers"))
     page(path, S["title"], S["desc"], body, crumbs=crumbs, tab=S["aud"], tone="light",
          jsonld=[service_ld(S, path), faq_ld(S["faq"])])
 
@@ -188,7 +188,7 @@ def home():
  <div class="seo-faq" id="questions"><h2 class="label fade">Questions fréquentes sur l'agence</h2>{faq(qs)}<div class="actions fade" style="margin-top:28px"><a class="link" href="faq/">Toutes les questions</a></div></div>
  </div>
 </div></section>
-{cta(title="Parlons de <em>votre événement&nbsp;?</em>", dark=True, devis="devis/")}
+{cta(title="Parlons de <em>votre événement</em>", dark=True, film=True)}
 <section class="sec team"><div class="wrap">
  {head_block("L'agence", "Une agence événementielle à taille humaine, <em>tout sur mesure</em>", "Créée par Mathilde Heyral, danseuse classique, cheffe hôtesse au Grand Prix de France de F1 et juriste, pour répondre précisément à vos craintes.", center=True)}
  <div class="actions center fade" style="margin-top:28px;justify-content:center"><a class="btn line" href="agence/">Découvrir l'agence et l'équipe</a></div>
@@ -222,7 +222,7 @@ def entreprises():
         band="Quel format pour votre événement ?<span>Besoin d'une recommandation ? Mathilde vous guide.</span>",
         real=["inauguration-pulse-entent", "soiree-o-delice-ligue-football", "rencontres-economiques-nautisme-saint-tropez"],
         logos=["exyte", "entent", "gepa", "pasino-grand", "reseau-entreprendre", "golfe-saint-tropez", "cci-pays-arles", "alcrys", "michel-biet"],
-        cta_t="Votre prochain <em>événement</em>", cta_p="Date, nombre de participants, ville : trois informations suffisent pour un premier devis."))
+        cta_t="Parlons de votre prochain <em>événement</em>", cta_p="Date, nombre de participants, ville : trois informations suffisent pour un premier devis."))
 
 def services_entreprises():
     service_page("entreprises/seminaire/", dict(
@@ -246,7 +246,7 @@ def services_entreprises():
              ("Pouvez-vous trouver le lieu du séminaire ?", "Oui. MH Event cherche et réserve domaines, mas, hôtels et lieux patrimoniaux à Nîmes, Aix-en-Provence, Marseille, au Pont du Gard et en Camargue."),
              ("Le team building peut-il être intégré au séminaire ?", "Oui, en demi-journée ou en réveil du matin : dix-huit activités existent, de la Marche des senteurs à l'immersion en manade.")],
         related=[("entreprises/team-building/", "Team building"), ("entreprises/journee-bien-etre/", "Journées bien-être"), ("entreprises/soiree-entreprise/", "Soirées & galas"), ("entreprises/hotes-hotesses/", "Hôtes & hôtesses")],
-        cta_t="Votre <em>séminaire</em>", cta_p="Racontez vos objectifs et vos contraintes : Mathilde revient vers vous avec une première proposition."))
+        cta_t="Parlons de votre <em>séminaire</em>", cta_p="Racontez vos objectifs et vos contraintes : Mathilde revient vers vous avec une première proposition."))
 
     service_page("entreprises/soiree-entreprise/", dict(
         aud="entreprises", crumb="Soirées & galas", name="Soirées d'entreprise et dîners de gala", stype="Organisation de soirée d'entreprise",
@@ -267,7 +267,7 @@ def services_entreprises():
              ("Pouvez-vous organiser une soirée pour quarante personnes ?", "Oui. La Soirée Ô Délice de la Ligue de la Méditerranée de Football réunissait une quarantaine de convives autour d'un mini-concert lyrique."),
              ("Les tenues des équipes sont-elles adaptées au thème ?", "Toujours : tablier japonais, marinière, cravate en soie brodée du logo MH, selon l'univers de la soirée.")],
         related=[("entreprises/christmas-party/", "Christmas party"), ("entreprises/hotes-hotesses/", "Hôtes & hôtesses"), ("entreprises/seminaire/", "Séminaires & conventions")],
-        cta_t="Votre <em>soirée</em>", cta_p="Un thème en tête, ou tout à imaginer : Mathilde vous propose un univers et un devis."))
+        cta_t="Parlons de votre <em>soirée</em>", cta_p="Un thème en tête, ou tout à imaginer : Mathilde vous propose un univers et un devis."))
 
     service_page("entreprises/christmas-party/", dict(
         aud="entreprises", crumb="Christmas party", name="Christmas party et soirée de fin d'année d'entreprise", stype="Organisation de Christmas party",
@@ -289,7 +289,7 @@ def services_entreprises():
              ("Peut-on organiser la soirée dans nos locaux ?", "Oui. MH Event transforme vos locaux ou un hôtel avec un décor de fin d'année, un traiteur et des animations."),
              ("Proposez-vous une formule avec nuit ?", "Oui : journée, soirée, nuit sur place et réveil Pilates ou yoga, comme pour une Christmas party d'environ 140 personnes à Nîmes en 2026.")],
         related=[("entreprises/soiree-entreprise/", "Soirées & galas"), ("entreprises/seminaire/", "Séminaires & conventions"), ("entreprises/hotes-hotesses/", "Hôtes & hôtesses")],
-        cta_t="Votre <em>Christmas party</em>", cta_p="Date, nombre de collaborateurs, envie de nuit sur place ou non : c'est tout ce qu'il faut pour commencer."))
+        cta_t="Parlons de votre <em>Christmas party</em>", cta_p="Date, nombre de collaborateurs, envie de nuit sur place ou non : c'est tout ce qu'il faut pour commencer."))
 
     service_page("entreprises/inauguration/", dict(
         aud="entreprises", crumb="Inaugurations & lancements", name="Inauguration et lancement de produit", stype="Organisation d'inauguration",
@@ -307,7 +307,7 @@ def services_entreprises():
              ("Gérez-vous les invitations et l'accueil ?", "MH Event gère l'accueil, l'émargement, le vestiaire et la remise des cadeaux, avec des hôtes et hôtesses formés."),
              ("Peut-on filmer l'événement ?", "Oui : photographe et vidéaste font partie des prestations possibles, pour vos réseaux et votre communication.")],
         related=[("entreprises/hotes-hotesses/", "Hôtes & hôtesses"), ("entreprises/soiree-entreprise/", "Soirées & galas"), ("entreprises/conference-salon-afterwork/", "Conférences, salons & afterworks")],
-        cta_t="Votre <em>inauguration</em>", cta_p="Date, lieu, nombre d'invités : Mathilde vous propose un déroulé et un devis."))
+        cta_t="Parlons de votre <em>inauguration</em>", cta_p="Date, lieu, nombre d'invités : Mathilde vous propose un déroulé et un devis."))
 
     service_page("entreprises/journee-bien-etre/", dict(
         aud="entreprises", crumb="Journées bien-être", name="Journée bien-être en entreprise", stype="Organisation de journée bien-être",
@@ -330,7 +330,7 @@ def services_entreprises():
              ("Peut-on organiser la journée dans nos locaux ?", "Oui, en intérieur comme en extérieur. MH Event peut aussi trouver un domaine ou un lieu au bord de l'eau."),
              ("Combien de participants ?", "De 3 à 80 personnes selon l'atelier ; le nombre de coachs suit la taille du groupe.")],
         related=[("entreprises/team-building/", "Team building"), ("entreprises/seminaire/", "Séminaires & conventions"), ("entreprises/christmas-party/", "Christmas party")],
-        cta_t="Votre journée <em>bien-être</em>", cta_p="Nombre de participants, lieu souhaité, date : un devis vous revient sous 48 heures.", price=39))
+        cta_t="Parlons de votre journée <em>bien-être</em>", cta_p="Nombre de participants, lieu souhaité, date : un devis vous revient sous 48 heures.", price=39))
 
     service_page("entreprises/conference-salon-afterwork/", dict(
         aud="entreprises", crumb="Conférences, salons & afterworks", name="Organisation de conférences, salons et afterworks", stype="Organisation de conférence et salon professionnel",
@@ -348,7 +348,7 @@ def services_entreprises():
              ("Pouvez-vous gérer une journée de débats ?", "Oui. Les Rencontres économiques du nautisme à Saint-Tropez ont réuni seize intervenants pour cinq heures de débats, avec scénographie et hôtesses MH Event."),
              ("Travaillez-vous avec les collectivités ?", "Oui : chambres de commerce, offices de tourisme et collectivités font partie des clients, comme la CCI Pays d'Arles.")],
         related=[("entreprises/hotes-hotesses/", "Hôtes & hôtesses"), ("entreprises/inauguration/", "Inaugurations & lancements"), ("entreprises/soiree-entreprise/", "Soirées & galas")],
-        cta_t="Votre <em>événement pro</em>", cta_p="Format, public, date : Mathilde vous propose une organisation et un devis."))
+        cta_t="Parlons de votre <em>événement pro</em>", cta_p="Format, public, date : Mathilde vous propose une organisation et un devis."))
 
 # ---------------------------------------------------------------- team building
 TB_ROWS = [
@@ -457,7 +457,7 @@ def team_building():
              ("Que se passe-t-il en cas de pluie ?", "MH Event adapte le parcours ou propose une solution de repli, à valider ensemble avant l'événement."),
              ("Peut-on enchaîner avec un déjeuner ?", "Oui, dès 30 € HT par personne, dans un lieu proche du parcours.")],
         related=[("entreprises/team-building/pont-du-gard/", "Team building au Pont du Gard"), ("entreprises/team-building/camargue/", "Team building en Camargue"), ("entreprises/seminaire/", "Séminaires & conventions")],
-        cta_t="Votre team building <em>à Nîmes</em>", cta_p="Date, nombre de participants et parcours souhaité : devis sous 48 heures.", price=39))
+        cta_t="Parlons de votre team building <em>à Nîmes</em>", cta_p="Date, nombre de participants et parcours souhaité : devis sous 48 heures.", price=39))
 
     service_page("entreprises/team-building/aix-en-provence/", dict(
         aud="entreprises", mid=mid, crumb="Aix-en-Provence", name="Team building à Aix-en-Provence", stype="Team building", area=["Aix-en-Provence", "Bouches-du-Rhône"],
@@ -478,7 +478,7 @@ def team_building():
              ("Le Parcours gourmand convient-il à tous ?", "Oui ; signalez à l'avance les allergies et régimes particuliers pour adapter les dégustations."),
              ("Peut-on partir de notre hôtel ?", "Oui, MH Event organise le départ depuis votre lieu de séminaire.")],
         related=[("entreprises/team-building/nimes/", "Team building à Nîmes"), ("entreprises/seminaire/", "Séminaires & conventions"), ("entreprises/journee-bien-etre/", "Journées bien-être")],
-        cta_t="Votre team building <em>à Aix</em>", cta_p="Dites-nous la date et l'effectif : Mathilde vous propose le parcours adapté.", price=50))
+        cta_t="Parlons de votre team building <em>à Aix</em>", cta_p="Dites-nous la date et l'effectif : Mathilde vous propose le parcours adapté.", price=50))
 
     service_page("entreprises/team-building/pont-du-gard/", dict(
         aud="entreprises", mid=mid, crumb="Pont du Gard", name="Team building au Pont du Gard", stype="Team building", area=["Pont du Gard", "Gard", "Nîmes", "Avignon"],
@@ -499,7 +499,7 @@ def team_building():
              ("Peut-on organiser le séminaire sur place ?", "Oui : MH Event a écrit un guide pour organiser un séminaire au Pont du Gard, à lire sur le blog."),
              ("Quelle saison choisir ?", "Le printemps et l'automne sont idéaux ; l'été, la marche se fait tôt le matin.")],
         related=[("blog/seminaire-pont-du-gard/", "Organiser un séminaire au Pont du Gard"), ("entreprises/team-building/nimes/", "Team building à Nîmes"), ("entreprises/team-building/camargue/", "Team building en Camargue")],
-        cta_t="Votre marche <em>au Pont du Gard</em>", cta_p="Date et nombre de participants : Mathilde revient vers vous sous 48 heures.", price=45))
+        cta_t="Parlons de votre marche <em>au Pont du Gard</em>", cta_p="Date et nombre de participants : Mathilde revient vers vous sous 48 heures.", price=45))
 
     service_page("entreprises/team-building/camargue/", dict(
         aud="entreprises", mid=mid, crumb="Camargue", name="Team building en Camargue, immersion en manade", stype="Team building", area=["Camargue", "Saint-Gilles", "Gard", "Nîmes"],
@@ -522,7 +522,7 @@ def team_building():
              ("Combien de personnes peut accueillir la manade ?", "Jusqu'à environ 240 personnes, très grands groupes compris."),
              ("Peut-on y déjeuner ?", "Oui, avec un repas de spécialités camarguaises : gardiane de taureau, riz de Camargue, vins et café.")],
         related=[("entreprises/team-building/nimes/", "Team building à Nîmes"), ("entreprises/team-building/pont-du-gard/", "Team building au Pont du Gard"), ("entreprises/seminaire/", "Séminaires & conventions")],
-        cta_t="Votre journée <em>en manade</em>", cta_p="Effectif, date et formule : devis sous 48 heures.", price=57))
+        cta_t="Parlons de votre journée <em>en manade</em>", cta_p="Effectif, date et formule : devis sous 48 heures.", price=57))
 
 # ---------------------------------------------------------------- hôtes & hôtesses
 def hotesses():
@@ -598,7 +598,7 @@ def services_hotels():
              ("La soirée doit-elle être gratuite pour le public ?", "Pas forcément. Les Golden Night du Golden Tulip Marseille Euromed sont gratuites et ouvertes à tous ; d'autres hôtels choisissent une entrée payante ou un menu."),
              ("Quel engagement est demandé ?", "Un engagement sur la durée, pour installer un rendez-vous que la clientèle locale attend chaque mois.")],
         related=[("hotels/soirees-seminaires/", "Soirées séminaires"), ("hotels/dejeuner-corpo/", "Déjeuner Corpo"), ("blog/soirees-dynamisation-hotel/", "Remplir son bar en hiver")],
-        cta_t="Votre <em>programme</em>", cta_p="Votre hôtel, votre clientèle, votre saison : Mathilde vous propose un calendrier de soirées."))
+        cta_t="Parlons de votre <em>programme</em>", cta_p="Votre hôtel, votre clientèle, votre saison : Mathilde vous propose un calendrier de soirées."))
 
     service_page("hotels/soirees-seminaires/", dict(
         aud="hotels", crumb="Soirées séminaires", name="Catalogue de soirées séminaires pour hôtels", stype="Soirée séminaire en hôtel",
@@ -622,7 +622,7 @@ def services_hotels():
              ("Les prix sont-ils fixes ?", "Ce sont des prix indicatifs HT ; le devis final dépend de la date, du lieu et du nombre de participants."),
              ("Existe-t-il une version pour notre ville ?", "Le catalogue existe en version Marseille et Nîmes, avec des artistes locaux ; d'autres villes sont possibles.")],
         related=[("hotels/animation-dynamisation/", "Animation & dynamisation"), ("hotels/team-building/", "Team building pour hôtels"), ("hotels/seminaires-decouverte/", "Séminaires découverte")],
-        cta_t="Votre <em>catalogue</em>", cta_p="Demandez le catalogue de soirées séminaires pour votre hôtel.", price=1590))
+        cta_t="Parlons de votre <em>catalogue</em>", cta_p="Demandez le catalogue de soirées séminaires pour votre hôtel.", price=1590))
 
     service_page("hotels/dejeuner-corpo/", dict(
         aud="hotels", crumb="Déjeuner Corpo", name="Déjeuner Corpo, déjeuner de prospection pour hôtels", stype="Déjeuner d'affaires en hôtel",
@@ -642,7 +642,7 @@ def services_hotels():
              ("Que récupère l'hôtel ?", "Les contacts des invités, avec leur autorisation d'être recontactés, et du contenu pour ses réseaux."),
              ("Quels thèmes ont déjà été réalisés ?", "L'Escale Méditerranéenne au Golden Tulip Marseille Euromed, une Kermesse à l'Odalys Euromed et un Cirque à l'Odalys d'Aix-en-Provence.")],
         related=[("hotels/seminaires-decouverte/", "Séminaires découverte"), ("hotels/animation-dynamisation/", "Animation & dynamisation"), ("hotels/hotes-hotesses/", "Hôtes & hôtesses")],
-        cta_t="Votre <em>Déjeuner Corpo</em>", cta_p="Choisissez votre pack : Mathilde vous propose un concept pour votre hôtel.", price=2400))
+        cta_t="Parlons de votre <em>Déjeuner Corpo</em>", cta_p="Choisissez votre pack : Mathilde vous propose un concept pour votre hôtel.", price=2400))
 
     service_page("hotels/seminaires-decouverte/", dict(
         aud="hotels", crumb="Séminaires découverte", name="Séminaires découverte et éductours pour hôtels", stype="Éductour hôtelier",
@@ -660,7 +660,7 @@ def services_hotels():
              ("Plusieurs hôtels peuvent-ils s'associer ?", "Oui : le séjour peut se partager entre plusieurs hôtels d'une même ville, avec un programme commun."),
              ("Quels partenaires locaux rencontrent-ils ?", "Les prestataires qui font vivre vos séminaires : traiteurs, lieux, activités, selon le programme que vous choisissez.")],
         related=[("hotels/dejeuner-corpo/", "Déjeuner Corpo"), ("hotels/soirees-seminaires/", "Soirées séminaires"), ("hotels/team-building/", "Team building pour hôtels")],
-        cta_t="Votre séminaire <em>découverte</em>", cta_p="Nombre d'acheteurs, dates, hôtels partenaires : Mathilde construit le programme."))
+        cta_t="Parlons de votre séminaire <em>découverte</em>", cta_p="Nombre d'acheteurs, dates, hôtels partenaires : Mathilde construit le programme."))
 
     service_page("hotels/team-building/", dict(
         aud="hotels", crumb="Team building", name="Team building à proposer dans les offres séminaires d'un hôtel", stype="Team building en hôtel",
@@ -762,7 +762,7 @@ def services_particuliers():
              ("Quel est le tarif ?", "La coordination du jour J est sur devis, selon la durée de présence et la taille du mariage."),
              ("Et si nous avons déjà nos prestataires ?", "C'est le principe : Mathilde travaille avec les prestataires que vous avez choisis.")],
         related=[("particuliers/mariage/", "Organisation complète"), ("particuliers/hotes-hotesses/", "Hôtesses pour mariage")],
-        cta_t="Votre <em>jour J</em>", cta_p="Date et lieu du mariage : Mathilde vous dit si elle est disponible."))
+        cta_t="Parlons de votre <em>jour J</em>", cta_p="Date et lieu du mariage : Mathilde vous dit si elle est disponible."))
 
     service_page("particuliers/anniversaire-fete-privee/", dict(
         aud="particuliers", crumb="Anniversaires & fêtes", name="Organisation d'anniversaires et de fêtes privées", stype="Organisation de fête privée",
@@ -783,7 +783,7 @@ def services_particuliers():
              ("Peut-on reprendre un thème des soirées d'entreprise ?", "Oui : Gatsby, guinguette, casino, kermesse ou opéra se déclinent en version privée."),
              ("Quel budget prévoir ?", "Chaque fête fait l'objet d'un devis détaillé selon le lieu, le nombre d'invités et les animations.")],
         related=[("particuliers/hotes-hotesses/", "Hôtesses pour réceptions"), ("particuliers/mariage/", "Wedding planner")],
-        cta_t="Votre <em>fête</em>", cta_p="Date, lieu, nombre d'invités : Mathilde vous propose une idée et un devis."))
+        cta_t="Parlons de votre <em>fête</em>", cta_p="Date, lieu, nombre d'invités : Mathilde vous propose une idée et un devis."))
 
     service_page("particuliers/hotes-hotesses/", dict(
         aud="particuliers", crumb="Hôtes & hôtesses", name="Hôtes, hôtesses et serveurs pour mariages et réceptions privées", stype="Personnel de réception privée",
@@ -801,7 +801,7 @@ def services_particuliers():
              ("Les tenues sont-elles adaptées à la fête ?", "Oui : les tenues sont toujours accordées au thème de votre réception."),
              ("Quel tarif ?", "Dès 26 € HT de l'heure par personne, quatre heures minimum, déplacement en sus.")],
         related=[("particuliers/mariage/", "Wedding planner"), ("particuliers/coordination-jour-j/", "Coordination du jour J"), ("entreprises/hotes-hotesses/", "Conditions détaillées")],
-        cta_t="Votre <em>équipe</em>", cta_p="Date, horaires, nombre d'invités : devis sous 48 heures.", price=26,
+        cta_t="Parlons de votre <em>équipe</em>", cta_p="Date, horaires, nombre d'invités : devis sous 48 heures.", price=26,
         area=["Provence", "Gard", "Aix-en-Provence", "Marseille", "Nîmes"]))
 
 # ================================================================ AGENCE

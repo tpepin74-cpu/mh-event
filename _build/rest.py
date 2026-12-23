@@ -93,7 +93,7 @@ def devis():
         r = " required" if req else ""
         return '<div class="opts">' + "".join(f'<label class="opt"><input type="{kind}" name="{name}" value="{esc(v)}"{r if (kind=="radio" and i==0) else ""}><span>{v}</span></label>' for i, v in enumerate(vals)) + "</div>"
     body = f'''<section class="sec" style="padding-top:clamp(170px,20vw,240px)"><div class="wrap" style="max-width:calc(900px + 2*var(--gut))">
- <div class="stack center" style="margin-bottom:clamp(56px,7vw,100px)"><p class="label">Devis gratuit · réponse sous 48 h</p><h1 class="t-xl">Votre <em>événement</em></h1><div class="rule" aria-hidden="true"><i></i></div>
+ <div class="stack center" style="margin-bottom:clamp(56px,7vw,100px)"><h1 class="t-xl">Votre <em>événement</em></h1><div class="rule" aria-hidden="true"><i></i></div>
  <p class="lead">Deux minutes suffisent. Vous préférez parler&nbsp;? <a href="{TEL}" style="color:var(--bordeaux)">{PHONE}</a></p></div>
  <form class="form" id="devis-form" novalidate style="gap:48px">
   <fieldset class="fs"><legend>Type d'événement *</legend>{opts("type", ["Séminaire", "Journée bien-être", "Soirée d'entreprise", "Soirée en hôtel", "Inauguration", "Team building", "Hôtesses", "Mariage", "Anniversaire / privé", "Autre"])}</fieldset>
