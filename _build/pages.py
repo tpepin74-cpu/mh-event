@@ -78,7 +78,7 @@ def hub_page(path, H):
                       pos=H["hero"][2] if len(H["hero"]) > 2 else None, actions=hero_actions(devis))
     intro = f'''<section class="sec" id="suite"><div class="wrap intro">
  <div class="txt">{head_block(H["k2"], H["h2"], H["intro"])}</div>
- {duo(H["duo"][0][0], H["duo"][0][1], H["duo"][1][0], H["duo"][1][1])}
+ {duo(H["duo"][0][0], H["duo"][0][1], H["duo"][1][0], H["duo"][1][1], cls=H.get("duo_cls", ""))}
 </div></section>'''
     svc = f'''<section class="sec flush"><div class="wrap">
  <div class="stack" style="margin-bottom:clamp(40px,5vw,72px)"><p class="label fade">Nos services</p><h2 class="t-h2 fade">{H["svc_h"]}</h2></div>
@@ -207,7 +207,7 @@ def entreprises():
         h1="Entreprises", lead='Vous fixez le cap. MH Event s\'occupe de tout le reste.',
         k2="Une seule interlocutrice", h2="De A <em>à</em> Z",
         intro="Conception, lieu, prestataires, équipes d'accueil et pilotage le jour J : des devis clairs, des plannings tenus, à Aix-en-Provence, Marseille, Nîmes et partout dans le Sud.",
-        duo=[("seminaire-mh-event-organisation-seminaire-montpellier", "Séminaire sous chapiteau près de Montpellier"), ("lancement-inauguration-machine-industrielle-societe-entent-vitrolles-paca", "Inauguration de la machine PULSE chez ENTENT")],
+        duo=[("seminaire-mh-event-organisation-seminaire-montpellier", "Séminaire sous chapiteau près de Montpellier"), ("institution-evenement-institutionnel-salon-arles-li-rescountre-dacqui", "Exposants et visiteurs au salon Li Rescountre d'Aqui à Arles")], duo_cls="large",
         svc_h="Ce que nous <em>organisons</em>",
         cards=[
          ("entreprises/seminaire/", "seminaire-pique-nique-entreprise-plage-avril-2026", "Pique-nique d'entreprise sur la plage", "Séminaires <em>&amp; conventions</em>", "Un ou deux jours, résidentiel ou non, clé en main."),
