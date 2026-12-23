@@ -1496,9 +1496,13 @@ main .stack h1.label{margin-bottom:clamp(14px,1.4vw,20px);line-height:1.5}
 .hero.short .hero-act .btn{text-indent:.14em}
 .hero.short .hero-body{grid-template-columns:minmax(0,1fr)}
 
-/* Bandeau rendez-vous : texte et actions sur une seule ligne dès 1200 px */
-@media (min-width:1200px){.rdv-in{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:clamp(20px,2.4vw,44px)}
-.rdv-in>*{flex:0 0 auto}.rdv-t{font-size:clamp(20px,2.02vw,36px)!important;white-space:nowrap}
-.rdv-in>:last-child{display:flex;flex-wrap:nowrap;align-items:center;gap:clamp(12px,1.4vw,24px);margin:0}
-.rdv-band .btn{padding-inline:clamp(16px,1.7vw,32px);white-space:nowrap}}
-@media (max-width:560px){.rdv-band .btn{width:100%}}
+/* Bandeau rendez-vous : texte et actions sur une seule ligne dès 1280 px, téléphone en pastille dorée */
+.rdv-call,.rdv-call b{color:var(--pierre)}.rdv-call span{color:rgba(246,241,232,.88)}
+.rdv-call i{color:var(--or)}
+.rdv-call:hover i,.rdv-call:focus-visible i{background:var(--pierre);border-color:var(--pierre);color:var(--bordeaux)}
+@media (min-width:1280px){.rdv-in{flex-wrap:nowrap;gap:clamp(20px,2vw,44px)}
+.rdv-in>*{flex:0 0 auto}.rdv-t{font-size:clamp(21px,calc(2.6vw - 11.3px),36px);white-space:nowrap}
+.rdv-a{flex-wrap:nowrap;gap:clamp(12px,1vw,22px)}
+.rdv-band .btn{padding-inline:clamp(16px,1.4vw,32px);white-space:nowrap}
+.rdv-call{margin-left:clamp(8px,.9vw,20px);gap:14px}.rdv-call i{width:52px;height:52px}.rdv-call b{font-size:clamp(22px,1.6vw,28px)}}
+@media (max-width:560px){.rdv-band .btn{width:100%}.rdv-a{width:100%}.rdv-call{margin-top:8px}}

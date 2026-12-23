@@ -302,9 +302,11 @@ def faq_ld(qs):
     return {"@context": "https://schema.org", "@type": "FAQPage",
             "mainEntity": [{"@type": "Question", "name": re.sub("<[^>]+>", "", q), "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", a)}} for q, a in qs]}
 
+PHONE_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6.3 6.3l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></svg>'
+
 RDV_BAND = ('<section class="rdv-band"><div class="wrap rdv-in"><p class="rdv-t">Un événement à organiser ? <em>Parlons-en</em></p>'
             '<div class="rdv-a"><a class="btn" href="contact/?sujet=rdv">Prendre rendez-vous</a><a class="btn line" href="devis/">Demander un devis</a>'
-            f'<a class="rdv-tel" href="{TEL}">Appelez-nous <b>{PHONE}</b></a></div></div></section>')
+            f'<a class="inv-tel rdv-call" href="{TEL}"><i>{PHONE_IC}</i><span>Appelez-nous<b>{PHONE}</b></span></a></div></div></section>')
 RDV_FAB = '<a class="rdv-fab" href="contact/?sujet=rdv"><span aria-hidden="true"></span>Prendre rendez-vous</a>'
 
 def page(path, title, desc, body, crumbs=None, tab=None, light=False, bodycls="", extra_head="", after="", jsonld=None, tone="dark", og="assets/img/og.jpg"):
@@ -395,7 +397,6 @@ def bleed(name, alt, label="", title="", link=None, pos=None):
         cap = f'<div class="cap on-dark"><p class="label">{label}</p><h2 class="t-h2">{title}</h2>{lk}</div>'
     return f'<section class="bleed{" shade" if title else ""}">{i}{cap}</section>'
 
-PHONE_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6.3 6.3l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></svg>'
 
 def cta(title="Et si on organisait <em>votre futur événement&nbsp;?</em>", lead="Confiez-nous vos envies&nbsp;: Mathilde leur donne vie, dans un événement qui vous ressemble.", dark=False, devis="devis.html", film=False):
     """Invitation finale : Mathilde en image (film=True : courte vidéo), titre, bouton et téléphone."""
