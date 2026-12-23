@@ -1451,3 +1451,34 @@ body:has(.hdr.light) .bc{top:calc(var(--safe-t) + 108px)}
 /* Pied de page : cinquième colonne, les villes */
 @media (min-width:901px){.ftr-svc{grid-template-columns:repeat(5,minmax(0,1fr));gap:28px clamp(16px,2vw,32px)}}
 @media (min-width:901px) and (max-width:1240px){.ftr-svc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Accueil : trois univers, le panneau survolé s'élargit */
+.tri .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tri{position:relative;min-height:100svh;height:100svh;overflow:hidden;background:#2A1A20}
+.tri::after{content:none!important}
+.tri-p{position:absolute;inset:0;display:flex}
+.tri-p a{position:relative;flex:1 1 0;overflow:hidden;color:#fff;text-decoration:none;transition:flex-grow 1s var(--ease)}
+.tri-p a+a{border-left:1px solid rgba(237,230,218,.35)}
+.tri-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.tri-p a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,15,.66) 0,rgba(20,12,15,.42) 38%,rgba(20,12,15,.12) 58%,rgba(20,12,15,.78) 100%);transition:opacity .8s ease}
+.tri-c{position:absolute;z-index:2;left:clamp(24px,2.8vw,48px);right:24px;bottom:clamp(34px,5.5vh,60px);display:grid;gap:12px}
+.tri-c b{font:400 clamp(30px,2.9vw,46px)/1 var(--display);color:#fff;text-transform:uppercase}
+.tri-c small{font:400 clamp(16px,1.15vw,18px)/1.4 var(--serif);color:rgba(246,241,232,.88)}
+.tri-c svg{width:46px;height:14px;color:var(--or);margin-top:6px;transition:width .6s var(--ease),transform .6s var(--ease)}
+@media (hover:hover){.tri-p:hover a:not(:hover)::after{background:rgba(20,12,15,.62)}.tri-p a:hover{flex-grow:1.7}.tri-p a:hover img{transform:scale(1.05)}.tri-p a:hover svg{transform:translateX(10px)}}
+.tri-h{position:absolute;z-index:3;left:var(--gut);right:var(--gut);top:clamp(170px,25vh,240px);text-align:center;pointer-events:none}
+.tri-h h1{margin:0;display:grid;gap:clamp(16px,2.4vh,26px);justify-items:center;max-width:none}
+.tri-t{font:400 min(7.2vw,112px)/.98 var(--display);text-transform:uppercase;color:var(--pierre);letter-spacing:-.01em}
+.tri-v{font:400 clamp(12px,.9vw,14px)/1.7 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--pierre)}
+.tri-v>span+i+span::before,.tri-v>i+span:not(:nth-child(2))::before{content:"";display:inline-block;width:5px;height:5px;margin:0 .9em .15em;background:var(--or);transform:rotate(45deg);vertical-align:middle}
+.tri-v>span{white-space:nowrap}
+.tri-t{white-space:nowrap;font-size:min(5.7vw,96px)}.tri-v{order:-1}.tri-h{top:clamp(146px,18.5vh,190px)}.tri-h h1{gap:clamp(12px,1.8vh,20px)}.tri-p a:nth-child(2) img{object-position:60% 30%!important;transform-origin:60% 100%}
+@media (min-width:761px){.tri-p a:nth-child(2) img{top:11%;height:89%;-webkit-mask:linear-gradient(180deg,transparent,#000 16%);mask:linear-gradient(180deg,transparent,#000 16%)}.tri-p a:nth-child(2){background:#1b1022}}
+@media (min-width:761px) and (max-width:999px){.tri-t{font-size:5.9vw}.tri-v{font-size:11.5px;letter-spacing:.06em}.tri-c{left:20px;right:14px}.tri-c b{font-size:25px}.tri-c small{font-size:15px}}
+@media (max-width:760px){.tri{height:auto;min-height:100svh;padding-top:0}.tri-p{flex-direction:column}.tri-p a+a{border-left:0;border-top:1px solid rgba(237,230,218,.35)}.tri-p a:first-child{flex-grow:2.1}.tri-p a::after{background:linear-gradient(90deg,rgba(20,12,15,.72),rgba(20,12,15,.25))}.tri-p a:first-child::after{background:linear-gradient(180deg,rgba(20,12,15,.72),rgba(20,12,15,.45) 60%,rgba(20,12,15,.7))}.tri-c{bottom:20px;gap:6px}.tri-c b{font-size:27px}.tri-c svg{position:absolute;right:0;bottom:4px}.tri-h{top:112px}.tri-t{font-size:8.2vw;white-space:normal;max-width:100%}.tri-v{order:0}.tri-v{font-size:11.5px;letter-spacing:.08em}}
+.tri-p a:focus-visible{outline:2px solid var(--or);outline-offset:-6px}
+.anim .tri-p img{animation:triZ 2.4s var(--ease) both}.anim .tri-p a:nth-child(2) img{animation-delay:.12s}.anim .tri-p a:nth-child(3) img{animation-delay:.24s}
+.anim .tri-h h1,.anim .tri-c{animation:triU 1.2s var(--ease) .5s both}.anim .tri-p a:nth-child(2) .tri-c{animation-delay:.65s}.anim .tri-p a:nth-child(3) .tri-c{animation-delay:.8s}
+@keyframes triZ{from{scale:1.12}to{scale:1}}
+@keyframes triU{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:reduce){.tri-p a,.tri-p img,.tri-c svg{transition:none}.anim .tri-p img,.anim .tri-h h1,.anim .tri-c{animation:none!important}}
