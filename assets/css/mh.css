@@ -1317,3 +1317,17 @@ body:has(.hdr.light) .bc{top:calc(var(--safe-t) + 108px)}
 .duo.trio{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1vw,16px)}
 .trio .t{position:relative;z-index:1;overflow:hidden;background:var(--pierre);aspect-ratio:4/5}
 .trio .t:nth-of-type(3){grid-column:1/-1;aspect-ratio:16/9}
+
+/* Accueil : villes en bandeau défilant, la carte survolée s'agrandit */
+.cityb{position:relative;width:100vw;margin:clamp(28px,4vw,56px) 0 clamp(48px,6vw,90px) calc(50% - 50vw);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.cityb::-webkit-scrollbar{display:none}
+.cityb .cityg{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;gap:0;width:max-content;margin:0;padding:56px 0 78px}
+.cityb .cityg li{flex:0 0 clamp(270px,23vw,350px);margin-right:clamp(18px,1.8vw,30px);padding:42px clamp(22px,2vw,32px) 36px;background:#fff;border:1px solid var(--line);align-content:start;opacity:1!important;transform:none;transition:transform .7s var(--ease),box-shadow .7s var(--ease),opacity .5s ease!important}
+.cityb .cityg li::before{top:22px}.cityb .cityg li::after{top:19px}
+.cityb h3{transition:color .5s ease}
+@media (hover:hover){.cityb .cityg:hover li:not(:hover){opacity:.55!important}
+.cityb .cityg li:hover{transform:scale(1.14);z-index:2;box-shadow:0 14px 32px rgba(42,26,32,.16)}.cityb li:hover h3{color:var(--bordeaux)}}
+.cityb .cityg li:focus-within{transform:scale(1.14);z-index:2;box-shadow:0 14px 32px rgba(42,26,32,.16)}
+@media (max-width:760px){.cityb .cityg li{flex-basis:76vw}.cityb .cityg{padding:28px 0 36px}.cityb .cityg li:focus-within{transform:none}}
+/* Repère latéral : le libellé ne s'affiche qu'au survol, pour ne plus passer sur les textes */
+@media (max-width:2200px){.snav a.on:not(:hover) span{max-width:0;opacity:0;padding:5px 0}}

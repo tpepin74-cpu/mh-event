@@ -350,3 +350,26 @@
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
   setTimeout(fit,50);
 })();
+
+/* ---------- Accueil : villes en bandeau défilant (pause au survol, au toucher et au clavier) ---------- */
+(function(){
+  var ul=document.querySelector(".cityg"); if(!ul) return;
+  var RM=window.matchMedia("(prefers-reduced-motion: reduce)").matches, n=ul.children.length, box=document.createElement("div");
+  box.className="cityb"; ul.parentNode.insertBefore(box,ul); box.appendChild(ul);
+  [].slice.call(ul.children).forEach(function(li){ li.classList.remove("fade") });
+  if(RM) return;
+  [0,1].forEach(function(){ [].slice.call(ul.children,0,n).forEach(function(li){ var c=li.cloneNode(true); c.setAttribute("aria-hidden","true"); c.querySelectorAll("a").forEach(function(a){ a.tabIndex=-1 }); ul.appendChild(c) }) });
+  var pos=0, last=0, hold=false, seen=false, t=null;
+  function span(){ return ul.children[n].offsetLeft-ul.children[0].offsetLeft }
+  function pause(){ clearTimeout(t); hold=true }
+  function resume(d){ clearTimeout(t); t=setTimeout(function(){ pos=box.scrollLeft; hold=false },d) }
+  box.addEventListener("mouseenter",pause); box.addEventListener("mouseleave",function(){ resume(200) });
+  box.addEventListener("touchstart",pause,{passive:true}); box.addEventListener("touchend",function(){ resume(2500) },{passive:true}); box.addEventListener("touchcancel",function(){ resume(2500) },{passive:true});
+  box.addEventListener("focusin",pause); box.addEventListener("focusout",function(){ resume(800) });
+  function step(now){
+    var dt=Math.min(now-last,60); last=now; if(!seen) return;
+    if(!hold){ pos+=dt*.045; var w=span(); if(pos>=w) pos-=w; box.scrollLeft=pos }
+    requestAnimationFrame(step);
+  }
+  new IntersectionObserver(function(es){ var v=es[es.length-1].isIntersecting; if(v&&!seen){ seen=true; last=performance.now(); requestAnimationFrame(step) } else if(!v) seen=false }).observe(box);
+})();
