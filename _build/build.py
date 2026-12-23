@@ -453,7 +453,7 @@ def video_src(name, lazy=True, mobile=True):
 
 def cta_band(text, devis, btn="Parlons de votre projet"):
     return (f'<section class="cta-band"><div class="wrap"><p class="fade">{text}</p>'
-            f'<div class="actions fade"><a class="btn" href="{devis}">{btn}</a><a class="tel" href="{TEL}">ou discutons maintenant : <b>{PHONE}</b></a></div></div></section>')
+            f'<div class="actions fade"><a class="btn" href="{devis}">{btn}</a><a class="inv-tel rdv-call" href="{TEL}"><i>{PHONE_IC}</i><span>Appelez Mathilde<b>{PHONE}</b></span></a></div></div></section>')
 
 def links_row(items, label="À découvrir aussi"):
     return (f'<nav class="related fade" aria-label="{label}"><p class="label">{label}</p><ul>' +
