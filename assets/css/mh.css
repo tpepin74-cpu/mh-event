@@ -1489,3 +1489,9 @@ main .stack h1.label{margin-bottom:clamp(14px,1.4vw,20px);line-height:1.5}
  .hh .entries a::after{display:none}
  .hh .lead{margin-top:0;font-size:16.5px}
 }
+
+/* En-têtes : deux boutons de même largeur, l'espace central tombe sur l'axe du titre et de la flèche */
+@media (min-width:761px){.hero.short .hero-act:has(> .btn + .btn){display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:max-content;max-width:100%;margin-inline:auto}
+.hero.short .hero-act .btn{min-width:0;width:100%;justify-content:center;text-align:center}}
+.hero.short .hero-act .btn{text-indent:.14em}
+.hero.short .hero-body{grid-template-columns:minmax(0,1fr)}
