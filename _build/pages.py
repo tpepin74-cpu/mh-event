@@ -94,22 +94,17 @@ def hub_page(path, H):
                   "hasPart": [{"@type": "WebPage", "url": DOMAIN + c[0], "name": strip_tags(c[3])} for c in H["cards"]]}])
 
 # ================================================================ ACCUEIL
-def hero_tri():
-    """Haut de l'accueil : trois univers (Entreprise, Hôtel, Particulier) qui s'élargissent au survol."""
-    ar = '<svg viewBox="0 0 38 11" aria-hidden="true"><path d="M0 5.5h37M32 .8l5 4.7-5 4.7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
-    panels = [
-        ("entreprises/", "Entreprise", "Séminaires, team building, soirées", "tb-team-building-arenes-nimes-mh-event", "Équipe devant les Arènes de Nîmes lors d'un team building", "46% 50%"),
-        ("hotels/", "Hôtel", "Animations, soirées, déjeuners", "hotel-chanteur-opera-soiree-hotel-mh-event", "Chanteur lyrique lors d'une soirée en hôtel", "60% 40%"),
-        ("particuliers/", "Particulier", "Mariages, anniversaires, fêtes", "mariage-shooting-mariage-couple-sourire-domaine-montpellier", "Mariés dans l'allée d'un domaine près de Montpellier", "50% 60%")]
-    nav = "".join(f'<a href="{h}">' + img(n, a, "(min-width:761px) 57vw, 100vw", eager=True).replace("<img ", f'<img style="object-position:{pos}" ', 1)
-                  + f'<span class="tri-c"><b>{t}</b><small>{d}</small>{ar}</span></a>' for h, t, d, n, a, pos in panels)
-    cities = '<i class="sr">, </i>'.join(f"<span>{c}</span>" for c in CITIES[:7])
-    return (f'<section class="hero tri" aria-labelledby="h-title"><nav class="tri-p" aria-label="Vous êtes">{nav}</nav>'
-            f'<div class="tri-h"><h1 id="h-title"><span class="tri-t">Agence événementielle</span><span class="tri-v"><i class="sr"> à </i>{cities}</span></h1></div></section>')
-
 def home():
     CITIES = ["Nîmes", "Aix-en-Provence", "Marseille", "Saint-Tropez", "Montpellier", "Avignon", "Arles"]
-    hero = f'''{hero_tri()}'''
+    hero = f'''<section class="hero hero-v hero-home" aria-labelledby="h-title">
+ <div class="hero-media"><video autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg" aria-hidden="true">{video_src("hero", lazy=False)}</video></div>
+ <div class="hero-body"><div class="hh">
+  <h1 class="hh-h" id="h-title"><span class="hh-t"><span>Agence</span> <span>événementielle</span></span> <span class="hh-c"><i class="sr">à </i>{"".join(f'<span>{c}<i class="sr">{", " if k < len(CITIES)-1 else ""}</i></span>' for k, c in enumerate(CITIES))}</span></h1>
+  <p class="lead">Séminaires, team building, journées bien-être, soirées, hôtels et mariages.</p>
+  <nav class="entries" aria-label="Vous êtes"><a href="entreprises/">Entreprise</a><a href="hotels/">Hôtel</a><a href="particuliers/">Particulier</a></nav>
+ </div></div>
+ <button class="v-pause" type="button" aria-pressed="false" aria-label="Mettre la vidéo en pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg></button>
+</section>'''
 
     fears = [
         ("Perdre", "son temps", "«&nbsp;Je vais encore devoir tout gérer moi-même.&nbsp;»", "pb-temps"),
