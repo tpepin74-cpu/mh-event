@@ -1495,3 +1495,10 @@ main .stack h1.label{margin-bottom:clamp(14px,1.4vw,20px);line-height:1.5}
 .hero.short .hero-act .btn{min-width:0;width:100%;justify-content:center;text-align:center}}
 .hero.short .hero-act .btn{text-indent:.14em}
 .hero.short .hero-body{grid-template-columns:minmax(0,1fr)}
+
+/* Bandeau rendez-vous : texte et actions sur une seule ligne dès 1200 px */
+@media (min-width:1200px){.rdv-in{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:clamp(20px,2.4vw,44px)}
+.rdv-in>*{flex:0 0 auto}.rdv-t{font-size:clamp(20px,2.02vw,36px)!important;white-space:nowrap}
+.rdv-in>:last-child{display:flex;flex-wrap:nowrap;align-items:center;gap:clamp(12px,1.4vw,24px);margin:0}
+.rdv-band .btn{padding-inline:clamp(16px,1.7vw,32px);white-space:nowrap}}
+@media (max-width:560px){.rdv-band .btn{width:100%}}

@@ -302,9 +302,9 @@ def faq_ld(qs):
     return {"@context": "https://schema.org", "@type": "FAQPage",
             "mainEntity": [{"@type": "Question", "name": re.sub("<[^>]+>", "", q), "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", a)}} for q, a in qs]}
 
-RDV_BAND = ('<section class="rdv-band"><div class="wrap rdv-in"><p class="rdv-t">Un événement en tête ? <em>Parlons-en de vive voix.</em></p>'
+RDV_BAND = ('<section class="rdv-band"><div class="wrap rdv-in"><p class="rdv-t">Un événement à organiser ? <em>Parlons-en</em></p>'
             '<div class="rdv-a"><a class="btn" href="contact/?sujet=rdv">Prendre rendez-vous</a><a class="btn line" href="devis/">Demander un devis</a>'
-            f'<a class="rdv-tel" href="{TEL}">ou appelez le <b>{PHONE}</b></a></div></div></section>')
+            f'<a class="rdv-tel" href="{TEL}">Appelez-nous <b>{PHONE}</b></a></div></div></section>')
 RDV_FAB = '<a class="rdv-fab" href="contact/?sujet=rdv"><span aria-hidden="true"></span>Prendre rendez-vous</a>'
 
 def page(path, title, desc, body, crumbs=None, tab=None, light=False, bodycls="", extra_head="", after="", jsonld=None, tone="dark", og="assets/img/og.jpg"):
