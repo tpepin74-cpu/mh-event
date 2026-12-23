@@ -53,7 +53,7 @@ def service_page(path, S):
     incl = '<ul class="incl fade">' + "".join(f"<li>{x}</li>" for x in S["incl"]) + "</ul>"
     intro = f'''<section class="sec" id="suite"><div class="wrap intro">
  <div class="txt">{head_block(S["k2"], S["h2"], S["intro"])}{incl}</div>
- {trio(S["duo"]) if len(S["duo"]) == 3 else duo(S["duo"][0][0], S["duo"][0][1], S["duo"][1][0], S["duo"][1][1])}
+ {trio(S["duo"]) if len(S["duo"]) == 3 else duo(S["duo"][0][0], S["duo"][0][1], S["duo"][1][0], S["duo"][1][1], cls=S.get("duo_cls", ""))}
 </div></section>'''
     form = ""
     if S.get("rows"):
@@ -535,7 +535,7 @@ def hotesses():
         k2="Les Angelines", h2="Formées par une <em>cheffe hôtesse</em>",
         intro="Mathilde a commencé comme hôtesse au Grand Prix de France de F1. Elle sélectionne, forme et coache ses équipes avec la même exigence, et les habille selon le thème de votre événement, jamais en uniforme classique.",
         incl=["Accueil, émargement, badges", "Accueil VIP et placement en salle", "Hôtesses de conférence, passage micro", "Vestiaire, documents et cadeaux", "Animations commerciales sur stand", "Cheffe hôtesse et régie sur site"],
-        duo=[("hotesses-hotesse-mh-event-sourire-soiree", "Hôtesse MH Event souriante lors d'une soirée"), ("hotesses-89fd2f99-4d59-40f7-8307-bdfc0a64e9ea", "Hôtesses préparant l'accueil")],
+        duo=[("hotesses-hotesse-mh-event-sourire-soiree", "Hôtesse MH Event souriante lors d'une soirée"), ("hotesses-grand-prix-france-circuit-paul-ricard", "Grand Prix de France sur le circuit Paul Ricard")], duo_cls="large",
         rows_k="Conditions", rows_h="Tarifs <em>et modalités</em>",
         rows=[("Mission de jour", "Par hôte ou hôtesse.", "26 € HT / h"), ("Mission de nuit", "De 22 h à 7 h, majoration selon la convention collective.", "32,50 € HT / h"),
               ("Durée minimale", "4 heures par hôte ou hôtesse. Forfait de déplacement en sus."),

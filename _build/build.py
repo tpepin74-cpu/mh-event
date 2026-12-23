@@ -44,11 +44,11 @@ def ph(name, alt, shape="p", sizes="(min-width:960px) 45vw, 100vw", eager=False,
         i = i.replace("<img ", f'<img style="object-position:{pos}" ', 1)
     return f'<div class="ph {shape}">{i}</div>'
 
-def duo(front, alt_f, back, alt_b, rev=False):
+def duo(front, alt_f, back, alt_b, rev=False, cls=""):
     """Photo principale + seconde photo décalée derrière (en bas à gauche), illustrations Lottie du Sud en arrière-plan."""
     deco = ('<div class="sud sud-ol" data-lottie="olivier" aria-hidden="true"></div>'
             '<div class="sud sud-lav" data-lottie="lavande" aria-hidden="true"></div>')
-    return (f'<div class="duo{" rev" if rev else ""}">{deco}<div class="b">{img(back, alt_b, "(min-width:960px) 40vw, 85vw")}</div>'
+    return (f'<div class="duo{" rev" if rev else ""}{" " + cls if cls else ""}">{deco}<div class="b">{img(back, alt_b, "(min-width:960px) 40vw, 85vw")}</div>'
             f'<div class="f">{img(front, alt_f, "(min-width:960px) 40vw, 85vw")}</div></div>')
 
 def trio(items):

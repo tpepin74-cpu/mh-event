@@ -1346,3 +1346,7 @@ body:has(.hdr.light) .bc{top:calc(var(--safe-t) + 108px)}
 .xp-l ul a::before{content:"";flex:none;width:6px;height:6px;background:var(--or);transform:rotate(45deg)}
 .xp-l ul a:hover,.xp-l ul a:focus-visible{color:var(--bordeaux);transform:translateX(6px)}
 @media (max-width:860px){.xp-l{grid-template-columns:1fr}.xp-l>li+li{border-left:0;border-top:1px solid var(--line)}.xp-l>li{padding-inline:0}}
+
+/* Duo avec photo arrière en paysage, bien visible sous la photo de devant */
+.duo.large .f{width:66%;height:72%}
+.duo.large .b{width:100%;height:auto;aspect-ratio:16/9}
