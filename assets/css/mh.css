@@ -1347,6 +1347,60 @@ body:has(.hdr.light) .bc{top:calc(var(--safe-t) + 108px)}
 .xp-l ul a:hover,.xp-l ul a:focus-visible{color:var(--bordeaux);transform:translateX(6px)}
 @media (max-width:860px){.xp-l{grid-template-columns:1fr}.xp-l>li+li{border-left:0;border-top:1px solid var(--line)}.xp-l>li{padding-inline:0}}
 
-/* Duo avec photo arrière en paysage, bien visible sous la photo de devant */
-.duo.large .f{width:66%;height:72%}
-.duo.large .b{width:100%;height:auto;aspect-ratio:16/9}
+/* Duo avec photo arrière en paysage : diagonale équilibrée, olivier en haut à gauche, lavande en bas à droite */
+.duo.large .f{width:72%;height:77%}
+.duo.large .b{width:86%;height:auto;aspect-ratio:3/2}
+.duo.large .b img{object-position:62% 50%}
+.duo.large .sud-ol{left:-17%;top:7%;width:60%}
+.duo.large .sud-lav{right:-9%;bottom:-9%;width:36%}
+@media (max-width:959px){.duo.large .sud-ol{left:-6%;top:8%;width:52%}.duo.large .sud-lav{right:-6%;bottom:-9%;width:32%}}
+
+/* Slider des problématiques : transitions plus vives */
+.zs.in .pw.on{transition:opacity .45s ease .05s,transform .75s var(--ease),filter .45s ease .05s}
+.zs .pw.out{transition:opacity .35s ease,transform .55s var(--ease-io),filter .35s ease}
+
+/* En-têtes photo : étiquette, titre, texte et boutons sur un même rythme */
+.hero.short .hero-body{gap:0;align-content:center;padding-bottom:calc(var(--tab) + 112px)}
+.hero.short .hero-body .label:has(+ h1){font-size:11.5px;line-height:1;padding:10px 16px;margin:0 0 clamp(22px,2.2vw,32px)}
+.hero.short .hero-body .t-xl{font-size:clamp(34px,4.4vw,68px);line-height:1.04}
+.hero.short .hero-body .lead{margin-top:clamp(16px,1.5vw,22px);font-size:clamp(18px,1.35vw,21px)}
+.hero.short .hero-act{margin-top:clamp(26px,2.5vw,36px);gap:16px}
+.hero.short .hero-act .btn{min-width:232px}
+@media (max-width:760px){.hero.short .hero-body .t-xl{font-size:clamp(29px,8.4vw,50px)}.hero.short .hero-act .btn{min-width:0}}
+
+/* Bandeaux de contact : une question, puis l'aide proposée */
+.cta-band p{max-width:none;font-size:clamp(24px,2.3vw,36px);line-height:1.15;flex:1 1 420px}
+.cta-band p span{display:block;margin-top:12px;font:400 clamp(17px,1.25vw,19px)/1.45 var(--serif);text-transform:none;color:rgba(237,230,218,.86)}
+.cta-band .actions{flex:0 0 auto;margin:0;gap:16px 28px}
+@media (max-width:760px){.cta-band p{flex-basis:100%}.cta-band .actions{flex:1 1 100%}}
+
+/* Villes : texte centré dans le cadre, carte entière cliquable */
+.cityb .cityg li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:58px clamp(24px,2.2vw,36px) 46px;text-align:center;cursor:pointer}
+.cityb .cityg li>*{width:100%;max-width:270px;margin-inline:auto}
+.cityb .cityg h3 a{color:inherit;text-decoration:none}
+.cityb .cityg h3 a::after{content:"";position:absolute;inset:0}
+.cityb .cityg p a{position:relative;z-index:1}
+
+/* Trois publics : colonnes centrées, même nombre de liens, marges égales */
+.xp-l>li{justify-items:center;text-align:center;grid-template-rows:auto minmax(2.36em,auto) auto auto;gap:18px;padding:clamp(44px,4vw,64px) clamp(20px,2.4vw,40px)}
+.xp .xp-p{max-width:13em}
+.xp .xp-e{max-width:19em;text-wrap:balance}
+.xp-l ul{position:relative;margin:10px 0 0;padding-top:30px;display:grid;justify-items:center;gap:2px}
+.xp-l ul::before{content:"";position:absolute;top:0;left:50%;width:64px;height:1px;margin-left:-32px;background:var(--or)}
+.xp-l ul::after{content:"";position:absolute;top:-3px;left:50%;width:7px;height:7px;margin-left:-3.5px;background:var(--or);transform:rotate(45deg)}
+.xp-l ul a{padding:7px 10px}.xp-l ul a::before{content:none}
+.xp-l ul a:hover,.xp-l ul a:focus-visible{transform:none;color:var(--or-txt,var(--bordeaux))}
+@media (max-width:860px){.xp-l>li{padding:44px 0}}
+
+/* Téléphone mis en valeur */
+.cta-tel{display:grid;justify-items:center;gap:12px;margin-top:6px;color:var(--bordeaux);text-decoration:none;transition:color .4s ease}
+.cta-tel span{font:400 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--cypres)}
+.cta-tel b{font:400 clamp(38px,4.4vw,66px)/1 var(--display);letter-spacing:.02em;font-variant-numeric:lining-nums;white-space:nowrap}
+.cta-tel:hover{color:var(--cypres)}
+.on-dark .cta-tel,.on-dark .cta-tel span,.bg-cypres .cta-tel,.bg-cypres .cta-tel span{color:var(--pierre)}
+body.ev .cta-tel{color:var(--ev-ac)}body.ev .cta-tel span{color:inherit}
+.cta .actions .btn{min-width:240px}
+.cta-band .tel b,.rdv-tel b{display:block;margin-top:4px;font:400 clamp(25px,2vw,31px)/1.1 var(--display);letter-spacing:.02em;font-variant-numeric:lining-nums;white-space:nowrap}
+.cta-band .tel,.rdv-tel{border-bottom:0!important;padding-bottom:0!important;text-decoration:none}
+.cta-tel b,.cta-band .tel b,.rdv-tel b{color:inherit}
+.cta-band .tel,.rdv-tel{color:var(--pierre)}

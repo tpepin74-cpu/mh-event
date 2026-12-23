@@ -33,7 +33,7 @@
   var menu=$("#menu"), mv=menu?$("video",menu):null, lastFocus=null;
   function openMenu(){ if(!menu) return; lastFocus=d.activeElement; menu.classList.add("on"); menu.setAttribute("aria-hidden","false"); body.classList.add("menu-open");
     $$(".m-nav>li",menu).forEach(function(li,i){ li.style.transitionDelay=(RM?0:.35+i*.05)+"s" });
-    if(mv&&!RM){ if(!mv.src&&mv.dataset.src){ mv.src=mv.dataset.src } var p=mv.play(); if(p&&p.catch) p.catch(function(){}) }
+    if(mv&&!RM){ if(!mv.dataset.ok){ mv.dataset.ok=1; $$("source[data-src]",mv).forEach(function(s){ s.src=s.getAttribute("data-src") }); mv.load() } var p=mv.play(); if(p&&p.catch) p.catch(function(){}) }
     setTimeout(function(){ var c=$(".m-close",menu); if(c) c.focus({preventScroll:true}) },80) }
   function closeMenu(){ if(!menu||!menu.classList.contains("on")) return; menu.classList.remove("on"); menu.setAttribute("aria-hidden","true"); body.classList.remove("menu-open");
     $$(".m-nav>li",menu).forEach(function(li){ li.style.transitionDelay="0s" }); if(mv) setTimeout(function(){ mv.pause() },900); if(lastFocus) lastFocus.focus({preventScroll:true}) }
@@ -200,7 +200,7 @@
 (function(){
   var vids=[].slice.call(document.querySelectorAll("video.lazy-v")); if(!vids.length) return;
   var RM=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function load(v){ if(v.dataset.ok) return; var s=v.querySelector("source[data-src]"); if(s){ s.src=s.getAttribute("data-src"); v.load() } v.dataset.ok=1 }
+  function load(v){ if(v.dataset.ok) return; v.querySelectorAll("source[data-src]").forEach(function(s){ s.src=s.getAttribute("data-src") }); v.load(); v.dataset.ok=1 }
   if(RM||!("IntersectionObserver" in window)) return;
   var o=new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target; if(e.isIntersecting){ load(v); var p=v.play(); if(p&&p.catch) p.catch(function(){}) } else v.pause() }) },{rootMargin:"200px 0px"});
   vids.forEach(function(v){ o.observe(v) });
@@ -230,7 +230,7 @@
 (function(){
   var sec=document.querySelector(".pbs"); if(!sec) return;
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window)) return;
-  var box=sec.querySelector(".pbs-w"), w=[].slice.call(sec.querySelectorAll(".pw")), n=w.length, cur=0, T=3200, timer=null, inView=false, hold=false;
+  var box=sec.querySelector(".pbs-w"), w=[].slice.call(sec.querySelectorAll(".pw")), n=w.length, cur=0, T=1900, timer=null, inView=false, hold=false;
   sec.classList.add("zs"); sec.style.setProperty("--zs-t",T+"ms");
   var nav=document.createElement("div"); nav.className="zs-d"; nav.setAttribute("role","group"); nav.setAttribute("aria-label","Problématiques");
   var dots=w.map(function(el,i){ var b=document.createElement("button"); b.type="button"; b.setAttribute("aria-label",el.textContent); b.innerHTML="<i></i>"; b.addEventListener("click",function(){ set(i); start() }); nav.appendChild(b); return b });

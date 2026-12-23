@@ -97,7 +97,7 @@ def hub_page(path, H):
 def home():
     CITIES = ["Nîmes", "Aix-en-Provence", "Marseille", "Saint-Tropez", "Montpellier", "Avignon", "Arles"]
     hero = f'''<section class="hero hero-v hero-home" aria-labelledby="h-title">
- <div class="hero-media"><video autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg" aria-hidden="true"><source src="assets/video/hero.mp4" type="video/mp4"></video></div>
+ <div class="hero-media"><video autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg" aria-hidden="true">{video_src("hero", lazy=False)}</video></div>
  <div class="hero-body"><div class="hh">
   <h1 class="hh-h" id="h-title"><span class="hh-t"><span>Agence</span> <span>événementielle</span></span> <span class="hh-c">{"".join(f'<span>{c}<i class="sr">{", " if k < len(CITIES)-1 else ""}</i></span>' for k, c in enumerate(CITIES))}</span></h1>
   <p class="lead">Séminaires, team building, journées bien-être, soirées, hôtels et mariages.</p>
@@ -146,7 +146,7 @@ def home():
 {pains_html}
 
 <section class="sol" id="solutions">
- <div class="solv"><video class="lazy-v" muted loop playsinline preload="none" poster="assets/img/solutions-poster.webp" aria-hidden="true"><source data-src="assets/video/solutions.mp4" type="video/mp4"></video>
+ <div class="solv"><video class="lazy-v" muted loop playsinline preload="none" poster="assets/img/solutions-poster.webp" aria-hidden="true">{video_src("solutions")}</video>
   <div class="solv-o"><p class="label">Notre réponse</p><h2 class="solv-t">Nos solutions</h2></div></div>
  <div class="sec sol-b"><div class="wrap">
   <ol class="sola"><li class="sa on" tabindex="0" aria-expanded="true"><span class="sa-n">01</span><div class="sa-b"><h3 class="sa-t">Vous déléguez tout</h3><p class="sa-d">Lieu, prestataires, planning, accueil : Mathilde coordonne tout et vous tient informé, sans vous noyer.</p></div><b class="sa-p" aria-hidden="true"></b></li><li class="sa" tabindex="0" aria-expanded="false"><span class="sa-n">02</span><div class="sa-b"><h3 class="sa-t">Rien n'est sur catalogue</h3><p class="sa-d">Thème, scénographie, artistes, tenues des hôtesses : chaque événement est pensé pour votre public.</p></div><b class="sa-p" aria-hidden="true"></b></li><li class="sa" tabindex="0" aria-expanded="false"><span class="sa-n">03</span><div class="sa-b"><h3 class="sa-t">Une seule personne, du début à la fin</h3><p class="sa-d">Celle qui écoute votre projet est celle qui le pilote le jour J.</p></div><b class="sa-p" aria-hidden="true"></b></li><li class="sa" tabindex="0" aria-expanded="false"><span class="sa-n">04</span><div class="sa-b"><h3 class="sa-t">Un budget clair dès le départ</h3><p class="sa-d">Devis gratuit, détaillé poste par poste, sans engagement et sans surprise.</p></div><b class="sa-p" aria-hidden="true"></b></li></ol>
@@ -165,7 +165,7 @@ def home():
  ])}
 </div></section>
 
-{cta_band("Un devis gratuit, détaillé, sous 48 heures.", "devis/")}
+{cta_band("Nous répondons à votre demande sous 48 h<span>Des questions, besoin d'aide ou d'une recommandation ? Mathilde vous écoute.</span>", "contact/?sujet=rdv", "Rencontrons-nous")}
 
 <section class="sec bg-pierre proof" id="confiance"><div class="wrap">
  {head_block("Ils nous font confiance", "Les réalisations de l'agence, <em>de Marseille à Nîmes</em>", "Hôtels, grandes entreprises, réseaux d'entrepreneurs, collectivités et futurs mariés : quelques réalisations récentes.", center=True)}
@@ -179,11 +179,11 @@ def home():
 
 <section class="sec seo" id="intervention"><div class="wrap">
  {head_block("Partout dans le Sud", "Agence événementielle à Nîmes, <span class=nb>Aix-en-Provence,</span> <em>Marseille et <span class=nb>Saint-Tropez</span></em>", "MH Event est une agence événementielle basée à Nîmes. Elle organise les événements d'entreprise, les animations d'hôtels et les mariages dans les grandes villes du Sud de la France.", center=True)}
- <ul class="cityg"><li class="fade"><h3>Agence événementielle à Nîmes</h3><p>Le siège de l'agence, rue Tédenat. Partenaire de l'Office de Tourisme et des Congrès de Nîmes, MH Event y a créé des <a href="entreprises/team-building/nimes/">team building exclusifs</a>.</p></li><li class="fade"><h3>Agence événementielle à Aix-en-Provence</h3><p>Dîner de gala au Pasino, événement GEPA, déjeuners corporate et <a href="entreprises/team-building/aix-en-provence/">parcours dans le centre historique</a>.</p></li><li class="fade"><h3>Agence événementielle à Marseille</h3><p>Golden Night au Golden Tulip Marseille Euromed, soirées Odalys Euromed, Réseau Entreprendre : l'agence anime les <a href="hotels/animation-dynamisation/">hôtels</a> et les réseaux d'affaires.</p></li><li class="fade"><h3>Agence événementielle à Saint-Tropez</h3><p>Les Rencontres économiques du nautisme du Golfe de Saint-Tropez : scénographie, accueil et <a href="entreprises/hotes-hotesses/">hôtesses</a>.</p></li><li class="fade"><h3>Agence événementielle à Montpellier</h3><p><a href="entreprises/seminaire/">Séminaires</a> sous chapiteau et mariages en domaine dans l'Hérault.</p></li><li class="fade"><h3>Agence événementielle à Avignon</h3><p>Conférences et afterworks d'entreprise, comme la conférence Michel Biet.</p></li><li class="fade"><h3>Agence événementielle à Arles</h3><p>Le salon Li Rescountre d'Aqui avec la CCI Pays d'Arles, et des <a href="entreprises/team-building/camargue/">immersions en manade en Camargue</a>.</p></li></ul>
+ <ul class="cityg"><li class="fade"><h3><a href="entreprises/team-building/nimes/">Agence événementielle à Nîmes</a></h3><p>Le siège de l'agence, rue Tédenat. Partenaire de l'Office de Tourisme et des Congrès de Nîmes, MH Event y a créé des <a href="entreprises/team-building/nimes/">team building exclusifs</a>.</p></li><li class="fade"><h3><a href="entreprises/team-building/aix-en-provence/">Agence événementielle à Aix-en-Provence</a></h3><p>Dîner de gala au Pasino, événement GEPA, déjeuners corporate et <a href="entreprises/team-building/aix-en-provence/">parcours dans le centre historique</a>.</p></li><li class="fade"><h3><a href="hotels/animation-dynamisation/">Agence événementielle à Marseille</a></h3><p>Golden Night au Golden Tulip Marseille Euromed, soirées Odalys Euromed, Réseau Entreprendre : l'agence anime les <a href="hotels/animation-dynamisation/">hôtels</a> et les réseaux d'affaires.</p></li><li class="fade"><h3><a href="realisations/rencontres-economiques-nautisme-saint-tropez/">Agence événementielle à Saint-Tropez</a></h3><p>Les Rencontres économiques du nautisme du Golfe de Saint-Tropez : scénographie, accueil et <a href="entreprises/hotes-hotesses/">hôtesses</a>.</p></li><li class="fade"><h3><a href="entreprises/seminaire/">Agence événementielle à Montpellier</a></h3><p><a href="entreprises/seminaire/">Séminaires</a> sous chapiteau et mariages en domaine dans l'Hérault.</p></li><li class="fade"><h3><a href="realisations/conference-michel-biet-avignon/">Agence événementielle à Avignon</a></h3><p>Conférences et afterworks d'entreprise, comme la conférence Michel Biet.</p></li><li class="fade"><h3><a href="realisations/salon-li-rescountre-d-aqui-arles/">Agence événementielle à Arles</a></h3><p>Le salon Li Rescountre d'Aqui avec la CCI Pays d'Arles, et des <a href="entreprises/team-building/camargue/">immersions en manade en Camargue</a>.</p></li></ul>
  <div class="seo-in">
  <div class="xp">
   <div class="stack center"><p class="label fade">Une agence événementielle pour les entreprises, les hôtels et les particuliers</p><h2 class="t-h2 fade">{len(EVENTS)} réalisations. <em>Votre événement est entre de bonnes mains.</em></h2></div>
-  <ul class="xp-l"><li class="fade"><h3>Entreprises</h3><p class="xp-p">Vos équipes soudées, vos clients conquis.</p><p class="xp-e">Exyte, ENTENT, GEPA et Wiko nous ont confié leurs événements.</p><ul><li><a href="entreprises/seminaire/">Séminaires</a></li><li><a href="entreprises/team-building/">Team building</a></li><li><a href="entreprises/soiree-entreprise/">Soirées d'entreprise</a></li><li><a href="entreprises/inauguration/">Inaugurations</a></li><li><a href="entreprises/hotes-hotesses/">Hôtes et hôtesses</a></li></ul></li><li class="fade"><h3>Hôtels</h3><p class="xp-p">Un bar et un restaurant qui vivent toute l'année.</p><p class="xp-e">Golden Tulip, Odalys et SoWell ont accueilli nos soirées.</p><ul><li><a href="hotels/animation-dynamisation/">Animation d'hôtel</a></li><li><a href="hotels/soirees-seminaires/">Soirées séminaires</a></li><li><a href="hotels/dejeuner-corpo/">Déjeuners Corpo</a></li></ul></li><li class="fade"><h3>Particuliers</h3><p class="xp-p">Vous profitez de la fête, nous gérons le reste.</p><p class="xp-e">Mariages à Aix et à Gruissan, anniversaire en bateau, bal masqué.</p><ul><li><a href="particuliers/mariage/">Mariage</a></li><li><a href="particuliers/coordination-jour-j/">Coordination du jour J</a></li><li><a href="particuliers/anniversaire-fete-privee/">Fête privée</a></li></ul></li></ul>
+  <ul class="xp-l"><li class="fade"><h3>Entreprises</h3><p class="xp-p">Vos équipes soudées, vos clients conquis.</p><p class="xp-e">Exyte, ENTENT, GEPA et Wiko nous ont confié leurs événements.</p><ul><li><a href="entreprises/seminaire/">Séminaires</a></li><li><a href="entreprises/team-building/">Team building</a></li><li><a href="entreprises/soiree-entreprise/">Soirées d'entreprise</a></li><li><a href="entreprises/hotes-hotesses/">Hôtes et hôtesses</a></li></ul></li><li class="fade"><h3>Hôtels</h3><p class="xp-p">Un bar et un restaurant qui vivent toute l'année.</p><p class="xp-e">Golden Tulip, Odalys et SoWell ont accueilli nos soirées.</p><ul><li><a href="hotels/animation-dynamisation/">Animation d'hôtel</a></li><li><a href="hotels/soirees-seminaires/">Soirées séminaires</a></li><li><a href="hotels/dejeuner-corpo/">Déjeuners Corpo</a></li><li><a href="hotels/seminaires-decouverte/">Séminaires découverte</a></li></ul></li><li class="fade"><h3>Particuliers</h3><p class="xp-p">Vous profitez de la fête, nous gérons le reste.</p><p class="xp-e">Mariages à Aix et à Gruissan, anniversaire en bateau, bal masqué.</p><ul><li><a href="particuliers/mariage/">Mariage</a></li><li><a href="particuliers/coordination-jour-j/">Coordination du jour J</a></li><li><a href="particuliers/anniversaire-fete-privee/">Fête privée</a></li><li><a href="particuliers/hotes-hotesses/">Hôtes et hôtesses</a></li></ul></li></ul>
  </div>
  <div class="seo-faq" id="questions"><h2 class="label fade">Questions fréquentes sur l'agence</h2>{faq(qs)}<div class="actions fade" style="margin-top:28px"><a class="link" href="faq/">Toutes les questions</a></div></div>
  </div>
@@ -219,7 +219,7 @@ def entreprises():
          ("entreprises/team-building/", "tb-team-building-eveil-corporal-mh-event-cohesion", "Éveil corporel sur la plage", "Team <em>building</em>", "Dix-huit créations, dès 28 € HT par personne."),
          ("entreprises/hotes-hotesses/", "hotesses-hotesses-mh-event-pasino-aix-tenues-noires", "Hôtesses en tenue noire au Pasino", "Hôtes <em>&amp; hôtesses</em>", "Les Angelines, formées par une ancienne cheffe hôtesse."),
         ],
-        band="Un séminaire, une soirée, une inauguration ? Devis sous 48 heures.",
+        band="Quel format pour votre événement ?<span>Besoin d'une recommandation ? Mathilde vous guide.</span>",
         real=["inauguration-pulse-entent", "soiree-o-delice-ligue-football", "rencontres-economiques-nautisme-saint-tropez"],
         logos=["exyte", "entent", "gepa", "pasino-grand", "reseau-entreprendre", "golfe-saint-tropez", "cci-pays-arles", "alcrys", "michel-biet"],
         cta_t="Votre prochain <em>événement</em>", cta_p="Date, nombre de participants, ville : trois informations suffisent pour un premier devis."))
@@ -240,7 +240,7 @@ def services_entreprises():
               ("Séminaire résidentiel", "Deux jours et une nuit : soirée privatisée, réveil yoga ou Pilates, retour en car."),
               ("Convention", "Grand groupe, scénographie de la plénière, équipes d'accueil et d'émargement.")],
         note="Exemple : une Christmas party résidentielle d'environ 140 personnes à Nîmes en 2026, avec chambres privatisées, walking lunch, cocktail dînatoire et car de 53 places.",
-        band="Dates, effectif, ville : recevez une proposition de séminaire sous 48 heures.",
+        band="Quel lieu pour votre séminaire ?<span>Besoin d'une recommandation ? Mathilde vous guide.</span>",
         faq_h="Organiser <em>un séminaire</em>",
         faq=[("Combien de temps à l'avance faut-il organiser un séminaire ?", "Idéalement trois à six mois avant, pour réserver le lieu et l'hébergement. Un séminaire plus proche reste possible : MH Event vous dit franchement ce qui est faisable."),
              ("Pouvez-vous trouver le lieu du séminaire ?", "Oui. MH Event cherche et réserve domaines, mas, hôtels et lieux patrimoniaux à Nîmes, Aix-en-Provence, Marseille, au Pont du Gard et en Camargue."),
@@ -261,7 +261,7 @@ def services_entreprises():
         rows_k="Thèmes possibles", rows_h="Quelques <em>univers</em>",
         rows=[("Opéra et champagne", "Chanteurs lyriques et pianiste."), ("Gatsby", "Dîner-spectacle années folles."), ("Nuit andalouse", "Harpe et danseuse de flamenco."),
               ("Comedy Club, cabaret, mentalisme", "Dîners-spectacles."), ("Cluedo géant", "Six comédiens, une enquête grandeur nature.")],
-        band="Une soirée à organiser ? Thème, date et nombre d'invités suffisent pour commencer.",
+        band="Quel thème pour votre soirée ?<span>Besoin d'inspiration ? Mathilde vous fait ses recommandations.</span>",
         real=["soiree-o-delice-ligue-football", "diner-gala-pasino-aix-en-provence", "soiree-reseau-entreprendre-marseille"], faq_h="Avant <em>la soirée</em>",
         faq=[("Quel budget prévoir pour une soirée d'entreprise ?", "Il dépend du lieu, du nombre d'invités et des artistes. MH Event vous remet un devis détaillé, poste par poste, avant tout engagement."),
              ("Pouvez-vous organiser une soirée pour quarante personnes ?", "Oui. La Soirée Ô Délice de la Ligue de la Méditerranée de Football réunissait une quarantaine de convives autour d'un mini-concert lyrique."),
@@ -283,7 +283,7 @@ def services_entreprises():
         rows=[("Soirée de fin d'année", "Cocktail ou dîner, animation, DJ."), ("Soirée Hiver blanc", "Danseuses, chanteur et DJ, environ 100 personnes.", "4 300 € HT"),
               ("Christmas party résidentielle", "Journée, soirée, nuit et réveil bien-être, pour un grand groupe."),
               ('<a href="entreprises/team-building/#atelier-culinaire">L\'Atelier de Noël</a>', "Un menu cuisiné ensemble avec un chef, partagé à la même table.")],
-        band="Réservez votre date de décembre dès maintenant.",
+        band="Une idée pour votre fête de fin d'année ?<span>Pas encore ? Mathilde vous en souffle quelques-unes.</span>",
         real=["seminaire-hiver-christmas-party-exyte", "soiree-fin-annee-alcrys", "decoration-hiver-golden-tulip-marseille"], faq_h="Préparer <em>décembre</em>",
         faq=[("Quand réserver sa Christmas party ?", "Dès septembre : les lieux et les artistes de décembre partent vite. Plus tôt vous posez la date, plus le choix est large."),
              ("Peut-on organiser la soirée dans nos locaux ?", "Oui. MH Event transforme vos locaux ou un hôtel avec un décor de fin d'année, un traiteur et des animations."),
@@ -301,7 +301,7 @@ def services_entreprises():
         intro="Nouveaux locaux, nouvelle machine, nouveau produit : MH Event transforme un atelier ou une boutique en lieu de réception et soigne chaque détail du parcours invité.",
         incl=["Scénographie du lieu", "Accueil, émargement, vestiaire", "Cadeaux invités", "Photographe et vidéaste", "Musiciens et traiteur", "Coordination le jour J"],
         duo=[("lancement-soiree-inauguration-entreprise-cabries-paca-3", "Invités en blanc lors d'une inauguration à Cabriès"), ("lancement-inauguration-machine-industrielle-societe-entent-vitrolles-paca-1", "Remise d'un cadeau lors d'une inauguration")],
-        band="Une inauguration à préparer ? Parlez-en à Mathilde.",
+        band="Comment marquer votre inauguration ?<span>Mathilde vous aide à trouver le bon format.</span>",
         real=["inauguration-pulse-entent", "inauguration-maison-elise-p-cabries", "salon-gastronomie-chateauneuf"], faq_h="Réussir <em>son inauguration</em>",
         faq=[("Pouvez-vous inaugurer un site industriel ?", "Oui. Pour l'inauguration de la machine PULSE chez ENTENT à Vitrolles, l'atelier a été transformé en lieu de réception."),
              ("Gérez-vous les invitations et l'accueil ?", "MH Event gère l'accueil, l'émargement, le vestiaire et la remise des cadeaux, avec des hôtes et hôtesses formés."),
@@ -324,7 +324,7 @@ def services_entreprises():
               ("Instant Zen Active", "Yoga dynamique, ateliers de confiance, méditation.", "dès 49 €"),
               ("Breathwork", "Respiration consciente avec une sophrologue, 3 à 10 personnes.", "dès 39 €"),
               ("Yoga et énergie collective", "Séance jusqu'à 12 personnes.", "300 € la séance")],
-        band="Offrez une vraie pause à vos équipes.",
+        band="Quelle pause pour vos équipes ?<span>Yoga, relaxation, marche : Mathilde vous aide à choisir.</span>",
         faq_h="Une journée <em>qui repose</em>",
         faq=[("Faut-il être sportif pour participer ?", "Non. Les séances sont accessibles à tous les niveaux ; pour les grands groupes, le yoga se pratique même debout, sans tapis."),
              ("Peut-on organiser la journée dans nos locaux ?", "Oui, en intérieur comme en extérieur. MH Event peut aussi trouver un domaine ou un lieu au bord de l'eau."),
@@ -342,7 +342,7 @@ def services_entreprises():
         intro="Rencontres économiques, salon de producteurs, conférence, afterwork de réseau : MH Event conçoit la scène, accueille les intervenants et fait circuler les invités.",
         incl=["Scénographie de la scène", "Accueil des intervenants et du public", "Hôtes et hôtesses de conférence", "Passage micro et régie", "Cocktail et afterwork", "Collecte des contacts"],
         duo=[("afterwork-intervention-fondateur-wiko-conference-image-de-marque", "Intervention sur l'image de marque"), ("institution-evenement-institutionnel-salon-arles-li-rescountre-dacqui", "Salon Li Rescountre d'Aqui à Arles")],
-        band="Une conférence ou un salon en préparation ?",
+        band="Une conférence ou un salon à préparer ?<span>Des questions ? Mathilde vous aide à tout cadrer.</span>",
         real=["rencontres-economiques-nautisme-saint-tropez", "salon-li-rescountre-d-aqui-arles", "conference-michel-biet-avignon"], faq_h="Organiser <em>un événement pro</em>",
         faq=[("Quels événements professionnels organisez-vous ?", "Conférences, rencontres économiques, salons, forums, afterworks de réseaux d'entrepreneurs et soirées de clubs d'affaires."),
              ("Pouvez-vous gérer une journée de débats ?", "Oui. Les Rencontres économiques du nautisme à Saint-Tropez ont réuni seize intervenants pour cinq heures de débats, avec scénographie et hôtesses MH Event."),
@@ -419,7 +419,7 @@ def team_building():
    ("entreprises/team-building/pont-du-gard/", "tb-team-building-marche-des-senteurs-mh-event-avril-2026", "Marche des senteurs", "Au <em>Pont du Gard</em>", "Yoga et garrigue au pied du monument."),
    ("entreprises/team-building/camargue/", "tb-team-building-visite-manade-taureaux-camargue", "Visite de manade en Camargue", "En <em>Camargue</em>", "Une journée en manade, jusqu'à 240 personnes."),
  ])}</div></section>''',
-        band="Votre team building, conçu pour votre équipe.", real=["soiree-cluedo-golden-tulip-marseille", "defis-sportifs-odalys-euromed"],
+        band="Quelle activité pour votre équipe ?<span>Mathilde vous recommande celle qui sert vos objectifs.</span>", real=["soiree-cluedo-golden-tulip-marseille", "defis-sportifs-odalys-euromed"],
         faq_h="Bon <em>à savoir</em>",
         faq=[("Combien coûte un team building ?", "Les activités démarrent à 28 € HT par personne pour le Speed Meeting et vont jusqu'à 80 € HT pour l'immersion complète en manade, transport compris."),
              ("Pourquoi certaines activités sont-elles exclusives à Nîmes ?", "Elles ont été conçues à la demande de l'Office de Tourisme et des Congrès de Nîmes, dont MH Event est partenaire depuis 2026."),
@@ -451,7 +451,7 @@ def team_building():
         rows=[("Le Circuit des poètes", "Daudet, Bigot, Reboul, Mistral : poésie déclamée jusqu'aux Jardins de la Fontaine. 2 h 30 à 3 h, 5 à 36 personnes.", "dès 55 €"),
               ("Sur la route des Crocodiles", "Quatre étapes, quatre compétences, de la place du Marché à l'abribus de Philippe Starck. 2 h 30 à 3 h, 5 à 36 personnes.", "dès 50 €"),
               ("La Marche des senteurs", "Yoga doux puis marche sensorielle aux Jardins de la Fontaine. 2 à 3 h, 5 à 60 personnes.", "dès 39 €")],
-        band="Un séminaire à Nîmes ? Ajoutez-y un parcours exclusif.",
+        band="Quel parcours pour votre équipe ?<span>Poètes, crocodiles ou senteurs : Mathilde vous aide à choisir.</span>",
         faq_h="Team building <em>à Nîmes</em>",
         faq=[("Faut-il bien connaître Nîmes pour participer ?", "Non : les parcours sont pensés pour les équipes venues d'ailleurs comme pour les Nîmois, qui redécouvrent leur ville."),
              ("Que se passe-t-il en cas de pluie ?", "MH Event adapte le parcours ou propose une solution de repli, à valider ensemble avant l'événement."),
@@ -472,7 +472,7 @@ def team_building():
         rows_k="Prix HT par personne", rows_h="Les parcours <em>aixois</em>",
         rows=[("Aix-périence", "Chasse aux fontaines, impro filmée et flash mob place des Prêcheurs. 2 h 30 à 3 h, 10 à 70 personnes.", "dès 50 €"),
               ("Parcours gourmand et défis royaux", "Sur les pas du Roi René : tapenade, fougasse, calissons. 2 h 30 à 3 h, 8 à 50 personnes.", "dès 70 €")],
-        band="Un séminaire à Aix ? Ajoutez une après-midi qui marque.",
+        band="Quelle activité pour votre équipe à Aix ?<span>Mathilde vous recommande la plus adaptée à votre groupe.</span>",
         faq_h="Team building <em>à Aix</em>",
         faq=[("Où se déroulent les parcours ?", "Dans le centre historique d'Aix-en-Provence, à pied, entre fontaines, places et artisans."),
              ("Le Parcours gourmand convient-il à tous ?", "Oui ; signalez à l'avance les allergies et régimes particuliers pour adapter les dégustations."),
@@ -493,7 +493,7 @@ def team_building():
         rows_k="Prix HT par personne", rows_h="La Marche <em>des senteurs</em>",
         rows=[("Au Pont du Gard", "Yoga, garrigue et plantes méditerranéennes. 2 à 3 h, 5 à 60 personnes.", "dès 45 €"),
               ("En bord de mer", "Version plus randonnée, face à la mer, plantes du littoral.", "sur devis")],
-        band="Un séminaire dans le Gard ? Commencez par une marche.",
+        band="Une marche pour votre équipe ?<span>Mathilde vous recommande le parcours et la saison.</span>",
         faq_h="Au <em>Pont du Gard</em>",
         faq=[("Faut-il être bon marcheur ?", "Non, la marche est douce et accessible ; la version bord de mer est un peu plus sportive."),
              ("Peut-on organiser le séminaire sur place ?", "Oui : MH Event a écrit un guide pour organiser un séminaire au Pont du Gard, à lire sur le blog."),
@@ -516,7 +516,7 @@ def team_building():
               ("Tri des taureaux", "La Découverte, plus le tri des taureaux en plein champ par les gardians.", "dès 70 €"),
               ("Immersion complète", "Le tri, plus une simulation d'abrivado jusqu'aux arènes.", "dès 80 €")],
         note="Repas camarguais dès 39 € HT par personne (demi-tarif enfant). Animation flamenco ou musiciens dès 800 €, musiciens et danseuses 950 €, démonstration de razeteur sur devis.",
-        band="Une journée en manade pour votre séminaire ?",
+        band="Une journée en manade, ça vous tente ?<span>Des questions pratiques ? Mathilde vous répond.</span>",
         faq_h="En <em>Camargue</em>",
         faq=[("Le transport est-il compris ?", "Oui : le car aller-retour depuis votre hôtel est inclus dans le prix, sur une base de départ de Nîmes."),
              ("Combien de personnes peut accueillir la manade ?", "Jusqu'à environ 240 personnes, très grands groupes compris."),
@@ -541,7 +541,7 @@ def hotesses():
               ("Durée minimale", "4 heures par hôte ou hôtesse. Forfait de déplacement en sus."),
               ("Repas", "Une collation est à prévoir si la mission couvre un repas, par vous ou par MH Event.")],
         note="Démarche responsable : rémunération supérieure aux standards du marché, missions déclarées, minimum d'heures garanti, tenues valorisantes.",
-        band="Date, horaires, nombre d'hôtesses : réservez votre équipe.",
+        band="Combien d'hôtesses vous faut-il ?<span>Mathilde vous conseille l'équipe et la tenue qui conviennent.</span>",
         real=["evenement-gepa-aix-en-provence", "soiree-reseau-entreprendre-marseille", "rencontres-economiques-nautisme-saint-tropez"], faq_h="Réserver <em>des hôtesses</em>",
         faq=[("Quel est le tarif d'une hôtesse d'accueil ?", "26 € HT de l'heure en journée et 32,50 € HT la nuit, avec quatre heures minimum par hôte ou hôtesse et un forfait de déplacement."),
              ("Que faut-il pour un devis ?", "La date, les horaires, le nombre d'hôtes ou d'hôtesses, les missions et la tenue souhaitée."),
@@ -573,7 +573,7 @@ def hotels():
          ("hotels/team-building/", "tb-team-building-speed-meeting-hotel-renaissance-aix", "Speed Meeting dans un hôtel d'Aix-en-Provence", "Team <em>building</em>", "Une expérience à ajouter à vos offres séminaires."),
          ("hotels/hotes-hotesses/", "hotesses-1dd14db4-c9e9-425f-9873-2b419e3f39b3", "Hôtesses à l'accueil d'un événement en hôtel", "Hôtes <em>&amp; hôtesses</em>", "Renforts d'accueil pour vos événements."),
         ],
-        band="Parlons de la programmation de votre hôtel.",
+        band="Quelles soirées pour votre hôtel ?<span>Mathilde vous recommande une programmation adaptée à votre clientèle.</span>",
         real=["golden-night-golden-tulip-marseille", "escale-mediterraneenne-golden-tulip", "odalys-euromed-marseille"],
         logos=["golden-tulip", "odalys-euromed", "odalys-city", "sowell", "hotels-de-nimes", "pasino-grand", "nimes-tourisme", "cds-groupe"],
         cta_t="Parlons de <em>votre</em> hôtel", cta_p="Votre établissement, vos objectifs, votre saison : Mathilde vous propose un programme."))
@@ -592,7 +592,7 @@ def services_hotels():
         rows_k="Soirées vitrines", rows_h="Quelques <em>idées</em>",
         rows=[("Comedy Club", "Stand-up dans les salons ou sur le rooftop."), ("Quiz et blind test", "Des équipes, un animateur, des lots."), ("Casino", "Tables de jeu et ambiance."),
               ("Piano-bar et guinguette", "Musique live au bar ou en terrasse."), ("Ciné-club immersif, soirée ski, années 80-90", "Des thèmes qui changent chaque mois.")],
-        band="Vous voulez remplir votre bar en semaine ?",
+        band="Comment remplir votre bar en semaine ?<span>Mathilde vous donne ses recommandations.</span>",
         real=["soiree-jazz-lounge-golden-tulip-marseille", "golden-night-golden-tulip-marseille", "golden-plus-concept", "soiree-feria-sowell-nimes"], faq_h="Animer <em>son hôtel</em>",
         faq=[("Combien coûte une soirée de dynamisation ?", "Chaque soirée fait l'objet d'un devis, dans le cadre d'un programme sur l'année : le prix dépend du thème, des artistes et de la fréquence."),
              ("La soirée doit-elle être gratuite pour le public ?", "Pas forcément. Les Golden Night du Golden Tulip Marseille Euromed sont gratuites et ouvertes à tous ; d'autres hôtels choisissent une entrée payante ou un menu."),
@@ -616,7 +616,7 @@ def services_hotels():
               ("Gatsby", "Dîner-spectacle années folles.", "≈ 5 000 €"), ("Le Vernissage", "Live painting.", "3 100 €"),
               ("Velvet Lounge · Piano Club", "Saxophone ou piano.", "1 850 · 2 400 €"), ("Hiver blanc", "Danseuses, chanteur, DJ, environ 100 personnes.", "4 300 €"),
               ("Quiz, blind test, casino", "Jeux et animations.", "dès 1 790 €"), ("Comedy Club, cabaret, mentalisme", "Dîners-spectacles.", "sur devis")],
-        band="Recevez le catalogue pour votre équipe commerciale.",
+        band="Que proposer à vos clients séminaires ?<span>Mathilde vous aide à construire votre offre.</span>",
         real=["soiree-blanche-opera-champagne-odalys-euromed", "live-painting-saxophone-odalys-euromed", "soiree-mentalisme-odalys-euromed", "soiree-cluedo-golden-tulip-marseille"], faq_h="Le <em>catalogue</em>",
         faq=[("Qui vend la soirée au client ?", "Votre équipe commerciale, dans sa proposition de séminaire. MH Event organise ensuite la soirée de A à Z."),
              ("Les prix sont-ils fixes ?", "Ce sont des prix indicatifs HT ; le devis final dépend de la date, du lieu et du nombre de participants."),
@@ -636,7 +636,7 @@ def services_hotels():
         duo=[("dejeuner-img-9052", "Buffet en terrasse"), ("dejeuner-img-9067", "Accueil des invités avec un sac cadeau")],
         rows_k="Trois packs HT", rows_h="Votre <em>Déjeuner Corpo</em>",
         rows=[("Durée", "2 h à 2 h 30, à l'heure du déjeuner."), ("Invités", "Environ 50 professionnels locaux."), ("Packs", "Trois niveaux selon le concept et les animations.", "2 400 à 3 900 €")],
-        band="Remplissez vos salles de séminaire avec des clients locaux.",
+        band="Comment remplir vos salles ?<span>Mathilde vous explique comment toucher les entreprises locales.</span>",
         real=["escale-mediterraneenne-golden-tulip", "dejeuner-corporate-odalys-aix", "golden-tulip-festival"], faq_h="Le <em>Déjeuner Corpo</em>",
         faq=[("Qui invite les professionnels ?", "MH Event et l'hôtel construisent ensemble la liste d'invités : entreprises, agences, institutions locales."),
              ("Que récupère l'hôtel ?", "Les contacts des invités, avec leur autorisation d'être recontactés, et du contenu pour ses réseaux."),
@@ -654,7 +654,7 @@ def services_hotels():
         intro="L'hôtel accueille un groupe d'acheteurs (agences événementielles, entreprises) venus de toute la France, voire de l'étranger. MH Event conçoit leur séjour pour qu'ils vivent l'établissement et rencontrent les partenaires locaux. Le format se joue dans un hôtel ou entre plusieurs hôtels d'une même ville.",
         incl=["Programme du séjour", "Déjeuner et visite thématisée", "Team building", "Soirée et nuit sur place", "Rendez-vous avec les partenaires locaux", "Format multi-hôtels possible"],
         duo=[("hotel-discussion-invites-evenements-hotel-odalys-euromed", "Invités en conversation dans un hôtel"), ("dejeuner-dejeuner-affaire-discussions-hotel-juin-2026", "Déjeuner d'affaires dans un hôtel")],
-        band="Des acheteurs à convaincre ? Organisons leur séjour.",
+        band="Comment convaincre vos acheteurs ?<span>Mathilde vous aide à imaginer leur séjour.</span>",
         faq_h="Le séminaire <em>découverte</em>",
         faq=[("Qui sont les invités ?", "Des acheteurs : agences événementielles et entreprises qui organisent des séminaires, venus de toute la France ou de l'étranger."),
              ("Plusieurs hôtels peuvent-ils s'associer ?", "Oui : le séjour peut se partager entre plusieurs hôtels d'une même ville, avec un programme commun."),
@@ -675,7 +675,7 @@ def services_hotels():
         rows_k="Les plus demandés en hôtel", rows_h="Quatre <em>activités</em>",
         rows=[("Speed Meeting", "Pour briser la glace en début de séminaire.", "dès 28 €"), ("Instant Zen Détente", "Pour une après-midi qui recharge.", "dès 47 €"),
               ("Olympiades et défis", "Pour une salle ou un jardin.", "dès 30 €"), ("Éveil corporel du matin", "Yoga ou Pilates avant la plénière.", "sur devis")],
-        band="Ajoutez un team building à vos offres séminaires.",
+        band="Quel team building pour vos clients ?<span>Mathilde vous recommande l'activité qui complète vos séminaires.</span>",
         faq_h="Team building <em>en hôtel</em>",
         faq=[("Les activités se tiennent-elles dans l'hôtel ?", "La plupart, oui : en salle, en terrasse ou dans le jardin. D'autres se jouent à proximité, comme la Marche des senteurs."),
              ("Comment l'intégrer à nos devis ?", "MH Event vous transmet des prix par personne que vos commerciaux reprennent directement dans leurs propositions."),
@@ -693,7 +693,7 @@ def services_hotels():
         intro="Quand vous accueillez un séminaire, une soirée vitrine ou un Déjeuner Corpo, les Angelines renforcent votre réception : émargement, orientation, vestiaire, service. Au Golden Tulip Marseille Euromed, tout le staff était en marinière pour l'Escale Méditerranéenne.",
         incl=["Accueil des séminaires", "Orientation dans l'hôtel", "Vestiaire des soirées", "Parcours des Déjeuners Corpo", "Barmans et serveurs en renfort", "Cheffe hôtesse en lien avec vos équipes"],
         duo=[("hotesses-1c340331-35d4-48c7-8dc5-86eb8c68496c", "Hôtesse à l'accueil d'un hôtel"), ("hotesses-702fe5a0-dd3e-4cf4-9ede-d07c6874c02f", "Deux hôtesses à l'accueil")],
-        band="Un événement dans votre hôtel ? Réservez l'accueil.",
+        band="Besoin de renfort à l'accueil ?<span>Mathilde vous conseille l'équipe juste nécessaire.</span>",
         real=["escale-mediterraneenne-golden-tulip"], faq_h="Hôtesses <em>en hôtel</em>",
         faq=[("Les hôtesses travaillent-elles avec notre réception ?", "Oui : une cheffe hôtesse fait le lien avec vos équipes pour que l'accueil reste fluide."),
              ("Pouvez-vous fournir des barmans ?", "Oui, ainsi que des serveurs et des mixologues pour vos soirées."),
@@ -719,7 +719,7 @@ def particuliers():
          ("particuliers/anniversaire-fete-privee/", "prive-anniversaire-30-ans-bateau-marseille", "Anniversaire de 30 ans en bateau", "Anniversaires <em>&amp; fêtes</em>", "30 ans, baptême, fête de famille, soirée à thème."),
          ("particuliers/hotes-hotesses/", "hotesses-f25d5f7f-b901-4e6d-abb2-1578bbd3a3e4-2", "Hôtesses MH Event", "Hôtes <em>&amp; hôtesses</em>", "Accueil, vestiaire, service pour vos invités."),
         ],
-        band="Une date, un lieu rêvé ? Parlons de votre fête.",
+        band="Par où commencer votre fête ?<span>Une date, une envie : Mathilde vous aide pour la suite.</span>",
         real=["mariage-domaine-aix-en-provence", "bal-masque-h9ritage-valmousse", "anniversaire-30-ans-bateau-marseille"], real_h="Vos <em>fêtes</em>",
         cta_t="Racontez-nous <em>votre</em> projet", cta_p="Une date, un lieu rêvé, un nombre d'invités : quelques mots suffisent."))
 
@@ -737,7 +737,7 @@ def services_particuliers():
         rows_k="Idées signature", rows_h="Les <em>détails</em>",
         rows=[("Bar à cocktails du Sud", "Pour le vin d'honneur."), ("Braséros", "Pour l'apéritif à la tombée du jour."), ("Tables rondes fleuries", "Et charm bar pour les invités."),
               ("Livre d'or polaroid", "Et coin beauté : coiffeuse, massage, shooting."), ("Photographe et drone", "Pour garder chaque moment.")],
-        band="Votre mariage commence par une conversation.",
+        band="Des questions sur votre mariage ?<span>Mathilde vous écoute et vous conseille, sans engagement.</span>",
         real=["mariage-domaine-aix-en-provence", "mariage-gruissan"], faq_h="Questions de <em>futurs mariés</em>",
         faq=[("Combien coûte un wedding planner ?", "L'organisation complète démarre à 3 500 €. Le devis précise les prestations comprises selon votre projet."),
              ("Organisez-vous des mariages pour des couples vivant à l'étranger ?", "Oui, avec un devis et un planning en anglais : de nombreux couples étrangers choisissent la Provence."),
@@ -756,7 +756,7 @@ def services_particuliers():
         intro="Quelques semaines avant le mariage, Mathilde reprend votre planning et rencontre vos prestataires. Le jour J, elle est sur place de l'installation à la fin de soirée, pour que personne ne vienne vous chercher.",
         incl=["Reprise du planning", "Rencontre des prestataires", "Rétroplanning détaillé", "Présence dès l'installation", "Gestion des imprévus", "Jusqu'à la fin de soirée"],
         duo=[("mariage-installation-tables-mariage-gruissan", "Installation des tables d'un mariage"), ("mariage-mariage-vin-honneur-gruissan", "Vin d'honneur au bord de l'eau")],
-        band="La date approche ? Il est encore temps.",
+        band="La date approche, besoin d'aide ?<span>Mathilde reprend le fil avec vous, là où vous en êtes.</span>",
         real=["mariage-gruissan"], faq_h="La coordination <em>du jour J</em>",
         faq=[("Quand faire appel à une coordinatrice ?", "Idéalement deux à trois mois avant le mariage, pour reprendre le planning et rencontrer vos prestataires sereinement."),
              ("Quel est le tarif ?", "La coordination du jour J est sur devis, selon la durée de présence et la taille du mariage."),
@@ -777,7 +777,7 @@ def services_particuliers():
         rows_k="Idées de fêtes", rows_h="À chaque <em>occasion</em>",
         rows=[("Anniversaires", "30 ans, 40 ans, en mer, en domaine ou à la maison."), ("Baptêmes et fêtes de famille", "Accueil, décor, repas."),
               ("Soirées à thème", "Gatsby, guinguette, casino, kermesse, opéra."), ("Bal masqué", "Comme le bal H9RITAGE au Château de Valmousse.")],
-        band="Une fête à préparer ? Dites-nous tout.",
+        band="Une fête à préparer ?<span>Besoin d'idées ? Mathilde vous en propose.</span>",
         real=["anniversaire-30-ans-bateau-marseille", "bal-masque-h9ritage-valmousse"], faq_h="Votre <em>fête</em>",
         faq=[("Organisez-vous des fêtes à domicile ?", "Oui, à domicile comme en domaine ou sur un bateau, selon le nombre d'invités et l'ambiance souhaitée."),
              ("Peut-on reprendre un thème des soirées d'entreprise ?", "Oui : Gatsby, guinguette, casino, kermesse ou opéra se déclinent en version privée."),
@@ -795,7 +795,7 @@ def services_particuliers():
         intro="Mariage, anniversaire, réception à domicile : les Angelines accueillent vos invités, tiennent le vestiaire, servent au bar et à table, avec la discrétion d'un grand hôtel.",
         incl=["Accueil et placement des invités", "Vestiaire", "Bar et cocktails", "Service à table", "Livre d'or et cadeaux", "Coordination de l'équipe"],
         duo=[("hotesses-img-9366", "Hôtesse MH Event souriante"), ("hotesses-equipe-mh-event-hotesses-animatrices", "Équipe d'hôtesses et animatrices MH Event")],
-        band="Réservez l'équipe de votre réception.",
+        band="Quelle équipe pour votre réception ?<span>Accueil, vestiaire, service : Mathilde vous conseille.</span>",
         faq_h="Une équipe <em>pour vos invités</em>",
         faq=[("Combien de personnes prévoir ?", "Cela dépend du nombre d'invités et du service : Mathilde vous conseille l'équipe juste nécessaire."),
              ("Les tenues sont-elles adaptées à la fête ?", "Oui : les tenues sont toujours accordées au thème de votre réception."),
@@ -814,7 +814,7 @@ def agence():
 </div></section>
 <section class="sec bg-pierre"><div class="wrap intro rev">
  <div class="txt"><div class="stack"><p class="label fade">Mathilde à l'œuvre</p><h2 class="t-h2 fade">Le jour J, <em>à vos côtés</em></h2><div class="rule fade" aria-hidden="true"><i></i></div><p class="lead fade">La personne qui prépare votre événement est aussi celle qui l'accompagne sur place, jusque dans les petits gestes et les éclats de rire.</p></div><div class="actions fade"><a class="link" href="particuliers/coordination-jour-j/">La coordination du jour J</a></div></div>
- <div class="ph s fade"><video class="lazy-v" muted loop playsinline preload="none" poster="assets/img/mathilde-terrain-poster.webp" aria-label="Mathilde Heyral auprès d'une mariée et de sa témoin"><source data-src="assets/video/mathilde-terrain.mp4" type="video/mp4"></video></div>
+ <div class="ph s fade"><video class="lazy-v" muted loop playsinline preload="none" poster="assets/img/mathilde-terrain-poster.webp" aria-label="Mathilde Heyral auprès d'une mariée et de sa témoin">{video_src("mathilde-terrain")}</video></div>
 </div></section>
 <section class="sec flush"><div class="wrap">
  <div class="stack" style="margin-bottom:clamp(40px,5vw,72px)"><p class="label fade">Le fil d'une histoire</p><h2 class="t-h2 fade">Un parcours <em>singulier</em></h2></div>
@@ -837,7 +837,7 @@ def agence():
    ("Communication événementielle", "Visuels selon votre charte, stratégie digitale et print, déploiement."),
  ])}
 </div></section>
-{cta_band("Un projet ? Mathilde vous répond personnellement.", "devis/")}
+{cta_band("Un projet en tête ?<span>Mathilde vous répond et vous conseille personnellement.</span>", "devis/")}
 <section class="sec flush"><div class="wrap"><div class="stack center" style="margin-bottom:clamp(40px,5vw,72px)"><p class="label fade">L'équipe</p><h2 class="t-h2 fade">Les Angelines, <em>sur le terrain</em></h2><p class="lead fade">Hôtes, hôtesses et équipes d'accueil, sélectionnés et formés par Mathilde, habillés selon l'univers de chaque événement.</p></div></div><div class="strip">{"".join(ph(n, a, "", "(min-width:760px) 28vw, 70vw") for n, a in [
   ("hotesses-equipe-mh-event-hotesses-animatrices", "L'équipe d'hôtesses MH Event"),
   ("hotesses-hotesses-mh-event-pasino-aix-tenues-noires", "Hôtesses MH Event en tenue noire au Pasino d'Aix"),
@@ -868,7 +868,7 @@ def realisations():
  <div class="vign">{"".join(vignette(e) for e in EVENTS)}</div>
  <p class="vign-empty" hidden>Aucun événement pour ce filtre.</p>
 </div></section>
-{cta_band("Le prochain événement, c'est le vôtre.", "devis/")}
+{cta_band("Et si le prochain était le vôtre ?<span>Une idée, une question ? Mathilde vous répond.</span>", "devis/")}
 <section class="sec bg-pierre"><div class="wrap">
  <figure class="quote fade"><div class="rule" aria-hidden="true"><i></i></div><blockquote>« Nous avons eu le plaisir de collaborer à plusieurs reprises avec MH Event et chaque expérience a été tout simplement exceptionnelle. »</blockquote>
  <figcaption class="who">Lucie Lauzel · avis Google · 5,0 sur 35 avis</figcaption></figure>

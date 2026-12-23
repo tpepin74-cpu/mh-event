@@ -271,7 +271,7 @@ def build_events():
  <a href="{nxt["file"]}"><span class="label">Suivant</span><span class="t-h3">{nxt["t"]}</span></a>
 </nav>'''
         end = f'''<section class="ev-chap ev-end"><div class="wrap cta"><p class="label fade">Réalisations</p><h2 class="t-h2 fade">Le prochain, <em>c'est</em> le vôtre</h2>
- <div class="actions fade" style="justify-content:center"><a class="btn" href="devis.html">Demander un devis</a><a class="link" href="realisations.html">Tous les événements</a></div>
+ <div class="actions fade" style="justify-content:center"><a class="btn" href="contact/">Nous contacter</a><a class="link" href="realisations.html">Tous les événements</a></div>
  <p class="fade" style="margin-top:8px">Le service : <a class="link" href="{e["svc"]}">{SVC_LABEL[e["svc"]]}</a></p></div></section>'''
         style = f'<style>body.ev{{--ev-bg:{bg};--ev-fg:{fg};--ev-ac:{ac};--ev-tx:{tx}}}</style>\n'
         body = hero + chap1 + chap2 + chap3 + q + end + nav

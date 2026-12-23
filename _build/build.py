@@ -204,7 +204,7 @@ def menu(cur):
         ac = ' aria-current="page"' if href == cur or (href and cur.startswith(href)) else ""
         items.append(f'<li><a href="{href or "index.html"}"{ac}>{label}</a></li>')  # sans sous-menus
     return f'''<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
- <div class="m-media"><video muted loop playsinline preload="none" data-src="assets/video/hero.mp4" poster="assets/img/hero-poster.jpg" aria-hidden="true"></video><img class="m-logo" src="assets/img/logo-pierre.webp" width="1000" height="626" alt=""></div>
+ <div class="m-media"><video muted loop playsinline preload="none" poster="assets/img/hero-poster.jpg" aria-hidden="true">{video_src("hero", mobile=False)}</video><img class="m-logo" src="assets/img/logo-pierre.webp" width="1000" height="626" alt=""></div>
  <div class="m-panel">
   <div class="m-top"><span class="label">MH Event · Nîmes, Aix, Marseille</span><button class="m-close" type="button" data-menu-close aria-label="Fermer le menu">{CLOSE}</button></div>
   <ul class="m-nav">{"".join(items)}</ul>
@@ -298,7 +298,7 @@ def faq_ld(qs):
 
 RDV_BAND = ('<section class="rdv-band"><div class="wrap rdv-in"><p class="rdv-t">Un événement en tête ? <em>Parlons-en de vive voix.</em></p>'
             '<div class="rdv-a"><a class="btn" href="contact/?sujet=rdv">Prendre rendez-vous</a><a class="btn line" href="devis/">Demander un devis</a>'
-            f'<a class="rdv-tel" href="{TEL}">ou appelez le {PHONE}</a></div></div></section>')
+            f'<a class="rdv-tel" href="{TEL}">ou appelez le <b>{PHONE}</b></a></div></div></section>')
 RDV_FAB = '<a class="rdv-fab" href="contact/?sujet=rdv"><span aria-hidden="true"></span>Prendre rendez-vous</a>'
 
 def page(path, title, desc, body, crumbs=None, tab=None, light=False, bodycls="", extra_head="", after="", jsonld=None, tone="dark"):
@@ -327,7 +327,7 @@ def page(path, title, desc, body, crumbs=None, tab=None, light=False, bodycls=""
     out = (head(title, desc, path, head_extra) + f"\n<body{cls}>\n" + header(light) + "\n" + after +
            f'<main id="main">\n{bc}{body}\n</main>\n' + footer() + "\n" + fab + menu(cur) + "\n" + CHAT +
            f'\n<script src="assets/js/mh.js?v={_v("assets/js/mh.js")}" defer></script>\n<script src="assets/js/chat.js?v={_v("assets/js/chat.js")}" defer></script>\n</body>\n</html>\n')
-    out = out.replace('assets/video/hero.mp4"', f'assets/video/hero.mp4?v={_v("assets/video/hero.mp4")}"').replace('assets/img/hero-poster.jpg"', f'assets/img/hero-poster.jpg?v={_v("assets/img/hero-poster.jpg")}"')
+    out = out.replace('assets/img/hero-poster.jpg"', f'assets/img/hero-poster.jpg?v={_v("assets/img/hero-poster.jpg")}"')
     out = relink(out, prefix)
     out = re.sub(r">[^<>]+<", lambda m: re.sub(r" (?=[:;?!»€])", "\u00a0", m.group(0)).replace("« ", "«\u00a0"), out)  # espaces insécables
     if os.path.dirname(fname):
@@ -385,7 +385,8 @@ def bleed(name, alt, label="", title="", link=None, pos=None):
 def cta(title="Et si on organisait <em>votre futur événement&nbsp;?</em>", lead="Une idée précise ou une envie encore floue&nbsp;: racontez-la. Mathilde vous rappelle sous 24 à 48&nbsp;h.", dark=False, devis="devis.html"):
     return f'''<section class="sec{" bg-blanc" if dark else ""}"><div class="wrap cta">
  <p class="label fade">Devis gratuit · réponse sous 48 h</p><h2 class="t-xl fade">{title}</h2><p class="lead fade">{lead}</p>
- <div class="actions fade"><a class="btn" href="{devis}">Demander un devis</a><a class="btn line" href="{TEL}">{PHONE}</a></div>
+ <a class="cta-tel fade" href="{TEL}"><span>Appelez Mathilde</span><b>{PHONE}</b></a>
+ <div class="actions fade"><a class="btn" href="contact/">Nous contacter</a></div>
  <p class="meta fade"><a href="mailto:{MAIL}">{MAIL}</a><i aria-hidden="true"></i><span>7 rue Tédenat, Nîmes</span></p>
 </div></section>'''
 
@@ -415,9 +416,20 @@ def cards(items, label=None):
                    f'<h3 class="t-h3">{title}</h3><p>{p}</p><span class="more">Découvrir</span></a>')
     return '<div class="cards">' + "".join(out) + "</div>"
 
-def cta_band(text, devis, btn="Demander un devis"):
+def video_src(name, lazy=True, mobile=True):
+    """Sources d'une vidéo : WebM (AV1) puis MP4 (H.264), en trois tailles : ordinateur, tablette, mobile."""
+    sizes = [("ordinateur", "(min-width:1200px)"), ("tablette", "(min-width:761px)"), ("mobile", "")]
+    if not mobile:
+        sizes = [sizes[0], ("tablette", "")]
+    out = ""
+    for size, mq in sizes:
+        for ext, typ in (("webm", "video/webm; codecs=av01.0.08M.08"), ("mp4", "video/mp4")):
+            out += f'<source {"data-src" if lazy else "src"}="assets/video/{name}-{size}.{ext}" type="{typ}"' + (f' media="{mq}"' if mq else "") + ">"
+    return out
+
+def cta_band(text, devis, btn="Parlons de votre projet"):
     return (f'<section class="cta-band"><div class="wrap"><p class="fade">{text}</p>'
-            f'<div class="actions fade"><a class="btn" href="{devis}">{btn}</a><a class="tel" href="{TEL}">ou appelez le {PHONE}</a></div></div></section>')
+            f'<div class="actions fade"><a class="btn" href="{devis}">{btn}</a><a class="tel" href="{TEL}">ou discutons maintenant : <b>{PHONE}</b></a></div></div></section>')
 
 def links_row(items, label="À découvrir aussi"):
     return (f'<nav class="related fade" aria-label="{label}"><p class="label">{label}</p><ul>' +

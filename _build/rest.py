@@ -6,17 +6,17 @@ ARTICLES = [
  dict(f="blog/soirees-dynamisation-hotel/", old="journal-soirees-dynamisation-hotel.html", cat="Hôtels",
       t="Comment un hôtel peut remplir son bar <em>en hiver</em>", plain="Comment un hôtel peut remplir son bar en hiver",
       lead="Soirées de dynamisation : la méthode MH Event, du Golden Tulip Marseille Euromed aux soirées « Golden + concept ».",
-      crumb="Remplir son bar en hiver", cta=("Programmer les soirées de votre hôtel ?", "hotels/animation-dynamisation/", "Voir l'offre hôtels"),
+      crumb="Remplir son bar en hiver", cta=("Quelles soirées pour votre hôtel ?<span>Mathilde vous recommande une programmation adaptée à votre clientèle.</span>", "hotels/animation-dynamisation/", "Voir l'offre hôtels"),
       img="hotel-soiree-live-painting-hotel-odalys-euromed-marseille", alt="Soirée live painting à l'hôtel Odalys Euromed"),
  dict(f="blog/team-building-nimes/", old="journal-team-building-nimes.html", cat="Team building",
       t="Team building à Nîmes, au cœur <em>du patrimoine</em>", plain="Team building à Nîmes, au cœur du patrimoine",
       lead="Circuit des poètes, route des Crocodiles, Marche des senteurs : des activités conçues avec l'Office de Tourisme de Nîmes.",
-      crumb="Team building à Nîmes", cta=("Un team building à Nîmes pour votre équipe ?", "entreprises/team-building/nimes/", "Voir les parcours"),
+      crumb="Team building à Nîmes", cta=("Quel parcours pour votre équipe ?<span>Poètes, crocodiles ou senteurs : Mathilde vous aide à choisir.</span>", "entreprises/team-building/nimes/", "Voir les parcours"),
       img="tb-team-building-arenes-nimes-mh-event", alt="Équipe devant les Arènes de Nîmes"),
  dict(f="blog/seminaire-pont-du-gard/", old="journal-seminaire-pont-du-gard.html", cat="Séminaires",
       t="Organiser un séminaire au <em>Pont du Gard</em>", plain="Organiser un séminaire au Pont du Gard",
       lead="Un site antique, une marche sensorielle exclusive et la Camargue à proximité.",
-      crumb="Séminaire au Pont du Gard", cta=("Un séminaire au Pont du Gard ?", "entreprises/seminaire/", "Organiser mon séminaire"),
+      crumb="Séminaire au Pont du Gard", cta=("Un séminaire au Pont du Gard ?<span>Mathilde vous aide à composer la journée.</span>", "entreprises/seminaire/", "Organiser mon séminaire"),
       img="seminaire-mh-event-organisation-seminaire-montpellier", alt="Séminaire sous chapiteau dans la garrigue"),
 ]
 LINKMAP = {"hotels.html#catalogue": "hotels/soirees-seminaires/", "hotels.html#soirees": "hotels/soirees-seminaires/",
@@ -52,7 +52,7 @@ def blog():
 <section class="sec" id="suite"><article class="wrap prose">{prose}</article></section>
 <section class="sec bg-pierre"><div class="wrap"><div class="stack" style="margin-bottom:clamp(40px,5vw,72px)"><p class="label">À lire aussi</p><h2 class="t-h2">Sur le <em>blog</em></h2></div>
  <div class="posts" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">{"".join(post_card(x) for x in others)}</div></div></section>
-{cta_band(a["cta"][0], a["cta"][1], a["cta"][2])}
+{cta_band(a["cta"][0], a["cta"][1])}
 {cta(devis="devis/")}'''
         page(a["f"], a["plain"] + " | MH Event", a["lead"], body, crumbs=[("blog/", "Blog"), (a["f"], a["crumb"])], tone="light",
              jsonld=[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": a["plain"], "description": a["lead"], "url": DOMAIN + a["f"],
