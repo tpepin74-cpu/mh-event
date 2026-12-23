@@ -727,7 +727,7 @@ def particuliers():
         hero=("mariage-organisation-mariage-domaine-aix-juillet-2025", "Mariage dans un domaine près d'Aix-en-Provence"),
         h1="Vos plus beaux <em>moments</em>", lead="Mariages, anniversaires, fêtes de famille, en Provence et dans le Gard.",
         k2="MH Wedding &amp; privé", h2="Pensés <em>pour vous</em>",
-        intro="Un planning tenu, des prestataires choisis, et vous, présents à chaque instant de votre fête.",
+        intro="Un planning tenu, des prestataires choisis, et vous, profitant de la fête et de chaque instant.",
         duo=[("mariage-photo-mariage-shooting-robe-blanche", "Mariée en robe blanche dans un domaine"), ("prive-bal-masque-evement-prive", "Couple masqué devant une voiture ancienne")],
         svc_h="Pour <em>vous</em>",
         cards=[
