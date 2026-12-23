@@ -91,11 +91,11 @@ ROUTES = {
  "hotels-hotes-hotesses.html": "hotels/hotes-hotesses/", "particuliers.html": "particuliers/", "particuliers-mariages.html": "particuliers/mariage/",
  "particuliers-hotes-hotesses.html": "particuliers/hotes-hotesses/", "realisations.html": "realisations/", "agence-mathilde-heyral.html": "agence/",
  "blog.html": "blog/", "faq.html": "faq/", "contact.html": "contact/", "devis.html": "devis/", "mentions-legales.html": "mentions-legales/",
- "blog-soirees-dynamisation-hotel.html": "blog/soirees-dynamisation-hotel/", "blog-team-building-nimes.html": "blog/team-building-nimes/",
+ "blog-soirees-dynamisation-hotel.html": "blog/soirees-dynamisation-hotel/", "blog-team-building-nimes.html": "blog/programme-groupe-nimes/",
  "blog-seminaire-pont-du-gard.html": "blog/seminaire-pont-du-gard/",
  "team-building.html": "entreprises/team-building/", "hotesses-angelines.html": "entreprises/hotes-hotesses/",
  "mariages-evenements-prives.html": "particuliers/mariage/", "journal.html": "blog/",
- "journal-soirees-dynamisation-hotel.html": "blog/soirees-dynamisation-hotel/", "journal-team-building-nimes.html": "blog/team-building-nimes/",
+ "journal-soirees-dynamisation-hotel.html": "blog/soirees-dynamisation-hotel/", "journal-team-building-nimes.html": "blog/programme-groupe-nimes/",
  "journal-seminaire-pont-du-gard.html": "blog/seminaire-pont-du-gard/",
  "realisation-anniversaire-30-ans-mer.html": "realisations/anniversaire-30-ans-bateau-marseille/",
  "realisation-bal-masque-h9ritage.html": "realisations/bal-masque-h9ritage-valmousse/",
@@ -344,15 +344,22 @@ def page(path, title, desc, body, crumbs=None, tab=None, light=False, bodycls=""
 PAGES = []
 
 # ---------------------------------------------------------------- blocs
-def hero_photo(name, alt, label, title, lead="", crumbs=None, pos=None, short=True, actions=""):
+def hero_photo(name, alt, label, title, lead="", crumbs=None, pos=None, short=True, actions="", seo="", hub=""):
     cr = ""
     i = img(name, alt, "100vw", eager=True)
     if pos:
         i = i.replace("<img ", f'<img style="object-position:{pos}" ', 1)
     ld = f'<p class="lead">{lead}</p>' if lead else ""
+    # H1 : l'expression recherchée dans la petite ligne (seo) ou sous le grand titre (hub) ; le grand titre garde son dessin
+    if seo:
+        tete = f'<h1 class="label">{seo}</h1><p class="t-xl">{title}</p>'
+    elif hub:
+        tete = f'<h1 class="h1-hub"><span class="t-xl">{title}</span><span class="sr"> : </span><span class="hsub">{hub}</span></h1>'
+    else:
+        tete = (f'<p class="label">{label}</p>' if label else "") + f'<h1 class="t-xl">{title}</h1>'
     return f'''<section class="hero{" short" if short else ""}">
  <div class="hero-media">{i}</div>
- <div class="hero-body">{cr}{f'<p class="label">{label}</p>' if label else ""}<h1 class="t-xl">{title}</h1>{ld}{actions}</div>
+ <div class="hero-body">{cr}{tete}{ld}{actions}</div>
  <a class="hero-down" href="#suite" aria-label="Découvrir la suite">{DOWN}</a>
 </section>'''
 

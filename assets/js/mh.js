@@ -315,7 +315,7 @@
 
 /* Titres : jamais de débordement horizontal, quel que soit l'écran */
 (function(){
-  var SEL="h1,h2,h3,.hh-t,.pbs-t,.t-xl,.t-h2,.t-h3,.band-h,.pb-t,.fx-t,.fx-i,.acc-w span,.pf-t,.sa-t,.solv-t,.prose h2";
+  var SEL="h1:not(.label),h2,h3,.hh-t,.pbs-t,.t-xl,.t-h2,.t-h3,.band-h,.pb-t,.fx-t,.fx-i,.acc-w span,.pf-t,.sa-t,.solv-t,.prose h2";
   function fit(){
     document.querySelectorAll(SEL).forEach(function(e){
       if(!e.offsetParent&&getComputedStyle(e).position!=="fixed") return;

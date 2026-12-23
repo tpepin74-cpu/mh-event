@@ -48,7 +48,7 @@ def service_page(path, S):
     aud_label, aud_path = AUD[S["aud"]]
     crumbs = [(aud_path, aud_label)] + S.get("mid", []) + [(path, S["crumb"])]
     devis = dv(S["devis"])
-    hero = hero_photo(S["hero"][0], S["hero"][1], S.get("kicker", aud_label), S["h1"], S["lead"],
+    hero = hero_photo(S["hero"][0], S["hero"][1], S.get("kicker", aud_label), S["h1"], S["lead"], seo=S.get("seo", ""),
                       pos=S["hero"][2] if len(S["hero"]) > 2 else None, actions=hero_actions(devis))
     incl = '<ul class="incl fade">' + "".join(f"<li>{x}</li>" for x in S["incl"]) + "</ul>"
     intro = f'''<section class="sec" id="suite"><div class="wrap intro">
@@ -74,7 +74,7 @@ def service_page(path, S):
 
 def hub_page(path, H):
     devis = dv(H["devis"])
-    hero = hero_photo(H["hero"][0], H["hero"][1], H["kicker"], H["h1"], H["lead"],
+    hero = hero_photo(H["hero"][0], H["hero"][1], H["kicker"], H["h1"], H["lead"], seo=H.get("seo", ""), hub=H.get("hub", ""),
                       pos=H["hero"][2] if len(H["hero"]) > 2 else None, actions=hero_actions(devis))
     intro = f'''<section class="sec" id="suite"><div class="wrap intro">
  <div class="txt">{head_block(H["k2"], H["h2"], H["intro"])}</div>
@@ -204,11 +204,12 @@ def home():
 # ================================================================ ENTREPRISES
 def entreprises():
     hub_page("entreprises/", dict(
+        hub="Événements d'entreprise en Provence et dans le Gard",
         title="Événements d'entreprise à Aix, Marseille, Nîmes | MH Event",
         desc="Séminaires, soirées, Christmas party, inaugurations, team building et hôtesses : MH Event organise vos événements d'entreprise en Provence et dans le Gard.",
         crumb="Entreprises", tab="entreprises", kicker="", devis="Séminaire",
         hero=("seminaire-seminaire-groupe-entreprise-sourire-discussion", "Séminaire d'entreprise en plein air", "50% 40%"),
-        h1="Entreprises", lead='<span class="hsub">Événements <em>d\'entreprise</em></span>Vous fixez le cap. MH Event s\'occupe de tout le reste.',
+        h1="Entreprises", lead='Vous fixez le cap. MH Event s\'occupe de tout le reste.',
         k2="Une seule interlocutrice", h2="De A <em>à</em> Z",
         intro="Conception, lieu, prestataires, équipes d'accueil et pilotage le jour J : des devis clairs, des plannings tenus, à Aix-en-Provence, Marseille, Nîmes et partout dans le Sud.",
         duo=[("seminaire-mh-event-organisation-seminaire-montpellier", "Séminaire sous chapiteau près de Montpellier"), ("lancement-inauguration-machine-industrielle-societe-entent-vitrolles-paca", "Inauguration de la machine PULSE chez ENTENT")],
@@ -230,6 +231,7 @@ def entreprises():
 
 def services_entreprises():
     service_page("entreprises/seminaire/", dict(
+        seo="Organisation de séminaires d'entreprise",
         aud="entreprises", crumb="Séminaires & conventions", name="Organisation de séminaires et conventions", stype="Organisation de séminaire d'entreprise",
         title="Organisation de séminaire à Aix, Marseille, Nîmes | MH Event",
         desc="Séminaire d'un ou deux jours, résidentiel ou non : lieu, hébergement, plénière, team building, soirée et transport. Devis sous 48 h, Provence et Gard.",
@@ -253,8 +255,9 @@ def services_entreprises():
         cta_t="Parlons de votre <em>séminaire</em>", cta_p="Racontez vos objectifs et vos contraintes : Mathilde revient vers vous avec une première proposition."))
 
     service_page("entreprises/soiree-entreprise/", dict(
+        seo="Soirées d'entreprise à Marseille, Aix et Nîmes",
         aud="entreprises", crumb="Soirées & galas", name="Soirées d'entreprise et dîners de gala", stype="Organisation de soirée d'entreprise",
-        title="Soirée d'entreprise et dîner de gala | MH Event",
+        title="Soirée d'entreprise à Marseille, Aix, Nîmes | MH Event",
         desc="Soirées à thème, dîners-spectacles, galas et cocktails pour vos équipes, clients ou partenaires, à Marseille, Aix-en-Provence et Nîmes.",
         devis="Soirée d'entreprise", hero=("hotel-chanteur-opera-soiree-hotel-mh-event", "Chanteur lyrique pendant une soirée d'entreprise", "50% 30%"),
         h1="Soirées <em>&amp; galas</em>", lead="Une soirée dont vos invités parlent encore le lendemain.",
@@ -274,6 +277,7 @@ def services_entreprises():
         cta_t="Parlons de votre <em>soirée</em>", cta_p="Un thème en tête, ou tout à imaginer : Mathilde vous propose un univers et un devis."))
 
     service_page("entreprises/christmas-party/", dict(
+        seo="Soirée de Noël et de fin d'année d'entreprise",
         aud="entreprises", crumb="Christmas party", name="Christmas party et soirée de fin d'année d'entreprise", stype="Organisation de Christmas party",
         title="Christmas party et soirée de fin d'année | MH Event",
         desc="Christmas party à Marseille, Nîmes ou Aix : journée, soirée et nuit, soirée Hiver blanc, réveil Pilates. Décembre se réserve dès septembre.",
@@ -296,6 +300,7 @@ def services_entreprises():
         cta_t="Parlons de votre <em>Christmas party</em>", cta_p="Date, nombre de collaborateurs, envie de nuit sur place ou non : c'est tout ce qu'il faut pour commencer."))
 
     service_page("entreprises/inauguration/", dict(
+        seo="Inauguration d'entreprise et lancement de produit",
         aud="entreprises", crumb="Inaugurations & lancements", name="Inauguration et lancement de produit", stype="Organisation d'inauguration",
         title="Inauguration d'entreprise et lancement de produit | MH Event",
         desc="Inauguration de locaux, de machine ou lancement de produit en Provence : scénographie, accueil, cadeaux, photographe et musiciens. Références ENTENT, Maison Elise P.",
@@ -314,6 +319,7 @@ def services_entreprises():
         cta_t="Parlons de votre <em>inauguration</em>", cta_p="Date, lieu, nombre d'invités : Mathilde vous propose un déroulé et un devis."))
 
     service_page("entreprises/journee-bien-etre/", dict(
+        seo="Journée bien-être en entreprise",
         aud="entreprises", crumb="Journées bien-être", name="Journée bien-être en entreprise", stype="Organisation de journée bien-être",
         title="Journée bien-être en entreprise en Provence | MH Event",
         desc="Journée bien-être pour vos équipes : yoga, relaxation sonore, massages, Pilates et ateliers, dans un domaine ou dans vos locaux, en Provence et dans le Gard.",
@@ -337,6 +343,7 @@ def services_entreprises():
         cta_t="Parlons de votre journée <em>bien-être</em>", cta_p="Nombre de participants, lieu souhaité, date : un devis vous revient sous 48 heures.", price=39))
 
     service_page("entreprises/conference-salon-afterwork/", dict(
+        seo="Organisation de conférences et de salons",
         aud="entreprises", crumb="Conférences, salons & afterworks", name="Organisation de conférences, salons et afterworks", stype="Organisation de conférence et salon professionnel",
         title="Conférence, salon et afterwork d'entreprise | MH Event",
         desc="Conférences, salons professionnels, rencontres économiques et afterworks de réseaux d'entrepreneurs à Aix, Marseille, Avignon, Arles et Saint-Tropez.",
@@ -405,6 +412,7 @@ TB_NEW = f'''<section class="sec tbn" id="cluedo"><div class="wrap intro">
 
 def team_building():
     service_page("entreprises/team-building/", dict(
+        seo="Team building en Provence et dans le Gard",
         aud="entreprises", crumb="Team building", name="Team building en Provence et dans le Gard", stype="Team building",
         title="Team building en Provence : 18 activités dès 28 € | MH Event",
         desc="Dix-huit team buildings originaux à Nîmes, Aix, Marseille et en Camargue : Cluedo géant, atelier vin, cuisine, bien-être, patrimoine. Dès 28 € HT par personne.",
@@ -452,15 +460,16 @@ def team_building():
             ("tb-team-building-nimes-pause-gourmande", "Pause gourmande autour du buffet"),
             ("tb-team-building-nimes-coucher-soleil", "Coucher de soleil sur la ville")]) + "</div></section>",
         rows_k="Prix HT par personne", rows_h="Les parcours <em>nîmois</em>",
-        rows=[("Le Circuit des poètes", "Daudet, Bigot, Reboul, Mistral : poésie déclamée jusqu'aux Jardins de la Fontaine. 2 h 30 à 3 h, 5 à 36 personnes.", "dès 55 €"),
-              ("Sur la route des Crocodiles", "Quatre étapes, quatre compétences, de la place du Marché à l'abribus de Philippe Starck. 2 h 30 à 3 h, 5 à 36 personnes.", "dès 50 €"),
-              ("La Marche des senteurs", "Yoga doux puis marche sensorielle aux Jardins de la Fontaine. 2 à 3 h, 5 à 60 personnes.", "dès 39 €")],
+        rows=[("Le Circuit des poètes", "Avec un animateur en art oratoire, sur les pas de Daudet, Bigot, Reboul et Mistral : parvis des Arènes, square de la Couronne, Temple de Diane, puis une poésie écrite et déclamée ensemble aux Jardins de la Fontaine, captée en photo et vidéo. Équipes de 5 à 9, 2 h 30 à 3 h, 5 à 36 personnes.", "dès 55 €"),
+              ("Sur la route des Crocodiles", "Quatre étapes, quatre compétences : communication, coordination, intelligence collective, créativité. Jeu de rôle place du Marché, énigmes au Muséum d'histoire naturelle, arrivée à l'abribus de Philippe Starck. 2 h 30 à 3 h, 5 à 36 personnes.", "dès 50 €"),
+              ("La Marche des senteurs", "Yoga doux, puis marche sensorielle guidée aux Jardins de la Fontaine, à la découverte des plantes et de leurs usages. 2 à 3 h, 5 à 60 personnes.", "dès 39 €")],
         band="Quel parcours pour votre équipe ?<span>Poètes, crocodiles ou senteurs : Mathilde vous aide à choisir.</span>",
         faq_h="Team building <em>à Nîmes</em>",
         faq=[("Faut-il bien connaître Nîmes pour participer ?", "Non : les parcours sont pensés pour les équipes venues d'ailleurs comme pour les Nîmois, qui redécouvrent leur ville."),
              ("Que se passe-t-il en cas de pluie ?", "MH Event adapte le parcours ou propose une solution de repli, à valider ensemble avant l'événement."),
-             ("Peut-on enchaîner avec un déjeuner ?", "Oui, dès 30 € HT par personne, dans un lieu proche du parcours.")],
-        related=[("agence-evenementielle-nimes/", "Agence événementielle à Nîmes"), ("entreprises/team-building/pont-du-gard/", "Team building au Pont du Gard"), ("entreprises/team-building/camargue/", "Team building en Camargue"), ("entreprises/seminaire/", "Séminaires & conventions")],
+             ("Peut-on enchaîner avec un déjeuner ?", "Oui, dès 30 € HT par personne, dans un lieu proche du parcours."),
+             ("Quelles options peut-on ajouter ?", "Un accueil café dès 10 € HT par personne, une coordination sur site dès 250 € HT la demi-journée, une hôtesse à 26 € HT de l'heure ou la recherche d'un lieu.")],
+        related=[("blog/programme-groupe-nimes/", "Trois programmes à Nîmes"), ("agence-evenementielle-nimes/", "Agence événementielle à Nîmes"), ("entreprises/team-building/pont-du-gard/", "Team building au Pont du Gard"), ("entreprises/team-building/camargue/", "Team building en Camargue"), ("entreprises/seminaire/", "Séminaires & conventions")],
         cta_t="Parlons de votre team building <em>à Nîmes</em>", cta_p="Date, nombre de participants et parcours souhaité : devis sous 48 heures.", price=39))
 
     service_page("entreprises/team-building/aix-en-provence/", dict(
@@ -531,6 +540,7 @@ def team_building():
 # ---------------------------------------------------------------- hôtes & hôtesses
 def hotesses():
     service_page("entreprises/hotes-hotesses/", dict(
+        seo="Hôtesses d'accueil à Marseille, Aix et Nîmes",
         aud="entreprises", crumb="Hôtes & hôtesses", name="Hôtes et hôtesses d'accueil événementiel", stype="Hôtesses d'accueil événementiel",
         title="Hôtesses d'accueil événementiel à Marseille, Aix | MH Event",
         desc="Les Angelines : hôtes et hôtesses d'accueil sélectionnés et formés pour vos salons, congrès, conventions et soirées. Dès 26 € HT de l'heure, 4 h minimum.",
@@ -556,11 +566,12 @@ def hotesses():
 # ================================================================ HÔTELS
 def hotels():
     hub_page("hotels/", dict(
+        hub="Animation et événements pour hôtels",
         title="Animation et événements pour hôtels | MH Event",
         desc="MH Event fait vivre les hôtels : soirées vitrines toute l'année, soirées séminaires à vendre, Déjeuner Corpo et séminaires découverte, à Marseille, Aix et Nîmes.",
         crumb="Hôtels", tab="hotels", kicker="", devis="Soirée en hôtel",
         hero=("hotel-lobby-luxe", "Hall d'un hôtel de luxe éclairé en soirée"),
-        h1="Hôtels", lead='<span class="hsub">Faire vivre <em>votre</em> hôtel</span>Un bar qui se remplit, une clientèle locale qui revient, des contrats MICE qui suivent.',
+        h1="Hôtels", lead='Un bar qui se remplit, une clientèle locale qui revient, des contrats MICE qui suivent.',
         k2="La spécialité de MH Event", h2="Un lieu <em>de vie</em>",
         intro="Votre hôtel n'est plus seulement un lieu où l'on dort : c'est une adresse où l'on sort, où l'on se réunit, où l'on revient. MH Event conçoit et anime vos événements toute l'année.",
         duo=[("hotel-soiree-saxophone-lounge-hotel-marseille-dynamisation", "Soirée saxophone Lounge en hôtel"), ("hotel-pianiste-soiree-opera-hotel-blanc", "Pianiste lors d'une soirée Opéra et champagne")],
@@ -584,6 +595,7 @@ def hotels():
 
 def services_hotels():
     service_page("hotels/animation-dynamisation/", dict(
+        seo="Animation d'hôtel et soirées à thème",
         aud="hotels", crumb="Animation & dynamisation", name="Animation et dynamisation d'hôtel", stype="Animation d'hôtel",
         title="Animation d'hôtel et soirées à thème | MH Event",
         desc="Programmation annuelle de soirées vitrines pour hôtels : Comedy Club, blind test, casino, piano-bar, guinguette. Référence : Golden Night au Golden Tulip Marseille.",
@@ -605,6 +617,7 @@ def services_hotels():
         cta_t="Parlons de votre <em>programme</em>", cta_p="Votre hôtel, votre clientèle, votre saison : Mathilde vous propose un calendrier de soirées."))
 
     service_page("hotels/soirees-seminaires/", dict(
+        seo="Soirées séminaires pour hôtels",
         aud="hotels", crumb="Soirées séminaires", name="Catalogue de soirées séminaires pour hôtels", stype="Soirée séminaire en hôtel",
         title="Soirées séminaires pour hôtels : catalogue et prix | MH Event",
         desc="Catalogue de soirées privatisées à intégrer à vos offres séminaires : Opéra et champagne, Nuit andalouse, Kermesse, Gatsby, Cluedo géant. Dès 1 590 € HT.",
@@ -629,6 +642,7 @@ def services_hotels():
         cta_t="Parlons de votre <em>catalogue</em>", cta_p="Demandez le catalogue de soirées séminaires pour votre hôtel.", price=1590))
 
     service_page("hotels/dejeuner-corpo/", dict(
+        seo="Faire découvrir son hôtel aux entreprises",
         aud="hotels", crumb="Déjeuner Corpo", name="Déjeuner Corpo, déjeuner de prospection pour hôtels", stype="Déjeuner d'affaires en hôtel",
         title="Déjeuner Corpo : faire découvrir votre hôtel | MH Event",
         desc="Un déjeuner immersif de 2 h à 2 h 30 pour 50 professionnels locaux : chambres, salles, restauration, contacts récupérés. Trois packs de 2 400 à 3 900 € HT.",
@@ -649,6 +663,7 @@ def services_hotels():
         cta_t="Parlons de votre <em>Déjeuner Corpo</em>", cta_p="Choisissez votre pack : Mathilde vous propose un concept pour votre hôtel.", price=2400))
 
     service_page("hotels/seminaires-decouverte/", dict(
+        seo="Éductour et séminaire découverte pour hôtels",
         aud="hotels", crumb="Séminaires découverte", name="Séminaires découverte et éductours pour hôtels", stype="Éductour hôtelier",
         title="Séminaire découverte et éductour pour hôtels | MH Event",
         desc="Accueillir des acheteurs, agences et entreprises de toute la France pour leur faire vivre votre hôtel : déjeuner, visite, team building, soirée, nuit et rendez-vous.",
@@ -667,6 +682,7 @@ def services_hotels():
         cta_t="Parlons de votre séminaire <em>découverte</em>", cta_p="Nombre d'acheteurs, dates, hôtels partenaires : Mathilde construit le programme."))
 
     service_page("hotels/team-building/", dict(
+        seo="Team building pour hôtels",
         aud="hotels", crumb="Team building", name="Team building à proposer dans les offres séminaires d'un hôtel", stype="Team building en hôtel",
         title="Team building pour hôtels et offres séminaires | MH Event",
         desc="Proposez à vos clients séminaires un team building clé en main dans votre hôtel ou à proximité : Speed Meeting, Instant Zen, Olympiades, éveil corporel.",
@@ -688,6 +704,7 @@ def services_hotels():
         cta_t="Enrichissez <em>vos offres</em>", cta_p="Recevez les fiches des activités et les prix pour vos commerciaux.", price=28))
 
     service_page("hotels/hotes-hotesses/", dict(
+        seo="Hôtesses d'accueil pour hôtels",
         aud="hotels", crumb="Hôtes & hôtesses", name="Hôtes et hôtesses pour les événements d'hôtels", stype="Hôtesses d'accueil en hôtel",
         title="Hôtesses d'accueil pour hôtels et séminaires | MH Event",
         desc="Renforts d'accueil pour vos séminaires, soirées vitrines et Déjeuners Corpo : hôtes, hôtesses, barmans et serveurs formés, en tenue accordée à votre événement.",
@@ -708,6 +725,7 @@ def services_hotels():
 # ================================================================ PARTICULIERS
 def particuliers():
     hub_page("particuliers/", dict(
+        seo="Organisation d'événements privés en Provence",
         title="Organisation d'événements privés et mariages | MH Event",
         desc="Mariages, coordination du jour J, anniversaires et fêtes privées en Provence et dans le Gard, avec la même exigence que pour les entreprises.",
         crumb="Particuliers", tab="particuliers", kicker="Particuliers", devis="Mariage",
@@ -729,6 +747,7 @@ def particuliers():
 
 def services_particuliers():
     service_page("particuliers/mariage/", dict(
+        seo="Wedding planner en Provence et dans le Gard",
         aud="particuliers", crumb="Wedding planner", name="Wedding planner en Provence et dans le Gard", stype="Organisation de mariage",
         title="Wedding planner en Provence et dans le Gard | MH Event",
         desc="Organisation complète de mariage en Provence et dans le Gard dès 3 500 € : prestataires, visites, dégustations, budget. Mariages sur plusieurs jours, devis en anglais.",
@@ -751,6 +770,7 @@ def services_particuliers():
         area=["Provence", "Gard", "Aix-en-Provence", "Nîmes", "Montpellier", "Marseille"]))
 
     service_page("particuliers/coordination-jour-j/", dict(
+        seo="Coordination de mariage en Provence",
         aud="particuliers", crumb="Coordination du jour J", name="Coordination du jour J de mariage", stype="Coordination de mariage",
         title="Coordination du jour J de mariage en Provence | MH Event",
         desc="Vous avez tout organisé ? Mathilde reprend votre planning, rencontre vos prestataires et orchestre votre mariage de l'installation à la fin de soirée.",
@@ -769,6 +789,7 @@ def services_particuliers():
         cta_t="Parlons de votre <em>jour J</em>", cta_p="Date et lieu du mariage : Mathilde vous dit si elle est disponible."))
 
     service_page("particuliers/anniversaire-fete-privee/", dict(
+        seo="Organisation d'anniversaires et de fêtes privées",
         aud="particuliers", crumb="Anniversaires & fêtes", name="Organisation d'anniversaires et de fêtes privées", stype="Organisation de fête privée",
         title="Organisation d'anniversaire et de fête privée | MH Event",
         desc="Anniversaire de 30 ou 40 ans, baptême, fête de famille ou soirée à thème privée (Gatsby, guinguette, casino) à Marseille, Aix, Nîmes et en Provence.",
@@ -790,6 +811,7 @@ def services_particuliers():
         cta_t="Parlons de votre <em>fête</em>", cta_p="Date, lieu, nombre d'invités : Mathilde vous propose une idée et un devis."))
 
     service_page("particuliers/hotes-hotesses/", dict(
+        seo="Hôtesses et serveurs pour mariage",
         aud="particuliers", crumb="Hôtes & hôtesses", name="Hôtes, hôtesses et serveurs pour mariages et réceptions privées", stype="Personnel de réception privée",
         title="Hôtesses et serveurs pour mariage et réception | MH Event",
         desc="Accueil des invités, vestiaire, bar et service pour votre mariage ou votre réception privée en Provence : une équipe formée, pendant que vous profitez.",
@@ -811,7 +833,7 @@ def services_particuliers():
 # ================================================================ AGENCE
 def agence():
     body = hero_photo("mathilde-mathilde-heyral-wedding-planner", "Mathilde Heyral dressant une table", "",
-                      "Mathilde <em>Heyral</em>", "Fondatrice et présidente de MH Event.", pos="50% 25%", actions=hero_actions("devis/")) + f'''
+                      "Mathilde <em>Heyral</em>", "Fondatrice de l'agence événementielle MH Event.", pos="50% 25%", actions=hero_actions("devis/")) + f'''
 <section class="sec" id="suite"><div class="wrap intro">
  <div class="txt">{head_block("Une agence à taille humaine", "Rien n'est <em>standard</em>", "Née fin 2023 en Provence, installée à Nîmes, MH Event suit chaque projet avec la même personne, la même exigence et le même cœur.")}</div>
  {duo("mathilde-mathilde-heyral-protrait-pro-evenement", "Portrait de Mathilde Heyral", "mathilde-img-9513", "Mathilde Heyral prépare une table")}
@@ -865,7 +887,7 @@ def realisations():
     fbtn += '<span class="sep" aria-hidden="true"></span>' + '<button type="button" data-g="time" data-v="all" aria-pressed="true" hidden>Tous</button>'
     fbtn += "".join(f'<button type="button" data-g="time" data-v="{v}" aria-pressed="false">{l}</button>' for v, l in times)
     body = f'''<section class="sec" style="padding-top:clamp(190px,20vw,250px)"><div class="wrap">
- <div class="stack center" style="margin-bottom:clamp(48px,6vw,88px)"><p class="label">Réalisations</p><h1 class="t-xl">Nos <em>événements</em></h1><div class="rule" aria-hidden="true"><i></i></div>
+ <div class="stack center" style="margin-bottom:clamp(48px,6vw,88px)"><h1 class="label">Réalisations événementielles en Provence</h1><p class="t-xl">Nos <em>événements</em></p><div class="rule" aria-hidden="true"><i></i></div>
   <p class="lead">Inaugurations, soirées en hôtel, conférences, mariages : des marques, des lieux, des invités.</p></div>
  <div class="filters" role="group" aria-label="Filtrer les événements">{fbtn}</div>
  <p class="sr" id="vign-live" aria-live="polite"></p>

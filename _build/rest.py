@@ -8,14 +8,14 @@ ARTICLES = [
       lead="Soirées de dynamisation : la méthode MH Event, du Golden Tulip Marseille Euromed aux soirées « Golden + concept ».",
       crumb="Remplir son bar en hiver", cta=("Quelles soirées pour votre hôtel ?<span>Mathilde vous recommande une programmation adaptée à votre clientèle.</span>", "hotels/animation-dynamisation/", "Voir l'offre hôtels"),
       img="hotel-soiree-live-painting-hotel-odalys-euromed-marseille", alt="Soirée live painting à l'hôtel Odalys Euromed"),
- dict(f="blog/team-building-nimes/", old="journal-team-building-nimes.html", cat="Team building",
-      t="Team building à Nîmes, au cœur <em>du patrimoine</em>", plain="Team building à Nîmes, au cœur du patrimoine",
-      lead="Circuit des poètes, route des Crocodiles, Marche des senteurs : des activités conçues avec l'Office de Tourisme de Nîmes.",
-      crumb="Team building à Nîmes", cta=("Quel parcours pour votre équipe ?<span>Poètes, crocodiles ou senteurs : Mathilde vous aide à choisir.</span>", "entreprises/team-building/nimes/", "Voir les parcours"),
-      img="tb-team-building-arenes-nimes-mh-event", alt="Équipe devant les Arènes de Nîmes"),
+ dict(f="blog/programme-groupe-nimes/", old="journal-programme-groupe-nimes.html", cat="Séjour d'entreprise", mois="Décembre 2026", date="2026-12-23",
+      t="Que faire à Nîmes avec <em>un groupe d'entreprise ?</em>", plain="Que faire à Nîmes avec un groupe d'entreprise ?",
+      lead="Une demi-journée, une journée ou deux jours : trois programmes heure par heure pour recevoir des collègues ou des clients à Nîmes.",
+      crumb="Programmes à Nîmes", cta=("Un groupe à recevoir à Nîmes ?<span>Donnez-nous l'effectif et la date, Mathilde compose le programme.</span>", "agence-evenementielle-nimes/", "Voir l'agence à Nîmes"),
+      img="tb-team-building-nimes-accueil-cour", alt="Accueil d'un groupe dans une cour nîmoise"),
  dict(f="blog/seminaire-pont-du-gard/", old="journal-seminaire-pont-du-gard.html", cat="Séminaires",
       t="Organiser un séminaire au <em>Pont du Gard</em>", plain="Organiser un séminaire au Pont du Gard",
-      lead="Un site antique, une marche sensorielle exclusive et la Camargue à proximité.",
+      lead="Lieu, activité, budget et saison : comment composer un séminaire au Pont du Gard, avec une marche sensorielle et la Camargue à proximité.",
       crumb="Séminaire au Pont du Gard", cta=("Un séminaire au Pont du Gard ?<span>Mathilde vous aide à composer la journée.</span>", "entreprises/seminaire/", "Organiser mon séminaire"),
       img="seminaire-mh-event-organisation-seminaire-montpellier", alt="Séminaire sous chapiteau dans la garrigue"),
 ]
@@ -33,12 +33,12 @@ def post_card(a):
 
 def blog():
     body = f'''<section class="sec" style="padding-top:clamp(170px,20vw,240px)"><div class="wrap">
- <div class="stack center" style="margin-bottom:clamp(56px,7vw,110px)"><p class="label">Blog</p><h1 class="t-xl">Conseils <em>&amp; coulisses</em></h1><div class="rule" aria-hidden="true"><i></i></div>
+ <div class="stack center" style="margin-bottom:clamp(56px,7vw,110px)"><h1 class="label">Blog : conseils pour vos événements</h1><p class="t-xl">Conseils <em>&amp; coulisses</em></p><div class="rule" aria-hidden="true"><i></i></div>
  <p class="lead">Conseils, méthodes et histoires du terrain, par Mathilde Heyral.</p></div>
  <div class="posts">{"".join(post_card(a) for a in ARTICLES)}</div>
 </div></section>
 {cta(devis="devis/")}'''
-    page("blog/", "Blog événementiel : conseils et coulisses | MH Event", "Conseils et retours d'expérience de Mathilde Heyral : animer un hôtel, team building à Nîmes, séminaire au Pont du Gard.", body,
+    page("blog/", "Blog événementiel : conseils et coulisses | MH Event", "Conseils et retours d'expérience de Mathilde Heyral : animer un hôtel, recevoir un groupe à Nîmes, organiser un séminaire au Pont du Gard.", body,
          crumbs=[("blog/", "Blog")], light=True,
          jsonld=[{"@context": "https://schema.org", "@type": "Blog", "name": "Blog MH Event", "url": DOMAIN + "blog/",
                   "blogPost": [{"@type": "BlogPosting", "headline": a["plain"], "url": DOMAIN + a["f"]} for a in ARTICLES]}])
@@ -48,7 +48,7 @@ def blog():
         prose = prose.replace('class="t-lead"', 'class="lead"').replace('class="t-quote"', "")
         others = [x for x in ARTICLES if x is not a]
         body = hero_photo(a["img"], a["alt"], a["cat"], a["t"]) .replace(
-            '<a class="hero-down"', '<p class="post-meta" style="position:absolute;left:0;right:0;bottom:calc(var(--tab) + 104px)"><span>Par Mathilde Heyral</span><span>·</span><span>Novembre 2026</span></p><a class="hero-down"') + f'''
+            '<a class="hero-down"', '<p class="post-meta" style="position:absolute;left:0;right:0;bottom:calc(var(--tab) + 104px)"><span>Par Mathilde Heyral</span><span>·</span><span>' + a.get("mois", "Novembre 2026") + '</span></p><a class="hero-down"') + f'''
 <section class="sec" id="suite"><article class="wrap prose">{prose}</article></section>
 <section class="sec bg-pierre"><div class="wrap"><div class="stack" style="margin-bottom:clamp(40px,5vw,72px)"><p class="label">À lire aussi</p><h2 class="t-h2">Sur le <em>blog</em></h2></div>
  <div class="posts" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">{"".join(post_card(x) for x in others)}</div></div></section>
@@ -56,11 +56,11 @@ def blog():
 {cta(devis="devis/")}'''
         page(a["f"], a["plain"] + " | MH Event", a["lead"], body, crumbs=[("blog/", "Blog"), (a["f"], a["crumb"])], tone="light",
              jsonld=[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": a["plain"], "description": a["lead"], "url": DOMAIN + a["f"],
-                      "datePublished": "2026-11-01", "inLanguage": "fr-FR", "author": {"@type": "Person", "name": "Mathilde Heyral"}, "publisher": {"@id": DOMAIN + "#agence"}}])
+                      "datePublished": a.get("date", "2026-11-01"), "inLanguage": "fr-FR", "author": {"@type": "Person", "name": "Mathilde Heyral"}, "publisher": {"@id": DOMAIN + "#agence"}}])
 
 def contact():
     body = f'''<section class="sec" style="padding-top:clamp(170px,20vw,240px)"><div class="wrap">
- <div class="stack center" style="margin-bottom:clamp(56px,7vw,100px)"><p class="label">Contact</p><h1 class="t-xl">Parlons de votre <em>projet</em></h1><div class="rule" aria-hidden="true"><i></i></div>
+ <div class="stack center" style="margin-bottom:clamp(56px,7vw,100px)"><h1 class="label">Contact et prise de rendez-vous</h1><p class="t-xl">Parlons de votre <em>projet</em></p><div class="rule" aria-hidden="true"><i></i></div>
  <p class="lead">Mathilde vous répond sous 24 à 48 h ouvrées. Pour une urgence, appelez directement.</p></div>
  <div class="two">
   <dl class="contact-list">
@@ -93,7 +93,7 @@ def devis():
         r = " required" if req else ""
         return '<div class="opts">' + "".join(f'<label class="opt"><input type="{kind}" name="{name}" value="{esc(v)}"{r if (kind=="radio" and i==0) else ""}><span>{v}</span></label>' for i, v in enumerate(vals)) + "</div>"
     body = f'''<section class="sec" style="padding-top:clamp(170px,20vw,240px)"><div class="wrap" style="max-width:calc(900px + 2*var(--gut))">
- <div class="stack center" style="margin-bottom:clamp(56px,7vw,100px)"><h1 class="t-xl">Votre <em>événement</em></h1><div class="rule" aria-hidden="true"><i></i></div>
+ <div class="stack center" style="margin-bottom:clamp(56px,7vw,100px)"><h1 class="t-xl">Votre devis <em>événementiel</em></h1><div class="rule" aria-hidden="true"><i></i></div>
  <p class="lead">Deux minutes suffisent. Vous préférez parler&nbsp;? <a href="{TEL}" style="color:var(--bordeaux)">{PHONE}</a></p></div>
  <form class="form" id="devis-form" novalidate style="gap:48px">
   <fieldset class="fs"><legend>Type d'événement *</legend>{opts("type", ["Séminaire", "Journée bien-être", "Soirée d'entreprise", "Soirée en hôtel", "Inauguration", "Team building", "Hôtesses", "Mariage", "Anniversaire / privé", "Autre"])}</fieldset>
@@ -127,7 +127,7 @@ def faqpage():
           ("Travaillez-vous avec les agences et les collectivités ?", "Oui : MH Event intervient aussi en sous-traitance pour des agences, et pour des chambres de commerce, offices de tourisme et collectivités."),
           ("Peut-on vous confier un événement en anglais ?", "Oui. Devis, plannings et échanges peuvent se faire en anglais, notamment pour les mariages de couples étrangers.")]
     body = f'''<section class="sec" style="padding-top:clamp(170px,20vw,240px)"><div class="wrap two">
- <div class="stack"><p class="label">Questions fréquentes</p><h1 class="t-xl">Avant de <em>commencer</em></h1><div class="rule" aria-hidden="true"><i></i></div><p class="lead">Une autre question&nbsp;? Le concierge du site répond tout de suite, et Mathilde sous 24 à 48 h.</p></div>
+ <div class="stack"><h1 class="label">Questions fréquentes sur l'agence événementielle</h1><p class="t-xl">Avant de <em>commencer</em></p><div class="rule" aria-hidden="true"><i></i></div><p class="lead">Une autre question&nbsp;? Le concierge du site répond tout de suite, et Mathilde sous 24 à 48 h.</p></div>
  {faq(qs)}
 </div></section>{cta(devis="devis/")}'''
     page("faq/", "Questions fréquentes sur l'agence | MH Event", "Zones d'intervention, premier contact, devis, prestataires, langues : comment travaille l'agence MH Event.", body,
