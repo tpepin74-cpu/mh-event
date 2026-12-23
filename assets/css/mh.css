@@ -1506,3 +1506,12 @@ main .stack h1.label{margin-bottom:clamp(14px,1.4vw,20px);line-height:1.5}
 .rdv-band .btn{padding-inline:clamp(16px,1.4vw,32px);white-space:nowrap}
 .rdv-call{margin-left:clamp(8px,.9vw,20px);gap:14px}.rdv-call i{width:52px;height:52px}.rdv-call b{font-size:clamp(22px,1.6vw,28px)}}
 @media (max-width:560px){.rdv-band .btn{width:100%}.rdv-a{width:100%}.rdv-call{margin-top:8px}}
+
+/* Accueil : flèches et soulignés bordeaux (nuance éclaircie pour rester visible sur la vidéo) */
+.hh{--bx:#9C2743}
+.hh .entries a::before{background:var(--bx);height:13px;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 13' preserveAspectRatio='xMaxYMid slice'%3E%3Cpath d='M0 6.5h37M31 1l6 5.5-6 5.5' fill='none' stroke='%23000' stroke-width='1.9'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 13' preserveAspectRatio='xMaxYMid slice'%3E%3Cpath d='M0 6.5h37M31 1l6 5.5-6 5.5' fill='none' stroke='%23000' stroke-width='1.9'/%3E%3C/svg%3E")}
+.hh .entries a::after{background:var(--bx);height:2px;transform:none}
+@media (hover:hover){.hh .entries a:hover::after{animation:soul .7s var(--ease)}}
+@keyframes soul{from{transform:scaleX(0)}to{transform:none}}
+@media (max-width:760px){.hh .entries a{border-top:0}.hh .entries a::after{display:block;left:0}}
+@media (prefers-reduced-motion:reduce){.hh .entries a:hover::after{animation:none}}
