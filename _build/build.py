@@ -162,7 +162,7 @@ AGENCY = {
  "founder": {"@type": "Person", "name": "Mathilde Heyral"},
  "address": {"@type": "PostalAddress", "streetAddress": "7 rue Tédenat", "postalCode": "30900", "addressLocality": "Nîmes", "addressRegion": "Occitanie", "addressCountry": "FR"},
  "areaServed": ["Nîmes", "Aix-en-Provence", "Marseille", "Saint-Tropez", "Montpellier", "Avignon", "Arles", "Gard", "Provence-Alpes-Côte d'Azur"],
- "sameAs": ["https://www.instagram.com/mathilde_heyral_event/", "https://www.linkedin.com/company/mh-event-mathildeheyral/"],
+ "sameAs": ["https://www.instagram.com/mathilde_heyral_event/", "https://www.linkedin.com/company/mh-event-mathildeheyral/", "https://www.facebook.com/mh.event.contact"],
 }
 
 def head(title, desc, canon, extra=""):
@@ -235,7 +235,7 @@ def footer():
     <address class="ftr-co"><a href="{TEL}">{PHONE}</a><a href="mailto:{MAIL}">{MAIL}</a><span>7 rue Tédenat, 30900 Nîmes</span></address>
     <div class="ftr-soc">
      <a href="https://www.instagram.com/mathilde_heyral_event/" target="_blank" rel="noopener" aria-label="Instagram MH Event">{SOC["instagram"]}</a>
-     <a href="https://www.linkedin.com/company/mh-event-mathildeheyral/" target="_blank" rel="noopener" aria-label="LinkedIn MH Event">{SOC["linkedin"]}</a>
+     <a href="https://www.linkedin.com/company/mh-event-mathildeheyral/" target="_blank" rel="noopener" aria-label="LinkedIn MH Event">{SOC["linkedin"]}</a><a href="https://www.facebook.com/mh.event.contact" target="_blank" rel="noopener" aria-label="Facebook MH Event"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21v-8.1h2.75l.45-3.25h-3.2V7.6c0-.95.28-1.6 1.63-1.6H17V3.1C16.68 3.06 15.6 3 14.35 3c-2.6 0-4.35 1.6-4.35 4.45v2.2H7.1v3.25H10V21z"/></svg></a>
     </div>
    </div>
    <nav class="ftr-svc" aria-label="Nos services">{cols}</nav>
