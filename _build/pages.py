@@ -110,8 +110,8 @@ def home():
     fears = [
         ("Perdre", "son temps", "«&nbsp;Je vais encore devoir tout gérer moi-même.&nbsp;»", "pb-temps"),
         ("Le déjà-vu", "", "«&nbsp;Encore une soirée qui ressemble à toutes les autres.&nbsp;»", "pb-deja-vu"),
-        ("Le silence", "le jour J", "«&nbsp;Au moment critique, personne ne répondra.&nbsp;»", "pb-silence"),
-        ("Le dérapage", "du budget", "«&nbsp;La facture n'aura rien à voir avec le devis.&nbsp;»", "pb-budget"),
+        ("Les oublis", "le jour J", "«&nbsp;Au moment critique, personne ne répondra.&nbsp;»", "pb-silence"),
+        ("Le dépassement", "du budget", "«&nbsp;La facture n'aura rien à voir avec le devis.&nbsp;»", "pb-budget"),
         ("Votre image", "en jeu", "«&nbsp;Devant mes invités, je n'ai pas le droit à l'erreur.&nbsp;»", "pb-image"),
     ]
     acc = "".join(

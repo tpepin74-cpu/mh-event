@@ -1304,3 +1304,7 @@ body:has(.hdr.light) .bc{top:calc(var(--safe-t) + 108px)}
 .zs.run .zs-d .on i::after{animation:zsP var(--zs-t) linear both}
 @keyframes zsP{from{transform:scaleX(0)}to{transform:none}}
 @media (max-width:760px){.pbs-st{min-height:0;padding:80px 0}.zs .pw b{font-size:10.6vw}.zs .pw i{font-size:9vw}.zs .pbs-w{min-height:150px}}
+
+/* Accueil : titre « Plusieurs problématiques » en vert cyprès ; « Le dépassement » (mot long) tient dans l'écran */
+.pbs-t{color:var(--cypres)}
+.zs .pw:nth-child(4) b{font-size:min(8.9vw,158px)}
