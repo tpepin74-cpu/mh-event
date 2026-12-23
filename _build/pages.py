@@ -824,6 +824,17 @@ def services_particuliers():
         area=["Provence", "Gard", "Aix-en-Provence", "Marseille", "Nîmes"]))
 
 # ================================================================ AGENCE
+def poles():
+    """Page L'agence : les trois pôles en grands panneaux photo qui s'ouvrent au survol."""
+    out = ""
+    for href, n, alt, t, p, more in [
+        ("entreprises/", "afterwork-soiree-entrepeneurs-encheres-pasino-aix", "Dîner de gala au Pasino d'Aix-en-Provence", "Organisation <em>de A à Z</em>", "Séminaires, salons, conférences, soirées, inaugurations, afterworks, mariages.", "Voir nos événements"),
+        ("entreprises/hotes-hotesses/", "hotesses-img-9366", "Hôtesse MH Event au foulard de soie", "Service <em>Les Angelines</em>", "Hôtes et hôtesses, animateurs, mixologues, barmans, serveurs, artistes.", "Rencontrer l'équipe"),
+        ("contact/", "hotesses-hotesses-mh-event-look-t-shirt-flocage", "Tee-shirts et casquettes au logo MH Event", "Communication <em>événementielle</em>", "Visuels selon votre charte, stratégie digitale et print, déploiement.", "Nous en parler")]:
+        out += (f'<li><a class="fade" href="{href}">{img(n, alt, "(min-width:900px) 48vw, 100vw")}'
+                f'<div class="pole-t"><h3>{t}</h3><p>{p}</p><span>{more}</span></div></a></li>')
+    return f'<ul class="poles">{out}</ul>'
+
 def agence():
     body = hero_photo("mathilde-mathilde-heyral-wedding-planner", "Mathilde Heyral dressant une table", "",
                       "Mathilde <em>Heyral</em>", "Fondatrice de l'agence événementielle MH Event.", pos="50% 25%", actions=hero_actions("devis/")) + f'''
@@ -850,12 +861,7 @@ def agence():
 </div></section>
 <section class="sec"><div class="wrap">
  <div class="stack" style="margin-bottom:clamp(40px,5vw,72px)"><p class="label fade">Trois pôles</p><h2 class="t-h2 fade">Un seul <em>interlocuteur</em></h2></div>
- {rows([
-   ("Organisation", "Séminaires, salons, conférences, soirées, inaugurations, afterworks, mariages."),
-   ("Service · les Angelines", "Hôtes et hôtesses, animateurs, mixologues, barmans, serveurs, artistes."),
-   ("Communication événementielle", "Visuels selon votre charte, stratégie digitale et print, déploiement."),
- ])}
-</div></section>
+</div>{poles()}</section>
 {cta_band("Un projet en tête ?<span>Mathilde vous répond et vous conseille personnellement.</span>", "devis/")}
 <section class="sec flush"><div class="wrap"><div class="stack center" style="margin-bottom:clamp(40px,5vw,72px)"><p class="label fade">L'équipe</p><h2 class="t-h2 fade">Les Angelines, <em>sur le terrain</em></h2><p class="lead fade">Hôtes, hôtesses et équipes d'accueil, sélectionnés et formés par Mathilde, habillés selon l'univers de chaque événement.</p></div></div><div class="strip">{"".join(ph(n, a, "", "(min-width:760px) 28vw, 70vw") for n, a in [
   ("hotesses-equipe-mh-event-hotesses-animatrices", "L'équipe d'hôtesses MH Event"),

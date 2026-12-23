@@ -1514,3 +1514,31 @@ main .stack h1.label{margin-bottom:clamp(14px,1.4vw,20px);line-height:1.5}
 
 /* Changement de fond : la section suivante garde sa marge haute (logo jamais collé au bord) */
 .sec:is(.bg-pierre,.bg-blanc) + .sec.flush:not(.bg-pierre,.bg-blanc){padding-top:clamp(80px,9vw,144px)}
+
+/* L'agence : trois pôles en panneaux photo */
+.poles{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.poles li{min-width:0;overflow:hidden}
+.poles a{position:relative;display:block;height:clamp(380px,104vw,520px);overflow:hidden;color:#fff;text-decoration:none;background:var(--bordeaux)}
+.poles img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;animation:poleZ 14s ease-in-out infinite alternate}
+.poles a::before,.poles a::after{content:"";position:absolute;inset:0;z-index:1}
+.poles a::before{background:linear-gradient(to top,rgba(42,10,18,.94) 0,rgba(52,13,23,.74) 38%,rgba(52,13,23,.12) 72%)}
+.poles a::after{inset:auto auto 0 0;width:100%;height:4px;background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease)}
+.pole-t{position:absolute;z-index:2;inset:auto 0 0;padding:clamp(26px,2.6vw,46px)}
+.poles h3{margin:0;font:400 clamp(24px,2vw,38px)/1.05 var(--display);text-transform:uppercase;letter-spacing:.02em;color:#fff}
+.poles h3 em{display:block;margin-top:.14em;font:italic 400 1em/1.15 var(--display);text-transform:none;letter-spacing:.012em;color:var(--or)}
+.poles p{margin:14px 0 0;max-width:290px;min-height:4.8em;font-size:16.5px;line-height:1.6;color:rgba(255,255,255,.9)}
+.poles span{display:inline-block;margin-top:14px;padding-bottom:5px;border-bottom:1px solid var(--or);font:400 12.5px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+@keyframes poleZ{to{transform:scale(1.07)}}
+@media (max-width:899px){.poles p{max-width:46ch;min-height:0}}
+@media (min-width:900px){
+.poles{display:flex}
+.poles li{flex:1 1 0;transition:flex-grow .9s var(--ease)}
+.poles:not(:hover,:focus-within) li:first-child,.poles li:is(:hover,:focus-within){flex-grow:1.65}
+.poles a{height:clamp(500px,42vw,680px)}
+.poles img{left:50%;right:auto;width:48vw;max-width:none;margin-left:-24vw}
+.poles a::before{transition:opacity .9s var(--ease)}
+.poles:not(:hover,:focus-within) li:first-child a::after,.poles li:is(:hover,:focus-within) a::after{transform:none}
+}
+@media (min-width:899px) and (max-width:1180px){.poles h3{font-size:19px}}
+@media (min-width:1300px){.poles p{min-height:3.2em}}
+@media (prefers-reduced-motion:reduce){.poles img{animation:none}.poles li,.poles a::after{transition:none}}
